@@ -1,0 +1,56 @@
+table {
+    width: 100%;
+    border-collapse:separate;
+    border: 1px solid;
+    border-radius: 8px;
+    border-color: #BEBEBE;
+    overflow: hidden;
+}
+
+
+td{
+    padding: 10px;
+    border-top:solid #BEBEBE 1px;
+    border-left:solid #BEBEBE 1px;
+}
+
+th {
+    background-color: #a5fae6;
+    border-top: none;
+    border-left:solid #BEBEBE 1px;
+    padding: 10px;
+}
+
+
+td:first-child, th:first-child {
+    border-left: none;
+}
+
+.table-striped tbody tr:last-child td
+{
+     border-radius:5px;
+}
+
+tr:nth-child(odd)   
+{ 
+    background-color:#eee; 
+}
+
+tr:nth-child(even)    
+{ 
+    background-color:#fff; 
+}
+
+.login
+{
+    border-radius: 25px; 
+    text-align: center; 
+    margin-top: 250px;
+    width: 70%;
+}
+
+.login-btn
+{
+    width: 60%;
+    margin-top: 45px;
+}
