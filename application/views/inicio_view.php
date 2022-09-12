@@ -16,14 +16,14 @@
 
   <!---- HeaderBar ------>
   <section class="content">
-    <?php $this->load->view("plantillas/headerBar"); ?>;
+    <?php $this->load->view("plantillas/headerBar"); ?>
 
 
 
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Pagina inicio</h1>
+        <h1>Inicio</h1>
       </div>
 
       <!-- Work Here -->
@@ -34,7 +34,7 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
-  <?php $this->load->view('plantillas/footer.php'); ?>
+  <?php $this->load->view('plantillas/footer'); ?>
 
 </body>
 

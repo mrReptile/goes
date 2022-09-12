@@ -154,7 +154,7 @@ aside.left-panel{
 	
 aside.left-panel.collapsed{
 	overflow:visible !important;
-	position:absolute;
+	position:fixed;
 	bottom:0px;}
 
 
@@ -173,7 +173,12 @@ aside.left-panel.lg + .content{
 @media (min-width: 768px) {
 aside.left-panel.collapsed{
 	width:75px;
-	text-align:center;}
+	text-align:center;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
 	
 aside.left-panel.collapsed + .content{
 	margin-left:75px;}
@@ -205,7 +210,9 @@ User
 	
 .user h4.user-name{
 	color:#8e909a;
-	font-size:16px;}
+	font-size:18px;
+	overflow: hidden;
+}
 	
 .user img{
 	border:1px solid #383c4a;

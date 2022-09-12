@@ -1,0 +1,16 @@
+<aside class="left-panel">
+
+    <div class="user text-center">
+      <img src="<?= base_url(); ?>static/assets/images/empleados/<?= $this->session->foto?>"  onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';"class="img-circle" alt="...">
+      <h4 class="user-name" aria-expanded="false"><?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?></h4>
+    </div>
+
+    <nav class="navigation">
+      <ul class="list-unstyled">
+        <li><a href = "<?=base_url()?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
+        <li><a href = "<?=base_url()?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label">Inventario</span></a></li>
+        <li><a href = "<?=base_url()?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label">Añadir</span></a></li>
+      </ul>
+    </nav>
+
+  </aside>

@@ -7,4 +7,54 @@ class Inventario_model extends CI_Model {
         return $query->result();
     }
 
+    public function detalleProducto($id_producto){
+        $query = $this->db->query("CALL detalle_producto(?)", $id_producto);
+        if($query->num_rows() > 0){
+            $result = $query->row();
+            
+            $obj["mensaje"] = "consulta exitosa";
+            $obj["id_prod"] = $result->id_prod;
+            $obj["clave"] = $result->clave;
+            $obj["descripcion"] = $result->descripcion;
+            $obj["tipo_unidad"] = $result->tipo_unidad;
+            $obj["saldo_actual"] = $result->saldo_actual;
+            $obj["activo"] = $result->activo;
+            $obj["id_cat"] = $result->id_cat;
+            $obj["nombre"] = $result->nombre;
+        }
+
+        return $obj;
+    }
+
+    public function cargarCat(){
+        $query = $this->db->query("CALL ver_categorias()");
+        return $query->result();
+    }
+
+    public function modificarProducto($data){
+
+        // orden de los datos:
+        // 1.) id_prod
+        // 2.) clave
+        // 3.) descripcion
+        // 4.) tipo_unidad
+        // 5.) saldo_actual
+        // 6.) id_cat
+
+        $this->db->query("CALL modificar_producto(?, ?, ?, ?, ?, ?)", array( $data["id_prod"], $data["clave"], $data["descripcion"], $data["unidad"], $data["saldo"], $data["categoria"] ) );
+
+        if($this->db->affected_rows() >= 0 ){
+            $obj["mensaje"] = "Se ha modificado el producto";
+            $obj["resultado"] = true;
+        }
+        else if($this->db->error()){
+            $obj["mensaje"] = "Ha ocurrido un error al modificar el producto";
+            $obj["resultado"] = false;
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        return $obj;
+
+    }
+
 }

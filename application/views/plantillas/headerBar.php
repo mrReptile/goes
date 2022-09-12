@@ -1,7 +1,15 @@
-<header class="top-head container-fluid">
+<header class="top-head container-fluid custom-bar">
+<button type="button" class="navbar-toggle pull-left">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
 
-<form role="search" class="navbar-left app-search pull-left hidden-xs">
-  <input type="text" placeholder="Buscar" class="form-control form-control-circle">
-</form>
-
+  <div class="logout-btn">
+    <a href="<?=base_url();?>logout">
+      <span class="logout-span"><strong>cerrar sesion</strong></span>
+      <i class="fa-solid fa-right-from-bracket fa-xl"></i>
+    </a>
+  </div>
 </header>

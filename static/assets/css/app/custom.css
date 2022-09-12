@@ -54,3 +54,37 @@ tr:nth-child(even)
     width: 60%;
     margin-top: 45px;
 }
+
+.custom-bar{
+    height: 45px;
+    align-items: center;
+}
+
+.logout-btn{
+    padding:10px; 
+    position: absolute; 
+    right:0;
+}
+
+.logout-span{
+    font-size: 18px;
+}
+
+.inputs{
+    margin-top: 30px;
+    padding: 10px;
+}
+
+.modal-text{
+    min-height: 150px;
+    resize: none;
+}
+
+.modal-size{
+    width: 800px;
+}
+
+ option:empty
+{
+  display:none;
+}

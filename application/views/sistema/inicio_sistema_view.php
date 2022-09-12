@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<head>
+  <?php $this->load->view("plantillas/header"); ?>
+</head>
+
+<body>
+
+  <!-- Preloader -->
+  <?php $this->load->view("plantillas/loading"); ?>
+
+
+  <!---- sideBar--------->
+  <?php $this->load->view("plantillas/sideBar_sistema"); ?>
+
+
+  <!---- HeaderBar ------>
+  <section class="content">
+    <?php $this->load->view("plantillas/headerBar"); ?>
+
+
+
+    <div class="warper container-fluid">
+
+      <div class="page-header">
+        <h1>Inicio</h1>
+      </div>
+
+      <!-- Work Here -->
+
+    </div>
+    <!-- Warper Ends Here (working area) -->
+
+  </section>
+  <!-- Content Block Ends Here (right box)-->
+
+  <?php $this->load->view('plantillas/footer'); ?>
+
+</body>
+
+</html>

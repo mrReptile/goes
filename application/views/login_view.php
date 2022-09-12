@@ -11,14 +11,17 @@
             <div class="col-lg-4 col-lg-offset-4">
                 <h3 class="text-center">Inicio de sesión</h3>
                 <hr>
-                <form role="form">
+                <?php if($this->session->flashdata('mensaje')){?>
+                <div class="alert alert-danger" role="alert"><?=$this->session->flashdata('mensaje')?></div>
+                <?php } ?>
+                <form role="form" action="<?=base_url();?>login/iniciar_sesion" method="POST">
                     <div class="form-group input-group">
                         <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
-                        <input type="email" class="form-control" placeholder="Correo o usuario">
+                        <input id="correo" name="correo" type="email" class="form-control" placeholder="Correo">
                     </div>
                     <div class="form-group input-group">
                         <span class="input-group-addon"><i class="fa fa-key"></i></span>
-                        <input type="text" class="form-control" placeholder="Contraseña">
+                        <input id="contrasenia" name="contrasenia" type="text" class="form-control" placeholder="Contraseña">
                     </div>
                     <hr>
                     <button type="submit" class="btn btn-purple login-btn">Iniciar sesión</button>
@@ -28,7 +31,7 @@
     </div>
 
     <!----- JS de la pagina------->
-    <?php $this->load->view('plantillas/footer.php'); ?>
+    <?php $this->load->view('plantillas/footer'); ?>
 
 </body>
 

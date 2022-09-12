@@ -34,4 +34,6 @@
 <link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/custom.css" />
 <link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/datatables_bootstrap4.min.css"/>
 
+<link rel="icon" href="<?=base_url()?>static/assets/favicon.gif" type="image/gif">
+
 <script>var base_url = "<?= base_url() ?>"</script>

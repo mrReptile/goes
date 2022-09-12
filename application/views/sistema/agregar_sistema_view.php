@@ -7,7 +7,7 @@
 <body>
 
   <!---- sideBar--------->
-  <?php $this->load->view("plantillas/sideBar"); ?>
+  <?php $this->load->view("plantillas/sideBar_sistema"); ?>
 
   <section class="content">
 

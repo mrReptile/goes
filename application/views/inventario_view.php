@@ -44,7 +44,7 @@
   <!-- Content Block Ends Here (right box)-->
 
 
-  <?php $this->load->view('plantillas/footer.php'); ?>
+  <?php $this->load->view('plantillas/footer'); ?>
   <script type="text/javascript" src="<?=base_url();?>static/assets/js/custom-js/inventario.js"></script>
 
 </body>

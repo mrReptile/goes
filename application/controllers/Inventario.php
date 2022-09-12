@@ -8,6 +8,13 @@ class Inventario extends CI_Controller {
         parent::__construct();
         $this->load->model('Inventario_model');
         
+        if(!$this->session->userdata('sesion_activa')){
+            redirect('login');
+        }
+        if($this->session->userdata('tipo')!= 2){
+            redirect($this->session->url);
+        }
+        
     }
 
     public function index()

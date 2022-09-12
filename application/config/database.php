@@ -77,7 +77,7 @@ $db['default'] = array(
 	'dsn'	=> '',
 	'hostname' => 'localhost',
 	'username' => 'root',
-	'password' => '',
+	'password' => '123456',
 	'database' => 'inventario',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
@@ -92,5 +92,9 @@ $db['default'] = array(
 	'compress' => FALSE,
 	'stricton' => FALSE,
 	'failover' => array(),
-	'save_queries' => TRUE
+	'save_queries' => TRUE,
+	
+	//la opcion de debug se pone en false cuando se mete en produccion
+	//para poder ver los errores de base de datos se debe poner en true
+	'db_debug' => true
 );
