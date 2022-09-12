@@ -24,4 +24,12 @@ class Usuarios_model extends CI_Model{
 
     }
 
+    public function cargarDependencias(){
+        
+        $query = $this->db->query( "CALL ver_dependencias()" );
+
+        return $query->result();
+
+    }
+
 }

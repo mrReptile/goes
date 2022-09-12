@@ -52,7 +52,8 @@ function cargar_usuarios(){
                 }
 
             });
-
+            // una vez cargados los datos, se manda a llenar los selects que tenga el modal
+            cargar_dependecias();
             cargar_direcciones();
         }
     });
@@ -74,10 +75,29 @@ function cargar_detalles(id_usuario){
             $("#puesto_modal").val(obj.puesto);
             $("#correo_modal").val(obj.email);
 
+            document.getElementById("dependencia_modal").value = obj.idDependencia;
+            document.getElementById("direccion_modal").value = obj.idDireccion;
         }
 
     });
     
+}
+
+function cargar_dependecias(){
+    $.ajax({
+        url: base_url + "sistema/usuarios_sistema/cargar_dependencias",
+        datatype: "json",
+        method: "get",
+        success: function(obj){
+            obj.forEach(llenar_dependencias);
+        }
+    });
+}
+
+function llenar_dependencias(item){
+    $("#dependencia_modal").append(
+        '<option value="'+ item.idDependencia +'">'+ item.Nombre +'</option>'
+    );
 }
 
 function cargar_direcciones(){
@@ -93,6 +113,6 @@ function cargar_direcciones(){
 
 function llenar_direcciones(item, index){
     $("#direccion_modal").append( 
-        '<option value='+ item.id_Direccion +'>'+ item.Nombre +'</option>'
+        '<option value='+ item.idDireccion +'>'+ item.Nombre +'</option>'
      );
 }

@@ -44,4 +44,11 @@ class Usuarios_sistema extends CI_Controller{
         $this->output->set_output( json_encode($obj) );
     }
 
+    public function cargar_dependencias(){
+        $obj = $this->Usuarios_model->cargarDependencias();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output( json_encode($obj) );
+    }
+
 }
