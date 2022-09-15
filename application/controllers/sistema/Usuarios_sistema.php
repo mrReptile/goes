@@ -37,6 +37,42 @@ class Usuarios_sistema extends CI_Controller{
 
     }
 
+    public function modificar_usuario(){
+
+        
+        
+    }
+
+    public function baja_usuario(){
+        $numEmp = $this->input->post("btn_baja");
+
+        $obj = $this->Usuarios_model->bajaUsuario($numEmp);
+
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_usuario_1", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_usuario_2", $obj["mensaje"]);
+        }
+
+        redirect('sistema/Usuarios_sistema');
+    }
+
+    public function activar_usuario(){
+        $numEmp = $this->input->post("btn_activar");
+
+        $obj = $this->Usuarios_model->activarUsuario($numEmp);
+
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_usuario_1", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_usuario_2", $obj["mensaje"]);
+        }
+
+        redirect('sistema/Usuarios_sistema');
+    }
+
     public function cargar_direcciones(){
         $obj = $this->Usuarios_model->cargarDirecciones();
 
@@ -44,8 +80,9 @@ class Usuarios_sistema extends CI_Controller{
         $this->output->set_output( json_encode($obj) );
     }
 
-    public function cargar_dependencias(){
-        $obj = $this->Usuarios_model->cargarDependencias();
+    public function cargar_dptos(){
+        $idDireccion = $this->input->post("idDireccion");
+        $obj = $this->Usuarios_model->cargarDptos($idDireccion);
 
         $this->output->set_content_type("application/json");
         $this->output->set_output( json_encode($obj) );

@@ -16,6 +16,13 @@
             <div class="page-header">
                 <h1> Lista de usuarios </h1>
             </div>
+            <?php if ($this->session->flashdata('mensaje_usuario_1')) { ?>
+                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_usuario_1'); ?></div>
+            <?php } ?>
+
+            <?php if ($this->session->flashdata('mensaje_usuario_2')) { ?>
+                <div class="alert alert-danger" role="alert"> <?= $this->session->flashdata('mensaje'); ?> </div>
+            <?php } ?>
 
             <table id="tabla">
                 <thead>
@@ -37,7 +44,7 @@
 
     <div id="editar" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
-            <form id="form" name="form" role="form" action="<?= base_url(); ?>sistema/inventario_sistema/modificar_producto" method="post">
+            <form id="form_alta" name="form_alta" role="form" action="<?= base_url(); ?>sistema/Usuarios_sistema/modificar_usuario" method="post">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -59,17 +66,16 @@
 
                         <div class="row inputs">
                             <div class="col col-md-6">
-                                <label> Dependencia: </label>
-                                <select id="dependencia_modal" name="dependencia_modal" type="text" class="form-control" required>
+                                <label> Dirección: </label>
+                                <select id="direccion_modal" name="direccion_modal" class="form-control" required>
                                 </select>
                             </div>
                         </div>
 
                         <div class="row inputs">
                             <div class="col col-md-6">
-                                <label> Dirección: </label>
-                                <select id="direccion_modal" name="direccion_modal" type="text" class="form-control" required>
-                                </select>
+                                <label>Departamento:</label>
+                                <select id="dpto_modal" name="dpto_modal" class="form-control" required></select>
                             </div>
                         </div>
 
@@ -100,6 +106,13 @@
 
                         <div class="row inputs">
                             <div class="col col-md-8">
+                                <label>Plaza:</label>
+                                <input id="plaza_modal" name="plaza_modal" class="form-control" type="text" required>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-8">
                                 <label>Correo eléctronico:</label>
                                 <input id="correo_modal" name="correo_modal" class="form-control" type="mail" required>
                             </div>
@@ -109,12 +122,53 @@
 
                     <div class="modal-footer">
                         <button class="btn btn-danger" data-dismiss="modal"><i class="fa fa-x"></i> Cancelar</button>
-                        <button id="btn" name="btn" class="btn btn-success" value=""><i class="fa fa-check"></i> Guardar </button>
+                        <button id="btn_alta" name="btn_alta" class="btn btn-success" value=""><i class="fa fa-check"></i> Guardar </button>
                     </div>
                 </div>
             </form>
         </div>
+    </div>
 
+    <div id="baja" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_baja" name="form_baja" action="<?= base_url(); ?>/sistema/usuarios_sistema/baja_usuario" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>¡Atención!</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h3>¿Esta seguro que quiere dar de BAJA a este empleado?</h3>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+                        <button id="btn_baja" name="btn_baja" class="btn btn-success" value=""> Aceptar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="activar" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_activar" name="form_activar" action="<?= base_url(); ?>/sistema/usuarios_sistema/activar_usuario" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>¡Atención!</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h3>¿Esta seguro que quiere ACTIVAR a este empleado?</h3>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+                        <button id="btn_activar" name="btn_activar" class="btn btn-success" value=""> Aceptar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 
 

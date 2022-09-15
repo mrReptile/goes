@@ -1,118 +1,154 @@
 var tabla;
 var tabla_detalle;
 
-$(document).ready(function(){
-    tabla = $("#tabla").DataTable({
-        "language" : {
-            "url" : "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
-        }
-    });
+$(document).ready(function () {
+	tabla = $("#tabla").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+	});
 
-    tabla_detalle = $("#tabla_detalle").DataTable({
-        "language": {
-            "url": "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
-        },
-        "paging":   false,
-        "ordering": false,
-        "info":     false,
-        "searching" : false
-    });
+	tabla_detalle = $("#tabla_detalle").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		paging: false,
+		ordering: false,
+		info: false,
+		searching: false,
+	});
 
-    cargar_usuarios();
+	cargar_usuarios();
+    cambio_select();
 });
 
-function cargar_usuarios(){
-    $.ajax({
-        "url": base_url + 'sistema/Usuarios_sistema/cargar_usuarios',
-        "datatype" : "json",
-        "success": function(obj) {
+function cargar_usuarios() {
+	$.ajax({
+		url: base_url + "sistema/Usuarios_sistema/cargar_usuarios",
+		datatype: "json",
+		success: function (obj) {
+			tabla.clear().draw();
 
-            tabla.clear().draw();
-
-            $.each(obj, function (i, elemento){
-                if(elemento.activo == "n"){
-                    tabla.row.add([
-                        elemento.NumEmp,
-                        elemento.Nombre,
-                        elemento.Apaterno,
-                        elemento.Amaterno,
-                        '<button class="btn btn-danger"><i class="fa-solid fa-x"></i></button>',
-                        '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles('+ elemento.idEmpleado +')"><i class="fa-solid fa-edit"></i></button>',
-                    ]).draw().node(); 
-                }
-                else if(elemento.activo == "s"){
-                    tabla.row.add([
-                        elemento.NumEmp,
-                        elemento.Nombre,
-                        elemento.Apaterno,
-                        elemento.Amaterno,
-                        '<button class="btn btn-success"><i class="fa-solid fa-check"></i></button>',
-                        '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles('+ elemento.idEmpleado +')"><i class="fa-solid fa-edit"></i></button>',
-                    ]).draw().node(); 
-                }
-
-            });
-            // una vez cargados los datos, se manda a llenar los selects que tenga el modal
-            cargar_dependecias();
-            cargar_direcciones();
-        }
-    });
+			$.each(obj, function (i, elemento) {
+				if (elemento.activo == "n") {
+					tabla.row
+						.add([
+							elemento.NumEmp,
+							elemento.Nombre,
+							elemento.Apaterno,
+							elemento.Amaterno,
+							'<button class="btn btn-danger" data-toggle="modal" data-target="#activar" onclick="confirmar_alta(' +
+								elemento.NumEmp +
+								')"><i class="fa-solid fa-x"></i></button>',
+							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles(' +
+								elemento.idEmpleado +
+								')"><i class="fa-solid fa-edit"></i></button>',
+						])
+						.draw()
+						.node();
+				} else if (elemento.activo == "s") {
+					tabla.row
+						.add([
+							elemento.NumEmp,
+							elemento.Nombre,
+							elemento.Apaterno + " " + elemento.Amaterno,
+							elemento.puesto,
+							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja(' +
+								elemento.NumEmp +
+								')"><i class="fa-solid fa-check"></i></button>',
+							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles(' +
+								elemento.idEmpleado +
+								')"><i class="fa-solid fa-edit"></i></button>',
+						])
+						.draw()
+						.node();
+				}
+			});
+			// una vez cargados los datos, se manda a llenar los selects que tenga el modal
+			//cargar_dependencias();
+			cargar_direcciones();
+            //cargar_dptos();
+		},
+	});
 }
 
-function cargar_detalles(id_usuario){
-    
-    $.ajax({
-        url: base_url + "sistema/usuarios_sistema/detalle_usuario",
-        datatype: "json",
-        method: "post",
-        data: { "id_usuario" : id_usuario },
-        success: function(obj){
-            
-            $("#num_modal").val(obj.NumEmp);
-            $("#nombre_modal").val(obj.Nombre);
-            $("#apaterno_modal").val(obj.Apaterno);
-            $("#amaterno_modal").val(obj.Amaterno);
-            $("#puesto_modal").val(obj.puesto);
-            $("#correo_modal").val(obj.email);
+function cargar_detalles(id_usuario) {
+	$.ajax({
+		url: base_url + "sistema/usuarios_sistema/detalle_usuario",
+		datatype: "json",
+		method: "post",
+		data: { id_usuario: id_usuario },
+		success: function (obj) {
+			$("#num_modal").val(obj.NumEmp);
+			$("#nombre_modal").val(obj.Nombre);
+			$("#apaterno_modal").val(obj.Apaterno);
+			$("#amaterno_modal").val(obj.Amaterno);
+			$("#puesto_modal").val(obj.puesto);
+			$("#plaza_modal").val(obj.plaza);
+			$("#correo_modal").val(obj.email);
 
-            document.getElementById("dependencia_modal").value = obj.idDependencia;
-            document.getElementById("direccion_modal").value = obj.idDireccion;
-        }
-
-    });
-    
+			cargar_dptos(obj.idDireccion, obj.idDepto);
+			document.getElementById("direccion_modal").value = obj.idDireccion;
+			
+			//Con este comando se le otorga el valor del id del empleado al boton
+			document.form_alta.btn_alta.value = id_usuario;
+		},
+	});
 }
 
-function cargar_dependecias(){
-    $.ajax({
-        url: base_url + "sistema/usuarios_sistema/cargar_dependencias",
-        datatype: "json",
-        method: "get",
-        success: function(obj){
-            obj.forEach(llenar_dependencias);
-        }
-    });
+function cargar_dptos(idDireccion, idDepto) {
+	$.ajax({
+		url: base_url + "sistema/usuarios_sistema/cargar_dptos",
+		datatype: "json",
+		method: "post",
+		data: { "idDireccion" : idDireccion },
+		success: function (obj) {
+			$("#dpto_modal").empty();
+			obj.forEach(llenar_dptos);
+
+			//una vez lleno el select de departamentos se asigna el valor al select
+			//dependiendo del valor que tenga eñ departmento del usuario
+			document.getElementById("dpto_modal").value = idDepto; 
+		},
+	});
 }
 
-function llenar_dependencias(item){
-    $("#dependencia_modal").append(
-        '<option value="'+ item.idDependencia +'">'+ item.Nombre +'</option>'
-    );
+function llenar_dptos(item) {
+	$("#dpto_modal").append(
+		'<option value="' + item.idDepto + '">' + item.Nombre + "</option>"
+	);
 }
 
-function cargar_direcciones(){
-    $.ajax({
-        url: base_url + "sistema/usuarios_sistema/cargar_direcciones",
-        datatype: "json",
-        method : "get",
-        success: function(obj){
-            obj.forEach(llenar_direcciones); 
-        }
-    });
+function cargar_direcciones() {
+	$.ajax({
+		url: base_url + "sistema/usuarios_sistema/cargar_direcciones",
+		datatype: "json",
+		method: "get",
+		success: function (obj) {
+			obj.forEach(llenar_direcciones);
+		},
+	});
 }
 
-function llenar_direcciones(item, index){
-    $("#direccion_modal").append( 
-        '<option value='+ item.idDireccion +'>'+ item.Nombre +'</option>'
-     );
+function llenar_direcciones(item, index) {
+	$("#direccion_modal").append(
+		"<option value=" + item.idDireccion + ">" + item.Nombre + "</option>"
+	);
+}
+
+function confirmar_baja(Num_empleado) {
+	document.form_baja.btn_baja.value = Num_empleado;
+}
+
+function confirmar_alta(Num_empleado) {
+	document.form_activar.btn_activar.value = Num_empleado;
+}
+
+function cambio_select(){
+	$("#direccion_modal").change(function(){
+		var idDireccion = $("#direccion_modal").val();
+		$("#dpto_modal").empty();
+		cargar_dptos(idDireccion);
+
+	});
 }
