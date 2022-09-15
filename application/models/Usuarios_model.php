@@ -16,6 +16,36 @@ class Usuarios_model extends CI_Model{
         return $query->row();
     }
 
+    public function modificarUsuario($data){
+
+        $this->db->query(
+            "CALL modificar_empleado( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )",
+            array(
+                $data['id_empleado'],
+                $data['numEmp'],
+                $data['idDireccion'],
+                $data['nombre'],
+                $data['apaterno'],
+                $data['amaterno'],
+                $data['idDepto'],
+                $data['puesto'],
+                $data['plaza'],
+                $data['correo']
+            )
+        );
+
+        if($this->db->affected_rows() >= 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha modificado la información del usuario";
+        }
+        else{
+            $obj["resulado"] = false;
+            $obj["mensaje"] = "No se ha podido modificar el usuario";
+        }
+
+        return $obj;
+    }
+
     public function bajaUsuario($numEmp){
 
         $query = $this->db->query("CALL baja_empleado( ? )", $numEmp);

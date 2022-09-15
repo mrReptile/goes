@@ -60,7 +60,7 @@
                         <div class="row inputs">
                             <div class="col col-md-6">
                                 <label> Número de empleado: </label>
-                                <input id="num_modal" name="clave_modal" type="text" class="form-control" required pattern="\S(.*\S)?">
+                                <input id="num_modal" name="num_modal" type="text" class="form-control" required pattern="\S(.*\S)?">
                             </div>
                         </div>
 
