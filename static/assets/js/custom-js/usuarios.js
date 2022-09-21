@@ -20,6 +20,7 @@ $(document).ready(function () {
 
 	cargar_usuarios();
     cambio_select();
+	cargar_imagen();
 });
 
 function cargar_usuarios() {
@@ -86,9 +87,13 @@ function cargar_detalles(id_usuario) {
 			$("#puesto_modal").val(obj.puesto);
 			$("#plaza_modal").val(obj.plaza);
 			$("#correo_modal").val(obj.email);
-
+			$("#pfp").attr("src", base_url + "static/assets/images/empleados/" + obj.foto);
 			cargar_dptos(obj.idDireccion, obj.idDepto);
+
+			//para mostrar el valor que contiene el usuario se usa lo siguiente
+			//de esta forma en el select se resalta el valor que tiene el usuario
 			document.getElementById("direccion_modal").value = obj.idDireccion;
+			document.getElementById("nivel_usuario").value = obj.id_usuario;
 			
 			//Con este comando se le otorga el valor del id del empleado al boton
 			document.form_alta.btn_alta.value = id_usuario;
@@ -150,5 +155,37 @@ function cambio_select(){
 		$("#dpto_modal").empty();
 		cargar_dptos(idDireccion);
 
+	});
+}
+
+function cargar_imagen() {
+	$("#image_pfp").change(function () {
+		var input = this;
+		var url = $(this).val();
+
+		var reader = new FileReader();
+
+		reader.onload = function (e) {
+			$("#pfp").attr("src", e.target.result);
+		};
+		reader.readAsDataURL(input.files[0]);
+		
+		var fullPath = document.getElementById("image_pfp").value;
+
+        // Con esta funcion se divide el valor que contiene el input file
+        //y asi se divide el nombre del archivo del directorio
+        //para asi enviar el form directamente al document
+		if (fullPath) {
+			var startIndex =
+				fullPath.indexOf("\\") >= 0
+					? fullPath.lastIndexOf("\\")
+					: fullPath.lastIndexOf("/");
+			var filename = fullPath.substring(startIndex);
+			if (filename.indexOf("\\") === 0 || filename.indexOf("/") === 0) {
+				filename = filename.substring(1);
+			}
+
+			$("#image_name").val(filename);
+		}
 	});
 }

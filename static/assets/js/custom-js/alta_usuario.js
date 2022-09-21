@@ -15,6 +15,7 @@ function cargar_imagen() {
 			$("#pfp").attr("src", e.target.result);
 		};
 		reader.readAsDataURL(input.files[0]);
+		
 		var fullPath = document.getElementById("image_pfp").value;
 
         // Con esta funcion se divide el valor que contiene el input file

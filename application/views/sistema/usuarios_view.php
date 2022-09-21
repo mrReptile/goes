@@ -57,10 +57,34 @@
                     <div class="modal-body">
 
                         <p>Datos del empleado:</p>
+
+
+                        <div class="row inputs">
+                            <div class="div-pfp">
+                                <img id="pfp" class="img-pfp" src="" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
+
+                                <label for="image_pfp">
+                                    <i class="fa fa-edit i-pfp"></i>
+                                </label>
+                                <input id="image_pfp" name="image_pfp" type="file" style="display: none;" onchange="cargar_imagen()" />
+
+                                <!-- Este input es que contiene el nombre del archivo, de aqui se envia al controller para comprobación -->
+                                <input id="image_name" name="image_name" type="text" hidden>
+                            </div>
+                        </div>
+
                         <div class="row inputs">
                             <div class="col col-md-6">
                                 <label> Número de empleado: </label>
                                 <input id="num_modal" name="num_modal" type="text" class="form-control" required pattern="\S(.*\S)?">
+                            </div>
+                            <div class="col col-md-6">
+                                <label>Nivel de usuario: </label>
+                                <select name="nivel_usuario" id="nivel_usuario" class="form-control">
+                                    <option value="1">Administrador</option>
+                                    <option value="2">Usuario</option>
+                                    <option value="3">Administrador de sistema</option>
+                                </select>
                             </div>
                         </div>
 

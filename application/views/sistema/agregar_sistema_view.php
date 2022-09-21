@@ -13,13 +13,14 @@
 
     <?php $this->load->view('plantillas/headerBar'); ?>
 
-
+    <!-- inicio de area de trabajo -->
     <div class="warper container-fluid">
 
       <div class="page-header">
         <h3>Registro de nuevo usuario</h3>
       </div>
 
+      <!-- mensaje para cuando se ha realizado una operacion de forma correcta -->
       <?php if( $this->session->flashdata('mensaje_alta_correcto') ) {?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_alta_correcto') ?></div>
       <?php } ?>
@@ -43,7 +44,7 @@
                 <div class="panel-body">
 
                 <!-- div para mostrar la imagen de perfil que se sube -->
-                <!-- la actualizacion del image source es mediante un js -->
+                <!-- la actualizacion del image source es mediante un js de esta forma el usuario tiene una vista previa de como queda la imagen -->
                   <div class="form-group">
                     <label class="col-sm-5 control-label"></label>
                     <div class="col-sm-6">
@@ -146,12 +147,13 @@
         </div>
       </div>
     </div>
-    <!-- Warper Ends Here (working area) -->
+    <!-- fin de area de trabajo -->
 
   </section>
-  <!-- Content Block Ends Here (right box)-->
 
   <?php $this->load->view('plantillas/footer'); ?>
+
+  <!-- se carga el js personalizado -->
   <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_usuario.js"></script>
 
 </body>
