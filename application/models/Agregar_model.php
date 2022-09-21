@@ -17,7 +17,7 @@ class Agregar_model extends CI_Model{
                 $data["correo"]
         ));
 
-        if($this->db->num_rows() > 0){
+        if($this->db->affected_rows() > 0){
             $obj["resultado"] = true;
             $obj["mensaje"]  = "Se ha registrado correctamente";
         }

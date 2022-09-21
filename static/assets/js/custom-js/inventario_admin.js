@@ -43,20 +43,6 @@ function cargar_datos() {
 						])
 						.draw()
 						.node();
-				} else {
-					tabla.row
-						.add([
-							elemento.clave,
-							elemento.descripcion,
-							elemento.saldo_actual,
-							elemento.tipo_unidad,
-							'<button class="btn btn-danger"><i class="fa-solid fa-x"></i></button>',
-							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
-								elemento.id_prod +
-								'))"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
 				}
 			});
 			cargar_categorias();

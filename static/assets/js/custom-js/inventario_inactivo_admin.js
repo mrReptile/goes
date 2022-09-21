@@ -1,0 +1,85 @@
+var tabla;
+var tabla_detalle;
+
+$(document).ready(function () {
+	tabla = $("#tabla").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+	});
+
+	tabla_detalle = $("#tabla_detalle").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		paging: false,
+		ordering: false,
+		info: false,
+		searching: false,
+	});
+
+	cargar_datos();
+});
+
+function cargar_datos() {
+	$.ajax({
+		url: base_url + "admin/inventario_inactivo/cargar_datos",
+		datatype: "json",
+		success: function (obj) {
+			tabla.clear().draw();
+
+			$.each(obj, function (i, elemento) {
+				if (elemento.activo === "no") {
+					tabla.row
+						.add([
+							elemento.clave,
+							elemento.descripcion,
+							elemento.saldo_actual,
+							elemento.tipo_unidad,
+							'<button class="btn btn-danger"><i class="fa-solid fa-x"></i></button>',
+							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
+								elemento.id_prod +
+								'))"><i class="fa-solid fa-edit"></i></button>',
+						])
+						.draw()
+						.node();
+				}
+			});
+			cargar_categorias();
+		},
+	});
+}
+
+function datos_modal(id_producto) {
+	$.ajax({
+		url: base_url + "admin/inventario_inactivo/detalle_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function (obj) {
+			$("#clave_modal").val(obj.clave);
+			document.getElementById("categoria_modal").value = obj.id_cat;
+			$("#desc_modal").val(obj.descripcion);
+			document.getElementById("unidad_modal").value = obj.tipo_unidad;
+			$("#saldo_modal").val(obj.saldo_actual);
+			document.form.btn.value = obj.id_prod;
+		},
+	});
+}
+
+function cargar_categorias() {
+	$.ajax({
+		url: base_url + "admin/inventario_inactivo/cargar_cat",
+		datatype: "json",
+		method: "get",
+		success: function (obj) {
+			obj.forEach(llenar_cat);
+		},
+	});
+}
+
+function llenar_cat(item, index) {
+	$("#categoria_modal").append(
+		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
+	);
+}

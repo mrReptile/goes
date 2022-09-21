@@ -23,7 +23,7 @@ $(document).ready(function () {
 
 function cargar_datos() {
 	$.ajax({
-		url: base_url + "sistema/inventario_sistema/cargar_datos",
+		url: base_url + "sistema/inventario_inactivo/cargar_datos",
 		datatype: "json",
 		success: function (obj) {
 			tabla.clear().draw();
@@ -52,7 +52,7 @@ function cargar_datos() {
 
 function cargar_categorias() {
     $.ajax({
-        url: base_url + "sistema/inventario_sistema/cargar_cat",
+        url: base_url + "sistema/inventario_inactivo/cargar_cat",
         datatype : "json",
         method : "get",
         success: function(obj) {
@@ -69,7 +69,7 @@ function llenar_cat(item, index){
 
 function datos_modal(id_producto) {
 	$.ajax({
-		url: base_url + "sistema/inventario_sistema/detalle_producto",
+		url: base_url + "sistema/inventario_inactivo/detalle_producto",
 		datatype: "json",
 		method: "post",
 		data: { id_producto: id_producto },

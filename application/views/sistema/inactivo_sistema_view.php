@@ -55,7 +55,7 @@
 
   <div id="editar" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
-      <form id="form" name="form" role="form" action="<?= base_url(); ?>sistema/inventario_sistema/modificar_producto" method="post">
+      <form id="form" name="form" role="form" action="<?= base_url(); ?>sistema/inventario_inactivo/modificar_producto" method="post">
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>

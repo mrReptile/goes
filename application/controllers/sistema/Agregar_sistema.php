@@ -38,24 +38,25 @@ class Agregar_sistema extends CI_Controller{
 
         if($imagen == "" || $imagen == null){
 
-            $imagen = "no-foto.jpg";
+            $nombre_imagen = "no-foto";
 
         }
         else{
-
+            $nombre_imagen = $noEmpleado;
             $config = array(
                 'upload_path' => "./static/assets/images/empleados",
                 'allowed_types' => "gif|jpg|png|jpeg",
                 'overwrite' => TRUE,
                 'max_size' => "2048000",
                 'max_height' => "1080",
-                'max_width' => "1080"
+                'max_width' => "1080",
+                'file_name' => $noEmpleado. ".jpg",
             );
     
             $this->load->library('upload', $config);
     
             if ($this->upload->do_upload('image_pfp')) {
-                //$this->load->view('agregar_sistema_view');
+                
             } else {
                 $this->session->set_flashdata("mensaje_alta_error", "la imagen debe ser menor a 2mb y con resolución inferior a 1080 x 1080");
                 $this->load->view('sistema/agregar_sistema_view');
@@ -71,7 +72,7 @@ class Agregar_sistema extends CI_Controller{
             "amaterno" => $amaterno,
             "depto" => $depto,
             "puesto" => $puesto,
-            "imagen" => $imagen, 
+            "imagen" => $nombre_imagen, 
             "plaza" => $plaza,
             "usuario" => $nivel_usuario,
             "correo" => $correo  
@@ -81,11 +82,11 @@ class Agregar_sistema extends CI_Controller{
         
         if($alta_usuario["resultado"]){
             $this->session->set_flashdata("mensaje_alta_correcto", $alta_usuario["mensaje"]);
-            redirect('sistema/agregar_sistema_view');
+            redirect('sistema/agregar_sistema');
         }
         else{
             $this->session->set_flashdata("mensaje_alta_error", $alta_usuario["mensaje"]);
-            redirect('sistema/agrega_sistema_view');
+            redirect('sistema/agregar_sistema');
         }
     }
 

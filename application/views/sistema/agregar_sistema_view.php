@@ -21,7 +21,7 @@
       </div>
 
       <?php if( $this->session->flashdata('mensaje_alta_correcto') ) {?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_alta_correcto') ?></div>
+        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_alta_correcto') ?></div>
       <?php } ?>
 
       <!-- mensaje de error para cualquier fallo en formulario -->
@@ -53,7 +53,7 @@
                         <label for="image_pfp">
                           <i class="fa fa-edit i-pfp"></i>
                         </label>
-                        <input id="image_pfp" name="image_pfp" type="file" style="display: none;" />
+                        <input id="image_pfp" name="image_pfp" type="file" style="display: none;" onchange="cargar_imagen()"/>
 
                         <!-- Este input es que contiene el nombre del archivo, de aqui se envia al controller -->
                         <input id="image_name" name="image_name" type="text" hidden>
@@ -64,7 +64,7 @@
                   <div class="form-group">
                     <label class="col-sm-2 control-label">No. de empleado: </label>
                     <div class="col-sm-2">
-                      <input id="no_empleado" name="no_empleado" type="text" class="form-control" placeholder="">
+                      <input id="no_empleado" name="no_empleado" type="text" class="form-control" placeholder="" required>
                     </div>
                     <label class="col-sm-5 control-label">Nivel de usuario: </label>
                     <div class="col-sm-2">
@@ -93,42 +93,42 @@
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Nombre: </label>
                     <div class="col-sm-4">
-                      <input id="nombre" name="nombre" type="text" class="form-control" placeholder="">
+                      <input id="nombre" name="nombre" type="text" class="form-control" placeholder="" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Apellido Paterno: </label>
                     <div class="col-sm-4">
-                      <input id="apaterno" name="apaterno" type="text" class="form-control" placeholder="">
+                      <input id="apaterno" name="apaterno" type="text" class="form-control" placeholder="" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Apellido Materno: </label>
                     <div class="col-sm-4">
-                      <input id="amaterno" name="amaterno" type="text" class="form-control" placeholder="">
+                      <input id="amaterno" name="amaterno" type="text" class="form-control" placeholder="" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Puesto: </label>
                     <div class="col-sm-3">
-                      <input id="puesto" name="puesto" type="text" class="form-control" placeholder="">
+                      <input id="puesto" name="puesto" type="text" class="form-control" placeholder="" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Plaza: </label>
                     <div class="col-sm-3">
-                      <input id="plaza" name="plaza" type="text" class="form-control" placeholder="">
+                      <input id="plaza" name="plaza" type="text" class="form-control" placeholder=""  required oninput="this.value = this.value.toUpperCase()">
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Correo Eléctronico: </label>
                     <div class="col-sm-4">
-                      <input id="correo" name="correo" type="mail" class="form-control" placeholder="">
+                      <input id="correo" name="correo" type="email" class="form-control" placeholder="" required>
                     </div>
                   </div>
 

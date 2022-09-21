@@ -29,6 +29,7 @@ function cargar_imagen() {
 			if (filename.indexOf("\\") === 0 || filename.indexOf("/") === 0) {
 				filename = filename.substring(1);
 			}
+
 			$("#image_name").val(filename);
 		}
 	});
