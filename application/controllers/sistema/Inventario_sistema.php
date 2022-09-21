@@ -22,6 +22,10 @@ class Inventario_sistema extends CI_Controller{
         $this->load->view("sistema/inventario_sistema_view");
     }
 
+    public function inactivo(){
+        $this->load->view("sistema/inactivo_sistema_view");
+    }
+
     
     public function cargar_datos()
     {
