@@ -43,7 +43,7 @@ class Usuarios_sistema extends CI_Controller
 
     public function modificar_usuario()
     {
-
+        $imagen = $this->input->post("image_name");
         $id_empleado = $this->input->post("btn_alta");
         $numEmp = $this->input->post("num_modal");
         $idDireccion = $this->input->post("direccion_modal");
@@ -53,7 +53,37 @@ class Usuarios_sistema extends CI_Controller
         $amaterno = $this->input->post("amaterno_modal");
         $puesto = $this->input->post("puesto_modal");
         $plaza = $this->input->post("plaza_modal");
+        $nivel_usuario = $this->input->post("nivel_usuario");
         $correo = $this->input->post("correo_modal");
+
+        if($imagen == "" || $imagen == null){
+
+            $nombre_imagen = "no-foto";
+
+        }
+        else{
+            $nombre_imagen = $numEmp;
+            $config = array(
+                'upload_path' => "./static/assets/images/empleados",
+                'allowed_types' => "gif|jpg|png|jpeg",
+                'overwrite' => TRUE,
+                'max_size' => "2048000",
+                'max_height' => "1080",
+                'max_width' => "1080",
+                'file_name' => $numEmp. ".jpg",
+            );
+    
+            $this->load->library('upload', $config);
+    
+            if ($this->upload->do_upload('image_pfp')) {
+                
+            } else {
+                $this->session->set_flashdata("mensaje_alta_error", "la imagen debe ser menor a 2mb y con resolución inferior a 1080 x 1080");
+                print_r($this->upload->display_errors());
+                print_r($config);
+            }
+
+        }
 
         $data = array(
             'id_empleado' => $id_empleado,
@@ -64,7 +94,9 @@ class Usuarios_sistema extends CI_Controller
             'amaterno' => $amaterno,
             'idDepto' => $idDpto,
             'puesto' => $puesto,
+            'foto' => $nombre_imagen,
             'plaza' => $plaza,
+            'usuario' => $nivel_usuario,
             'correo' => $correo
         );
 

@@ -66,9 +66,7 @@ function cargar_usuarios() {
 				}
 			});
 			// una vez cargados los datos, se manda a llenar los selects que tenga el modal
-			//cargar_dependencias();
 			cargar_direcciones();
-            //cargar_dptos();
 		},
 	});
 }
@@ -85,6 +83,7 @@ function cargar_detalles(id_usuario) {
 			$("#apaterno_modal").val(obj.Apaterno);
 			$("#amaterno_modal").val(obj.Amaterno);
 			$("#puesto_modal").val(obj.puesto);
+			$("#image_name").val(obj.foto);
 			$("#plaza_modal").val(obj.plaza);
 			$("#correo_modal").val(obj.email);
 			$("#pfp").attr("src", base_url + "static/assets/images/empleados/" + obj.foto);

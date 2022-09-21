@@ -44,7 +44,7 @@
 
     <div id="editar" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
-            <form id="form_alta" name="form_alta" role="form" action="<?= base_url(); ?>sistema/Usuarios_sistema/modificar_usuario" method="post">
+            <form id="form_alta" name="form_alta" role="form" action="<?= base_url(); ?>sistema/Usuarios_sistema/modificar_usuario" method="post" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -61,12 +61,12 @@
 
                         <div class="row inputs">
                             <div class="div-pfp">
-                                <img id="pfp" class="img-pfp" src="" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
+                                <img id="pfp" class="img-pfp" src="<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
 
                                 <label for="image_pfp">
                                     <i class="fa fa-edit i-pfp"></i>
                                 </label>
-                                <input id="image_pfp" name="image_pfp" type="file" style="display: none;" onchange="cargar_imagen()" />
+                                <input id="image_pfp" name="image_pfp" type="file" style="display: none;" />
 
                                 <!-- Este input es que contiene el nombre del archivo, de aqui se envia al controller para comprobación -->
                                 <input id="image_name" name="image_name" type="text" hidden>
@@ -146,7 +146,7 @@
 
                     <div class="modal-footer">
                         <button class="btn btn-danger" data-dismiss="modal"><i class="fa fa-x"></i> Cancelar</button>
-                        <button id="btn_alta" name="btn_alta" class="btn btn-success" value=""><i class="fa fa-check"></i> Guardar </button>
+                        <button id="btn_alta" name="btn_alta" type="submit" class="btn btn-success" value=""><i class="fa fa-check"></i> Guardar </button>
                     </div>
                 </div>
             </form>

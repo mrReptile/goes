@@ -19,7 +19,7 @@ class Usuarios_model extends CI_Model{
     public function modificarUsuario($data){
 
         $this->db->query(
-            "CALL modificar_empleado( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )",
+            "CALL modificar_empleado( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )",
             array(
                 $data['id_empleado'],
                 $data['numEmp'],
@@ -29,7 +29,9 @@ class Usuarios_model extends CI_Model{
                 $data['amaterno'],
                 $data['idDepto'],
                 $data['puesto'],
+                $data['foto'],
                 $data['plaza'],
+                $data['usuario'],
                 $data['correo']
             )
         );
