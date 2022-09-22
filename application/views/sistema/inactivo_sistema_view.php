@@ -114,8 +114,28 @@
         </div>
       </form>
     </div>
-
   </div>
+
+  <div id="activar" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_activar" name="form_activar" action="<?= base_url(); ?>/sistema/inventario_inactivo/activar_producto" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>¡Atención!</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h3>¿Esta seguro que quiere ACTIVAR este producto?</h3>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+                        <button id="btn_activar" name="btn_activar" class="btn btn-success" value=""> Aceptar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
   <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/inventario_inactivo_sistema.js"></script>

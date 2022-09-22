@@ -51,6 +51,7 @@ function llenar_direcciones(item, index) {
 	$("#direccion").append(
 		"<option value=" + item.idDireccion + ">" + item.Nombre + "</option>"
 	);
+	
 	$id = document.getElementById('direccion').value;
 	cargar_dptos($id);
 }

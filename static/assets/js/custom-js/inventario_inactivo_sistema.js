@@ -36,7 +36,9 @@ function cargar_datos() {
 							elemento.descripcion,
 							elemento.saldo_actual,
 							elemento.tipo_unidad,
-							'<button class="btn btn-danger"><i class="fa-solid fa-x"></i></button>',
+							'<button class="btn btn-danger" data-toggle="modal" data-target="#activar" onclick=confirmar_activar('+
+							elemento.id_prod +
+							')><i class="fa-solid fa-x"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
 								elemento.id_prod +
 								'))"><i class="fa-solid fa-edit"></i></button>',
@@ -82,4 +84,8 @@ function datos_modal(id_producto) {
 			document.form.btn.value = obj.id_prod;
 		},
 	});
+}
+
+function confirmar_activar(id_prod){
+	document.form_activar.btn_activar.value = id_prod;
 }

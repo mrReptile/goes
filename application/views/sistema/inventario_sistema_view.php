@@ -114,8 +114,29 @@
         </div>
       </form>
     </div>
-
   </div>
+
+  <!-- modal para cuando se quiere dar de baja un producto -->
+  <div id="baja" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_baja" name="form_baja" action="<?= base_url(); ?>/sistema/inventario_sistema/baja_producto" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>¡Atención!</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h3>¿Esta seguro que quiere dar de BAJA este producto?</h3>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+                        <button id="btn_baja" name="btn_baja" class="btn btn-success" value=""> Aceptar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
   <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/inventario_sistema.js"></script>

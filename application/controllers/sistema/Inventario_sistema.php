@@ -21,11 +21,6 @@ class Inventario_sistema extends CI_Controller{
     {
         $this->load->view("sistema/inventario_sistema_view");
     }
-
-    public function inactivo(){
-        $this->load->view("sistema/inactivo_sistema_view");
-    }
-
     
     public function cargar_datos()
     {
@@ -74,6 +69,21 @@ class Inventario_sistema extends CI_Controller{
         else{
             $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
         }
+        redirect('sistema/inventario_sistema');
+    }
+
+    public function baja_producto(){
+        $id_prod = $this->input->post("btn_baja");
+
+        $obj = $this->Inventario_model->bajaProducto($id_prod);
+        
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
         redirect('sistema/inventario_sistema');
     }
 

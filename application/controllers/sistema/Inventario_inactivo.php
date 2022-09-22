@@ -73,5 +73,20 @@ class Inventario_inactivo extends CI_Controller{
         redirect('sistema/inventario_inactivo');
     }
 
+    
+    public function activar_producto(){
+        $id_prod = $this->input->post("btn_activar");
+
+        $obj = $this->Inventario_model->activarProducto($id_prod);
+
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        redirect('sistema/inventario_inactivo');
+    }
 
 }

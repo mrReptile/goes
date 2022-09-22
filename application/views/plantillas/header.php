@@ -21,10 +21,6 @@
 <!-- DateTime Picker  -->
 <link rel="stylesheet" href="<?= base_url() ?>static/assets/css/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.css" />
 
-
-<!-- Switch Buttons  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/switch-buttons/switch-buttons.css" />
-
 <!-- Fonts  -->
 <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,300' rel='stylesheet' type='text/css'>
 <link href='<?= base_url() ?>static/assets/css/fontawesome/css/all.min.css' rel='stylesheet'>

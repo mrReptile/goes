@@ -57,4 +57,34 @@ class Inventario_model extends CI_Model {
 
     }
 
+    public function activarProducto($id_prod){
+        $this->db->query("CALL activar_producto(?)", $id_prod);
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha activado el producto";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "No se ha podido activar el producto";
+        }
+
+        return $obj;
+    }
+
+    public function bajaProducto($id_prod){
+        $this->db->query("CALL baja_producto(?)", $id_prod);
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha dado de baja el producto";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "No se ha podido dar de baja el producto";
+        }
+
+        return $obj;
+    }
+
 }

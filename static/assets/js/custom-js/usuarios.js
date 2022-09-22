@@ -86,7 +86,7 @@ function cargar_detalles(id_usuario) {
 			$("#image_name").val(obj.foto);
 			$("#plaza_modal").val(obj.plaza);
 			$("#correo_modal").val(obj.email);
-			$("#pfp").attr("src", base_url + "static/assets/images/empleados/" + obj.foto);
+			nueva_img(obj.foto);		
 			cargar_dptos(obj.idDireccion, obj.idDepto);
 
 			//para mostrar el valor que contiene el usuario se usa lo siguiente
@@ -111,7 +111,7 @@ function cargar_dptos(idDireccion, idDepto) {
 			obj.forEach(llenar_dptos);
 
 			//una vez lleno el select de departamentos se asigna el valor al select
-			//dependiendo del valor que tenga eñ departmento del usuario
+			//dependiendo del valor que tenga el departmento del usuario
 			document.getElementById("dpto_modal").value = idDepto; 
 		},
 	});
@@ -187,4 +187,8 @@ function cargar_imagen() {
 			$("#image_name").val(filename);
 		}
 	});
+}
+
+function nueva_img(foto){
+	$("#pfp").attr("src", base_url + "static/assets/images/empleados/" + foto);	
 }

@@ -36,7 +36,10 @@ function cargar_datos() {
 							elemento.descripcion,
 							elemento.saldo_actual,
 							elemento.tipo_unidad,
-							'<button class="btn btn-success"><i class="fa-solid fa-check"></i></button>',
+							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja('+ 
+							elemento.id_prod +
+							')"><i class="fa-solid fa-check"></i></button>',
+
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
 								elemento.id_prod +
 								'))"><i class="fa-solid fa-edit"></i></button>',
@@ -82,4 +85,8 @@ function llenar_cat(item, index) {
 	$("#categoria_modal").append(
 		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
 	);
+}
+
+function confirmar_baja(id_prod){
+	document.form_baja.btn_baja.value = id_prod;
 }

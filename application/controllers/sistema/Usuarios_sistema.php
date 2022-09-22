@@ -79,8 +79,6 @@ class Usuarios_sistema extends CI_Controller
                 
             } else {
                 $this->session->set_flashdata("mensaje_alta_error", "la imagen debe ser menor a 2mb y con resolución inferior a 1080 x 1080");
-                print_r($this->upload->display_errors());
-                print_r($config);
             }
 
         }
@@ -108,7 +106,7 @@ class Usuarios_sistema extends CI_Controller
             $this->session->set_flashdata("mensaje_usuario_2", $update["mensaje"]);
         }
 
-        redirect('sistema/Usuarios_sistema');
+        redirect('sistema/Usuarios_sistema', 'refresh');
     }
 
     public function baja_usuario()
