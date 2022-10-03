@@ -21,7 +21,7 @@
       </div>
 
       <!-- mensaje para cuando se ha realizado una operacion de forma correcta -->
-      <?php if( $this->session->flashdata('mensaje_alta_correcto') ) {?>
+      <?php if ($this->session->flashdata('mensaje_alta_correcto')) { ?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_alta_correcto') ?></div>
       <?php } ?>
 
@@ -43,8 +43,8 @@
 
                 <div class="panel-body">
 
-                <!-- div para mostrar la imagen de perfil que se sube -->
-                <!-- la actualizacion del image source es mediante un js de esta forma el usuario tiene una vista previa de como queda la imagen -->
+                  <!-- div para mostrar la imagen de perfil que se sube -->
+                  <!-- la actualizacion del image source es mediante un js de esta forma el usuario tiene una vista previa de como queda la imagen -->
                   <div class="form-group">
                     <label class="col-sm-5 control-label"></label>
                     <div class="col-sm-6">
@@ -54,7 +54,7 @@
                         <label for="image_pfp">
                           <i class="fa fa-edit i-pfp"></i>
                         </label>
-                        <input id="image_pfp" name="image_pfp" type="file" style="display: none;" onchange="cargar_imagen()"/>
+                        <input id="image_pfp" name="image_pfp" type="file" style="display: none;" onchange="cargar_imagen()" />
 
                         <!-- Este input es que contiene el nombre del archivo, de aqui se envia al controller -->
                         <input id="image_name" name="image_name" type="text" hidden>
@@ -122,7 +122,7 @@
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Plaza: </label>
                     <div class="col-sm-3">
-                      <input id="plaza" name="plaza" type="text" class="form-control" placeholder=""  required oninput="this.value = this.value.toUpperCase()">
+                      <input id="plaza" name="plaza" type="text" class="form-control" placeholder="" required oninput="this.value = this.value.toUpperCase()">
                     </div>
                   </div>
 
