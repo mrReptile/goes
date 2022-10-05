@@ -87,4 +87,46 @@ class Inventario_model extends CI_Model {
         return $obj;
     }
 
+    public function altaProducto($data){
+        $query = $this->db->query("CALL alta_producto(?, ?, ?, ?, ?)", array(
+            $data["clave"], 
+            $data["desc"], 
+            $data["categoria"], 
+            $data["tipo_unidad"], 
+            $data["cantidad"]
+        ));
+
+        if( $this->db->affected_rows() > 0 ){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha registrado el producto";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "No se ha podido registrar el producto";
+        }
+
+        //La siguiente linea ayuda a que se puedan sincronizar los queries+
+        //De lo contrario no se podran ejecutar
+        mysqli_next_result($this->db->conn_id);
+        return $obj;
+    }
+
+    public function claveCheck($clave){
+
+        $query = $this->db->query("CALL clave_check(?)", $clave);
+
+        if($query->num_rows() > 0){
+            $obj["resultado"] = false;
+        }
+        else{
+            $obj["resultado"] = true;
+        }
+        
+        //La siguiente linea ayuda a que se puedan sincronizar los queries+
+        //De lo contrario no se podran ejecutar
+        mysqli_next_result($this->db->conn_id);
+        return $obj;
+
+    }
+
 }

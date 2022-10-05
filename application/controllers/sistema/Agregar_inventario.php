@@ -28,20 +28,57 @@ class Agregar_inventario extends CI_Controller{
     public function alta_producto(){
 
         //con las siguientes reglas se ayuda a que los campos sean requeridos antes de enviarse
-        $this->form_validation->set_rules('clave', 'clave', 'required');
+        $this->form_validation->set_rules('clave', 'clave', 'required|callback_clave_check');
         $this->form_validation->set_rules('desc', 'desc', 'required');
         $this->form_validation->set_rules('categoria', 'categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'tipo_unidad', 'required');
-        $this->form_validation->set_rules('cantidad', 'cantidad', 'required');
+        $this->form_validation->set_rules('cantidad', 'cantidad', 'required|integer');
 
+        $clave = $this->input->post("clave");
+        $desc = $this->input->post("desc");
+        $categoria = $this->input->post("categoria");
+        $tipo_unidad = $this->input->post("tipo_unidad");
+        $cantidad = $this->input->post("cantidad");
+
+        //ahora se valida las reglas que se han escrito arriba se ejercen
+        //de lo contrario mostra el mensaje de que hay un error en el formulario
         if($this->form_validation->run()){
-            
+         
+            $data = array(
+                'clave' => $clave,
+                'desc' => $desc,
+                'categoria' => $categoria,
+                'tipo_unidad' => $tipo_unidad,
+                'cantidad' => $cantidad
+            );
+
+            $obj = $this->Inventario_model->altaProducto($data);
+
+            if($obj["resultado"]){
+                $this->session->set_flashdata("mensaje_alta_correcto", $obj["mensaje"]);
+            }else{
+                $this->session->set_flashdata("mensaje_alta_error", $obj["mensaje"]);
+            }
+
         }
         else{
 
             $this->session->set_flashdata("mensaje_alta_error", "Error en el formulario");
         }
+
         redirect("sistema/agregar_inventario");
+    }
+
+    public function clave_check($clave){
+
+        $obj = $this->Inventario_model->claveCheck($clave);
+        if($obj["resultado"]){
+            return true;
+        }
+        else{
+            return false;
+        }
+
     }
 
     public function cargar_cat(){

@@ -83,7 +83,7 @@
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Cantidad: </label>
                                         <div class="col-sm-2">
-                                            <input class="form-control" type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
+                                            <input id="cantidad" name="cantidad" class="form-control" type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
                                         </div>
                                     </div>
 
