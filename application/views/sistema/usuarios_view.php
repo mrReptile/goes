@@ -17,11 +17,15 @@
                 <h1> Lista de usuarios </h1>
             </div>
             <?php if ($this->session->flashdata('mensaje_usuario_1')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_usuario_1'); ?></div>
+                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_usuario_1'); ?>
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_usuario_2')) { ?>
-                <div class="alert alert-danger" role="alert"> <?= $this->session->flashdata('mensaje'); ?> </div>
+                <div class="alert alert-danger" role="alert"> <?= $this->session->flashdata('mensaje'); ?>
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                </div>
             <?php } ?>
 
             <table id="tabla">
@@ -124,14 +128,14 @@
                         <div class="row inputs">
                             <div class="col col-md-8">
                                 <label>Puesto:</label>
-                                <input id="puesto_modal" name="puesto_modal" class="form-control" type="text" required>
+                                <input id="puesto_modal" name="puesto_modal" class="form-control" type="text" required oninput="this.value = this.value.toUpperCase()">
                             </div>
                         </div>
 
                         <div class="row inputs">
                             <div class="col col-md-8">
                                 <label>Plaza:</label>
-                                <input id="plaza_modal" name="plaza_modal" class="form-control" type="text" required>
+                                <input id="plaza_modal" name="plaza_modal" class="form-control" type="text" required oninput="this.value = this.value.toUpperCase()">
                             </div>
                         </div>
 

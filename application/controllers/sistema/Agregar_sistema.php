@@ -86,7 +86,7 @@ class Agregar_sistema extends CI_Controller{
         }
         else{
             $this->session->set_flashdata("mensaje_alta_error", $alta_usuario["mensaje"]);
-            redirect('sistema/agregar_sistema');
+            redirect('sistema/usuarios_sistema');
         }
     }
 

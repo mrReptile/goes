@@ -53,6 +53,9 @@ class Inventario_model extends CI_Model {
             $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
         }
 
+        //La siguiente linea ayuda a que se puedan sincronizar los queries+
+        //puede desactivarse solo se usa para lo antes mencionado
+        mysqli_next_result($this->db->conn_id);
         return $obj;
 
     }
@@ -106,27 +109,9 @@ class Inventario_model extends CI_Model {
         }
 
         //La siguiente linea ayuda a que se puedan sincronizar los queries+
-        //De lo contrario no se podran ejecutar
+        //puede desactivarse solo se usa para lo antes mencionado
         mysqli_next_result($this->db->conn_id);
         return $obj;
-    }
-
-    public function claveCheck($clave){
-
-        $query = $this->db->query("CALL clave_check(?)", $clave);
-
-        if($query->num_rows() > 0){
-            $obj["resultado"] = false;
-        }
-        else{
-            $obj["resultado"] = true;
-        }
-        
-        //La siguiente linea ayuda a que se puedan sincronizar los queries+
-        //De lo contrario no se podran ejecutar
-        mysqli_next_result($this->db->conn_id);
-        return $obj;
-
     }
 
 }

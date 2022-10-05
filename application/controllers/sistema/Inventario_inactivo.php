@@ -7,7 +7,10 @@ class Inventario_inactivo extends CI_Controller{
     function __construct()
     {
         parent::__construct();
+
         $this->load->model('Inventario_model');
+        $this->load->library('form_validation');
+
         if(!$this->session->userdata('sesion_activa')){
             redirect('login');
         }
@@ -46,6 +49,15 @@ class Inventario_inactivo extends CI_Controller{
 
     public function modificar_producto(){
 
+        //se establecen las reglas sobre el formulario 
+        $this->form_validation->set_rules('btn', 'Btn', 'required');
+        $this->form_validation->set_rules('clave_modal', 'Clave', 'required');
+        $this->form_validation->set_rules('categoria_modal', 'Categoria', 'required');
+        $this->form_validation->set_rules('desc_modal', 'Desc', 'required');
+        $this->form_validation->set_rules('unidad_modal', 'Unidad', 'required');
+        $this->form_validation->set_rules('saldo_modal', 'Saldo', 'required|numeric');
+
+        //se obitienen los datos del formulario
         $id_producto = $this->input->post("btn");
         $clave = $this->input->post("clave_modal");
         $categoria = $this->input->post("categoria_modal");
@@ -53,23 +65,31 @@ class Inventario_inactivo extends CI_Controller{
         $unidad = $this->input->post("unidad_modal");
         $saldo = $this->input->post("saldo_modal");
         
-        $data = array(
-            'id_prod'     => $id_producto,
-            'clave'       => $clave,
-            'descripcion' => $descripcion,
-            'unidad'      => $unidad,
-            'saldo'       => $saldo,
-            'categoria'   => $categoria,
-        );
+        if($this->form_validation->run()){
 
-        $obj = $this->Inventario_model->modificarProducto($data);
-        
-        if( !$obj["resultado"] ){
-            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            $data = array(
+                'id_prod'     => $id_producto,
+                'clave'       => $clave,
+                'descripcion' => $descripcion,
+                'unidad'      => $unidad,
+                'saldo'       => $saldo,
+                'categoria'   => $categoria,
+            );
+    
+            $obj = $this->Inventario_model->modificarProducto($data);
+            
+            if( !$obj["resultado"] ){
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"] . " con clave: " . $clave);
+            }
+            else{
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            }
+
         }
         else{
-            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, debe de completar todos los campos");
         }
+
         redirect('sistema/inventario_inactivo');
     }
 

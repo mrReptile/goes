@@ -115,7 +115,7 @@
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Puesto: </label>
                     <div class="col-sm-3">
-                      <input id="puesto" name="puesto" type="text" class="form-control" placeholder="" required>
+                      <input id="puesto" name="puesto" type="text" class="form-control" placeholder="" required oninput="this.value = this.value.toUpperCase()">
                     </div>
                   </div>
 

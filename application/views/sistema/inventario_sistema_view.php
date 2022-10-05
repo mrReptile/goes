@@ -24,11 +24,15 @@
       </div>
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?></div>
+        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
       <?php } ?>
 
       <table id="tabla">
@@ -60,9 +64,6 @@
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
             <h2>Editar producto</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
-            <?php if ($this->session->flashdata('mensaje_error_modal')) { ?>
-              <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
-            <?php } ?>
           </div>
 
           <div class="modal-body">

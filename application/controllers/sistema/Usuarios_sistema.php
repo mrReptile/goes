@@ -101,7 +101,7 @@ class Usuarios_sistema extends CI_Controller
         $update = $this->Usuarios_model->modificarUsuario($data);
 
         if ($update["resultado"]) {
-            $this->session->set_flashdata("mensaje_usuario_1", $update["mensaje"]);
+            $this->session->set_flashdata("mensaje_usuario_1", $update["mensaje"] . ": " . $nombre . " " . $apaterno);
         } else {
             $this->session->set_flashdata("mensaje_usuario_2", $update["mensaje"]);
         }

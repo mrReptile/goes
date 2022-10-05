@@ -28,7 +28,8 @@ class Agregar_inventario extends CI_Controller{
     public function alta_producto(){
 
         //con las siguientes reglas se ayuda a que los campos sean requeridos antes de enviarse
-        $this->form_validation->set_rules('clave', 'clave', 'required|callback_clave_check');
+        //para mayor documentacion sobre esto: https://codeigniter.com/userguide3/libraries/form_validation.html
+        $this->form_validation->set_rules('clave', 'clave', 'required');
         $this->form_validation->set_rules('desc', 'desc', 'required');
         $this->form_validation->set_rules('categoria', 'categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'tipo_unidad', 'required');
@@ -63,22 +64,10 @@ class Agregar_inventario extends CI_Controller{
         }
         else{
 
-            $this->session->set_flashdata("mensaje_alta_error", "Error en el formulario");
+            $this->session->set_flashdata("mensaje_alta_error", "Error en el formulario, faavor de llenar todos los campos");
         }
 
         redirect("sistema/agregar_inventario");
-    }
-
-    public function clave_check($clave){
-
-        $obj = $this->Inventario_model->claveCheck($clave);
-        if($obj["resultado"]){
-            return true;
-        }
-        else{
-            return false;
-        }
-
     }
 
     public function cargar_cat(){
