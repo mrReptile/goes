@@ -75,4 +75,19 @@ class Inventario_admin extends CI_Controller {
         redirect('admin/inventario_admin');
     }
 
+    public function baja_producto(){
+        $id_prod = $this->input->post("btn_baja");
+
+        $obj = $this->Inventario_model->bajaProducto($id_prod);
+        
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        redirect('admin/inventario_admin');
+    }
+
 }

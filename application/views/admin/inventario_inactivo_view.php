@@ -24,11 +24,15 @@
       </div>
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?></div>
+        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
       <?php } ?>
 
       <table id="tabla">
@@ -116,6 +120,28 @@
     </div>
 
   </div>
+
+    <!-- modal para activar el producto -->
+    <div id="activar" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_activar" name="form_activar" action="<?= base_url(); ?>/admin/inventario_inactivo/activar_producto" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>¡Atención!</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <h3>¿Esta seguro que quiere ACTIVAR este producto?</h3>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+                        <button id="btn_activar" name="btn_activar" class="btn btn-success" value=""> Aceptar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 
 
   <?php $this->load->view('plantillas/footer'); ?>

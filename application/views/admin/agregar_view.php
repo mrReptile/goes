@@ -39,7 +39,7 @@
                             <div class="panel-heading">
                                 Registro
                             </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>sistema/Agregar_inventario/alta_producto" method="post" enctype="multipart/form-data">
+                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>admin/Agregar/alta_producto" method="post" enctype="multipart/form-data">
 
                                 <div class="panel-body">
 
@@ -53,7 +53,7 @@
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Descripción: </label>
                                         <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="desc" id="desc" required></textarea>
+                                            <textarea class="form-control modal-text" name="desc" id="desc" maxlength="255"  placeholder="Máximo 255 caracteres" required></textarea>
                                         </div>
                                     </div>
 
@@ -111,6 +111,7 @@
   <!-- Content Block Ends Here (right box)-->
 
   <?php $this->load->view('plantillas/footer'); ?>
+  <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_producto_admin.js"></script>
 
 </body>
 

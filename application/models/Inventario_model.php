@@ -55,7 +55,7 @@ class Inventario_model extends CI_Model {
 
         //La siguiente linea ayuda a que se puedan sincronizar los queries+
         //puede desactivarse solo se usa para lo antes mencionado
-        mysqli_next_result($this->db->conn_id);
+        //mysqli_next_result($this->db->conn_id);
         return $obj;
 
     }
@@ -110,7 +110,7 @@ class Inventario_model extends CI_Model {
 
         //La siguiente linea ayuda a que se puedan sincronizar los queries+
         //puede desactivarse solo se usa para lo antes mencionado
-        mysqli_next_result($this->db->conn_id);
+        //mysqli_next_result($this->db->conn_id);
         return $obj;
     }
 

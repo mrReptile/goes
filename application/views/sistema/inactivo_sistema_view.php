@@ -120,6 +120,7 @@
     </div>
   </div>
 
+  <!-- modal para activar el producto -->
   <div id="activar" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
             <form id="form_activar" name="form_activar" action="<?= base_url(); ?>/sistema/inventario_inactivo/activar_producto" method="post" role="form">

@@ -52,23 +52,6 @@ function cargar_datos() {
 	});
 }
 
-function cargar_categorias() {
-    $.ajax({
-        url: base_url + "sistema/inventario_inactivo/cargar_cat",
-        datatype : "json",
-        method : "get",
-        success: function(obj) {
-            obj.forEach(llenar_cat);
-        }
-    });
-}
-
-function llenar_cat(item, index){
-    $("#categoria_modal").append(
-        "<option value='" + item.id_cat +"'>"+ item.nombre +"</option>"
-    );
-}
-
 function datos_modal(id_producto) {
 	$.ajax({
 		url: base_url + "sistema/inventario_inactivo/detalle_producto",
@@ -84,6 +67,23 @@ function datos_modal(id_producto) {
 			document.form.btn.value = obj.id_prod;
 		},
 	});
+}
+
+function cargar_categorias() {
+    $.ajax({
+        url: base_url + "sistema/inventario_inactivo/cargar_cat",
+        datatype : "json",
+        method : "get",
+        success: function(obj) {
+            obj.forEach(llenar_cat);
+        }
+    });
+}
+
+function llenar_cat(item, index){
+    $("#categoria_modal").append(
+        "<option value='" + item.id_cat +"'>"+ item.nombre +"</option>"
+    );
 }
 
 function confirmar_activar(id_prod){
