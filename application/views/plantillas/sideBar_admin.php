@@ -1,17 +1,28 @@
 <aside class="left-panel">
 
-    <div class="user text-center">
-      <img src="<?= base_url(); ?>static/assets/images/empleados/<?= $this->session->foto?>"  onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';"class="img-circle" alt="...">
-      <h4 class="user-name" aria-expanded="false"><?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?></h4>
-    </div>
+  <div class="user text-center">
+    <img src="<?= base_url(); ?>static/assets/images/empleados/<?= $this->session->foto ?>" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
+    <h4 class="user-name" aria-expanded="false"><?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?></h4>
+  </div>
 
-    <nav class="navigation">
-      <ul class="list-unstyled">
-        <li><a href = "<?=base_url()?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
-        <li><a href = "<?=base_url()?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label">Inventario activo</span></a></li>
-        <li><a href = "<?=base_url()?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label">Inventario inactivo</span></a></li>
-        <li><a href = "<?=base_url()?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label">Añadir</span></a></li>
-      </ul>
-    </nav>
+  <nav class="navigation">
+    <ul class="list-unstyled">
+      <li><a href="<?= base_url() ?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
+      <li class="has-sumbenu">
+        <a href="#">
+          <i class="fa fa-edit"></i>
+          <span class="nav-label">Modificar inventario</span>
+        </a>
+        <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Inventario activo </strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"> <strong> Inventario inactivo </strong></span></a></li>
+        </ul>
+      </li>
 
-  </aside>
+      <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-list-check"></i><span class="nav-label">Agregar orden de compra</span></a></li>
+
+      <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label">Añadir producto nuevo</span></a></li>
+    </ul>
+  </nav>
+
+</aside>

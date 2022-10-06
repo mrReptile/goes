@@ -131,3 +131,9 @@ tr:nth-child(even)
     color: cornflowerblue;
     box-shadow: 0 0 8px 3px #B8B8B8;
   }
+
+  /* estilo sobre el dropdown menu de inventario en sidebar de admin y sistema */
+  .submenu{
+    color: grey;
+    font-size: medium;
+  }
