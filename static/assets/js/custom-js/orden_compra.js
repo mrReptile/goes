@@ -11,7 +11,7 @@ $(document).ready(function () {
 		},
 	});
 
-    tabla2 = $("#tabla-2").DataTable({
+	tabla2 = $("#tabla-2").DataTable({
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
@@ -27,7 +27,7 @@ $(document).ready(function () {
 		searching: false,
 	});
 
-    tabla_detalle_2 = $("#tabla_detalle").DataTable({
+	tabla_detalle_2 = $("#tabla_detalle").DataTable({
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
@@ -38,6 +38,7 @@ $(document).ready(function () {
 	});
 
 	cargar_datos();
+	cargar_orden();
 });
 
 function cargar_datos() {
@@ -48,32 +49,106 @@ function cargar_datos() {
 			tabla.clear().draw();
 
 			$.each(obj, function (i, elemento) {
-				if (elemento.activo === "si") {
-					tabla.row
-						.add([
-							elemento.clave,
-							elemento.descripcion,
-							elemento.saldo_actual,
-							elemento.tipo_unidad,
-							'<button class="btn btn-success" data-toggle="modal" data-target="#agregar" onclick="agregar('+ 
+				tabla.row
+					.add([
+						elemento.clave,
+						elemento.descripcion,
+						elemento.saldo_actual,
+						elemento.tipo_unidad,
+						'<button class="btn btn-success" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
 							elemento.id_prod +
-                            ", \'" +
-                            elemento.clave +
-							'\')"><i class="fa-solid fa-plus"></i></button>'
-						])
-						.draw()
-						.node();
-				}
+							')"><i class="fa-solid fa-plus"></i></button>',
+					])
+					.draw()
+					.node();
 			});
-		},
+		}
 	});
 }
 
-function agregar(id_prod, clave){
-	document.form_agregar.btn_agregar.value = id_prod;
-    document.getElementById("agregar_clave").innerHTML = clave;
+function cargar_orden(){
+	
+	$.ajax({
+		url: base_url + "admin/orden_compra/cargar_orden",
+		datatype: "json",
+		method: "post",
+		data: { 
+				id_producto: $("#btn_agregar").val(),
+				cantidad: $("#cantidad").val()
+			  },
+		success: function (obj) {
+
+			tabla2.clear().draw();
+
+			$.each(obj, function (i, elemento) {
+				tabla2.row
+					.add([
+						elemento.clave,
+						elemento.desc,
+						elemento.cantidad,
+						'<button class="btn btn-danger" onclick="eliminar('+
+						elemento.id_producto +
+						')"><i class="fa fa-trash"></i></button>'
+					])
+					.draw()
+					.node();
+			});
+
+		}
+	});
+
 }
 
-function agregar_producto(){
-    alert(document.getElementById("agregar_clave").textContent);
+function agregar(id_producto) {
+
+	$.ajax({
+		url: base_url + "admin/inventario_admin/detalle_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function (obj) {
+			document.getElementById("clave").innerHTML = obj.clave;
+			document.getElementById("desc").innerHTML = obj.descripcion;
+			document.getElementById("btn_agregar").value = obj.id_prod;
+			//para limpiar el input cada vez que se ingresa
+			$("#cantidad").val("");
+		},
+	});
+	
+}
+
+function agregar_producto() {
+
+	$.ajax({
+		url: base_url + "admin/orden_compra/agregar_producto",
+		datatype: "json",
+		method: "post",
+		data: { 
+				id_producto: $("#btn_agregar").val(),
+				cantidad: $("#cantidad").val(),
+				clave: document.getElementById("clave").innerHTML,
+				desc: document.getElementById("desc").innerHTML
+			  },
+		success: function (obj) {
+			//ua vez que se hayan guardado un producto se carga la tabla
+			cargar_orden();
+	
+		$("#agregar").modal("hide");
+
+		}
+	});
+}
+
+function eliminar(id_producto){
+
+	$.ajax({
+		url: base_url + "admin/orden_compra/eliminar_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function () {
+			cargar_orden();
+		},
+	});
+	
 }

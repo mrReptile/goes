@@ -6,10 +6,6 @@
 
 <body>
 
-  <!-- Preloader -->
-  <?php $this->load->view("plantillas/loading"); ?>
-
-
   <!---- sideBar--------->
   <?php $this->load->view("plantillas/sideBar_admin"); ?>
 
@@ -63,7 +59,9 @@
               <thead>
                 <tr>
                   <th>Clave</th>
+                  <th>Descripción</th>
                   <th>Cantidad a agregar</th>
+                  <th>Eliminar</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -77,7 +75,7 @@
               <thead>
                 <tr>
                   <th>Clave</th>
-                  <th>Descripcion</th>
+                  <th>Descripción</th>
                   <th>Saldo actual</th>
                   <th>Tipo</th>
                   <th>Agregar</th>
@@ -99,7 +97,7 @@
   <!-- modal para agregar el producto -->
   <div id="agregar" class="modal fade" role="dialog">
     <div class="modal-dialog">
-      <form id="form_agregar" name="form_agregar" role="form">
+
         <div class="modal-content">
           <div class="modal-header">
             <h4>Agregar cantidad</h4>
@@ -110,7 +108,13 @@
               <div class="col col-md-12">
                 <h4>Clave del producto:</h4>
                 <strong>
-                  <h4 id="agregar_clave"></h4>
+                  <h4 id="clave"></h4>
+                </strong>
+              </div>
+              <div class="col col-md-12">
+                <h4>Descripción:</h4>
+                <strong>
+                  <h4 id="desc"></h4>
                 </strong>
               </div>
             </div>
@@ -118,7 +122,7 @@
             <div class="row inputs">
               <div class="col col-md-4">
                 <label for="agregar_cantidad">Cantidad:</label>
-                <input type="text" class="form-control">
+                <input id="cantidad" name="cantidad" type="text" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
               </div>
             </div>
           </div>
@@ -128,7 +132,7 @@
             <button id="btn_agregar" name="btn_agregar" class="btn btn-success" value="" onclick="agregar_producto()"> Aceptar </button>
           </div>
         </div>
-      </form>
+     
     </div>
   </div>
 

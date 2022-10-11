@@ -30,7 +30,9 @@
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+          <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+        </div>
       <?php } ?>
 
       <table id="tabla">

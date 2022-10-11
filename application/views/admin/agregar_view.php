@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 
 <head>
-  <?php $this->load->view('plantillas/header'); ?>
+    <?php $this->load->view('plantillas/header'); ?>
 </head>
 
 <body>
 
-  <!---- sideBar--------->
-  <?php $this->load->view("plantillas/sideBar_admin"); ?>
+    <!---- sideBar--------->
+    <?php $this->load->view("plantillas/sideBar_admin"); ?>
 
-  <section class="content">
+    <section class="content">
 
-    <?php $this->load->view('plantillas/headerBar'); ?>
+        <?php $this->load->view('plantillas/headerBar'); ?>
 
 
-    <div class="warper container-fluid">
+        <div class="warper container-fluid">
 
-    <div class="page-header">
+            <div class="page-header">
                 <h3>Registro de producto</h3>
             </div>
 
@@ -53,7 +53,7 @@
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Descripción: </label>
                                         <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="desc" id="desc" maxlength="255"  placeholder="Máximo 255 caracteres" required></textarea>
+                                            <textarea class="form-control modal-text" name="desc" id="desc" maxlength="255" placeholder="Máximo 255 caracteres" required></textarea>
                                         </div>
                                     </div>
 
@@ -104,14 +104,14 @@
             </div>
 
 
-    </div>
-    <!-- Warper Ends Here (working area) -->
+        </div>
+        <!-- Warper Ends Here (working area) -->
 
-  </section>
-  <!-- Content Block Ends Here (right box)-->
+    </section>
+    <!-- Content Block Ends Here (right box)-->
 
-  <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_producto_admin.js"></script>
+    <?php $this->load->view('plantillas/footer'); ?>
+    <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_producto_admin.js"></script>
 
 </body>
 
