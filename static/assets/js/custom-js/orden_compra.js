@@ -132,11 +132,13 @@ function agregar_producto() {
 		success: function (obj) {
 			//ua vez que se hayan guardado un producto se carga la tabla
 			cargar_orden();
-	
-		$("#agregar").modal("hide");
-
+			$("#agregar").modal("hide");
+		},
+		error: function(obj){
+			$("alert_error").show();
 		}
 	});
+
 }
 
 function eliminar(id_producto){
