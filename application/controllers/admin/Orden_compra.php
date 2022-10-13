@@ -24,6 +24,19 @@ class Orden_compra extends CI_Controller
         $this->load->view("admin/orden_compra_view");
     }
 
+    public function ordenes(){
+        $this->load->view("admin/ordenes_view");
+    }
+
+    public function cargar_ordenes(){
+        $obj = $this->orden_compra_model->cargarOrdenes();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        return $obj;
+    }
+
     public function agregar_producto()
     {
         $id_producto = $this->input->post("id_producto");
@@ -66,7 +79,7 @@ class Orden_compra extends CI_Controller
         unset($_SESSION['cart_products'][$id_producto]);
     }
 
-    public function cargar_orden()
+    public function cargar_orden_actual()
     {
 
         if ($this->session->cart_products) {
@@ -86,11 +99,21 @@ class Orden_compra extends CI_Controller
 
         if( $obj["resultado"] ){
             $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            unset($_SESSION["cart_products"]);
         }
         else{
             $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
         }
 
         redirect('admin/orden_compra');
+    }
+
+    public function ver_detalle(){
+        $num_orden = $this->input->post("num_orden");
+
+        $obj = $this->orden_compra_model->verDetalle($num_orden);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 }

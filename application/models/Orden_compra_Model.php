@@ -12,7 +12,7 @@ class Orden_compra_model extends CI_Model{
              ));
         }
 
-        if($this->db->affected_rows > 0){
+        if($this->db->affected_rows() > 0){
             $obj["resultado"] = true;
             $obj["mensaje"] = "Se ha agregado la orden de compra";
         }
@@ -23,6 +23,18 @@ class Orden_compra_model extends CI_Model{
 
         return $obj;
 
+    }
+
+    public function cargarOrdenes(){
+        $query = $this->db->query("CALL ordenes_completas()");
+        
+        return $query->result();
+    }
+
+    public function verDetalle($num_orden){
+        $query = $this->db->query("CALL detalle_orden(?)", $num_orden);
+        
+        return $query->result();
     }
 
 }

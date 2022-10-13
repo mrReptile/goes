@@ -69,7 +69,7 @@ function cargar_datos() {
 function cargar_orden(){
 	
 	$.ajax({
-		url: base_url + "admin/orden_compra/cargar_orden",
+		url: base_url + "admin/orden_compra/cargar_orden_actual",
 		datatype: "json",
 		method: "post",
 		data: { 
