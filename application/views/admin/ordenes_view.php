@@ -30,8 +30,9 @@
             <th>Número</th>
             <th>No. de orden</th>
             <th>Fecha</th>
-            <th>Editar</th>
             <th>Ver</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
         </tr>
         </thead>
         <tbody></tbody>
@@ -46,7 +47,6 @@
   <!-- modal para visualizar los detalles -->
   <div id="detalle_orden" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
-      <form id="form" name="form" role="form" action="<?= base_url(); ?>admin/inventario_admin/modificar_producto" method="post">
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -58,52 +58,36 @@
 
           <div class="modal-body">
 
-            <p>Datos del producto</p>
+            <p>Detalles de la orden de compra</p>
             <div class="row inputs">
               <div class="col col-md-6">
-                <label> Clave: </label>
-                <input id="clave_modal" name="clave_modal" type="text" class="form-control" required pattern="\S(.*\S)?">
+                <label> Número de orden: </label>
+                <h4 id="num_modal"></h4>
               </div>
               <div class="col col-md-6">
-                <label> Categoria: </label>
-                <select id="categoria_modal" name="categoria_modal" type="text" class="form-control" required>
-                </select>
+                <label> Fecha de creación: </label>
+                <h4 id="fecha_modal"></h4>
               </div>
             </div>
 
             <div class="row inputs">
-              <div class="col col-md-12">
-                <label>Descripción:</label>
-                <textarea id="desc_modal" name="desc_modal" type="text" class="form-control modal-text" required></textarea>
-              </div>
+                <table id="tabla_modal">
+                    <thead>
+                        <tr>
+                            <th>Clave</th>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
 
-            <div class="row inputs">
-              <div class="col col-md-6">
-                <label>Tipo de unidad:</label>
-                <select id="unidad_modal" name="unidad_modal" type="text" class="form-control" required>
-                  <option></option>
-                  <option value="PAQUETE">PAQUETE</option>
-                  <option value="CAJA">CAJA</option>
-                  <option value="PIEZA">PIEZA</option>
-                  <option value="HOJA">HOJA</option>
-                  <option value="JUEGO">JUEGO</option>
-                  <option value="BOLSA">BOLSA</option>
-                </select>
-              </div>
-              <div class="col col-md-2">
-                <label>Saldo actual:</label>
-                <input id="saldo_modal" name="saldo_modal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" class="form-control" required>
-              </div>
-            </div>
           </div>
 
           <div class="modal-footer">
-            <button class="btn btn-danger" data-dismiss="modal"><i class="fa fa-x"></i> Cancelar</button>
-            <button id="btn" name="btn" class="btn btn-success" value=""><i class="fa fa-check"></i> Guardar </button>
+            <button class="btn btn-danger" data-dismiss="modal"><i class="fa fa-x"></i> Cerrar </button>
           </div>
         </div>
-      </form>
     </div>
 
   </div>

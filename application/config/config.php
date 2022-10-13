@@ -24,7 +24,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 $config['base_url'] = 'http://localhost:8080/inventario/';
-//$config['base_url'] = 'http://10.1.29.6:8080/inventario/';
+//$config['base_url'] = 'http://10.1.29.197:8080/inventario/';
 
 /*
 |--------------------------------------------------------------------------
