@@ -15,7 +15,7 @@ class Agregar extends CI_Controller{
         if($this->session->tipo != 1){
 			redirect($this->session->url);
 		}
-    }
+    } 
 
     public function index()
     {
