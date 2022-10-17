@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<title>404 Page Not Found</title>
 
-	<link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/404.css">
+	<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/404.css">
 	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;900&display=swap" rel="stylesheet">
 	<script src="https://kit.fontawesome.com/4b9ba14b0f.js" crossorigin="anonymous"></script>
 </head>

@@ -23,12 +23,15 @@ class Agregar extends CI_Controller{
     }
 
     public function alta_producto(){
+
+        $this->form_validation->set_rules('num_orden', 'Num_orden', 'required');
         $this->form_validation->set_rules('clave', 'Clave', 'required');
         $this->form_validation->set_rules('desc', 'Desc', 'required');
         $this->form_validation->set_rules('categoria', 'Categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'Unidad', 'required');
-        $this->form_validation->set_rules('cantidad', 'Cantidad', 'required');
+        $this->form_validation->set_rules('cantidad', 'Cantidad', 'required|numeric');
 
+        $num_orden = $this->input->post('num_orden');
         $clave = $this->input->post('clave');
         $desc = $this->input->post('desc');
         $categoria = $this->input->post('categoria');
@@ -38,6 +41,7 @@ class Agregar extends CI_Controller{
         if($this->form_validation->run()){
 
             $data = array(
+                'num_orden' => $num_orden, 
                 'clave' => $clave,
                 'desc' => $desc,
                 'categoria' => $categoria,

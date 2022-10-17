@@ -1,7 +1,7 @@
 <aside class="left-panel">
 
   <div class="user text-center">
-    <img src="<?= base_url(); ?>static/assets/images/empleados/<?= $this->session->foto ?>" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
+    <img src="<?= base_url(); ?>static/images/empleados/<?= $this->session->foto ?>" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
     <h4 class="user-name" aria-expanded="false"><?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?></h4>
   </div>
 
@@ -13,7 +13,7 @@
       <li class="has-sumbenu">
         <a href="#">
           <i class="fa fa-edit"></i>
-          <span class="nav-label">Modificar inventario</span>
+          <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
           <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Inventario activo </strong></span></a></li>
@@ -28,7 +28,7 @@
           <span class="nav-label">Ordenes de compra</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-list-check"></i><span class="nav-label submenu"><strong>Agregar orden</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"><strong>Agregar orden</strong></span></a></li>
           <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label submenu"><strong>Ver ordenes de compra</strong></span></a></li>
         </ul>
       </li>

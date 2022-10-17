@@ -5,31 +5,31 @@
 <title>Inventario</title>
 
 <!-- Bootstrap core CSS -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/bootstrap/bootstrap.css" />
+<link rel="stylesheet" href="<?= base_url() ?>static/css/bootstrap/bootstrap.css" />
 
 <!-- Typeahead Styling  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/plugins/typeahead/typeahead.css" />
+<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/typeahead/typeahead.css" />
 
 
 <!-- TagsInput Styling  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" />
+<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" />
 
 
 <!-- Chosen Select  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/plugins/bootstrap-chosen/chosen.css" />
+<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-chosen/chosen.css" />
 
 <!-- DateTime Picker  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/assets/css/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.css" />
+<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.css" />
 
 <!-- Fonts  -->
 <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,300' rel='stylesheet' type='text/css'>
-<link href='<?= base_url() ?>static/assets/css/fontawesome/css/all.min.css' rel='stylesheet'>
+<link href='<?= base_url() ?>static/css/fontawesome/css/all.min.css' rel='stylesheet'>
 
 <!-- Base Styling  -->
-<link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/app.v1.css" />
-<link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/custom.css" />
-<link rel="stylesheet" href="<?= base_url(); ?>static/assets/css/app/datatables_bootstrap4.min.css"/>
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/app.v1.css" />
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/custom.css" />
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/datatables_bootstrap4.min.css"/>
 
-<link rel="icon" href="<?=base_url()?>static/assets/favicon.gif" type="image/gif">
+<link rel="icon" href="<?=base_url()?>static/favicon.gif" type="image/gif">
 
 <script>var base_url = "<?= base_url() ?>"</script>

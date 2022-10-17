@@ -29,12 +29,14 @@ class Agregar_inventario extends CI_Controller{
 
         //con las siguientes reglas se ayuda a que los campos sean requeridos antes de enviarse
         //para mayor documentacion sobre esto: https://codeigniter.com/userguide3/libraries/form_validation.html
+        $this->form_validation->set_rules('num_orden', 'num_orden', 'required|numeric');
         $this->form_validation->set_rules('clave', 'clave', 'required');
         $this->form_validation->set_rules('desc', 'desc', 'required');
         $this->form_validation->set_rules('categoria', 'categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'tipo_unidad', 'required');
-        $this->form_validation->set_rules('cantidad', 'cantidad', 'required|integer');
+        $this->form_validation->set_rules('cantidad', 'cantidad', 'required|numeric');
 
+        $num_orden = $this->input->post("num_orden");
         $clave = $this->input->post("clave");
         $desc = $this->input->post("desc");
         $categoria = $this->input->post("categoria");
@@ -46,6 +48,7 @@ class Agregar_inventario extends CI_Controller{
         if($this->form_validation->run()){
          
             $data = array(
+                'num_orden' => $num_orden,
                 'clave' => $clave,
                 'desc' => $desc,
                 'categoria' => $categoria,

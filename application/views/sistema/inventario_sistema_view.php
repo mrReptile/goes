@@ -140,7 +140,7 @@
     </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/inventario_sistema.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/inventario_sistema.js"></script>
 
 </body>
 

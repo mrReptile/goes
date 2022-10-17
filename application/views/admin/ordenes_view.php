@@ -50,7 +50,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
-            <h2>Editar producto</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
+            <h2>Orden</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
             <?php if ($this->session->flashdata('mensaje_error_modal')) { ?>
               <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
             <?php } ?>
@@ -93,7 +93,7 @@
   </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/ordenes_compra.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/ordenes_compra.js"></script>
 
 </body>
 

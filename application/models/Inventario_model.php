@@ -91,7 +91,8 @@ class Inventario_model extends CI_Model {
     }
 
     public function altaProducto($data){
-        $query = $this->db->query("CALL alta_producto(?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_producto(?, ?, ?, ?, ?, ?)", array(
+            $data["num_orden"],
             $data["clave"], 
             $data["desc"], 
             $data["categoria"], 
@@ -108,7 +109,7 @@ class Inventario_model extends CI_Model {
             $obj["mensaje"] = "No se ha podido registrar el producto";
         }
 
-        //La siguiente linea ayuda a que se puedan sincronizar los queries+
+        //La siguiente linea ayuda a que se puedan sincronizar los queries -
         //puede desactivarse solo se usa para lo antes mencionado
         //mysqli_next_result($this->db->conn_id);
         return $obj;

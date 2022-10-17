@@ -201,7 +201,7 @@
 
 
     <?php $this->load->view('plantillas/footer'); ?>
-    <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/usuarios.js"></script>
+    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/usuarios.js"></script>
 </body>
 
 </html>

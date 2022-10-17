@@ -42,6 +42,13 @@
                                 <div class="panel-body">
 
                                     <div class="form-group">
+                                        <label class="col-sm-2 control-label">No. orden de compra: </label>
+                                        <div class="col-sm-2">
+                                            <input id="num_orden" name="num_orden" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
                                         <label class="col-sm-2 control-label">Clave: </label>
                                         <div class="col-sm-2">
                                             <input id="clave" name="clave" type="text" class="form-control" required>
@@ -109,7 +116,7 @@
         <?php $this->load->view('plantillas/footer'); ?>
 
         <!-- se carga el js personalizado de la pagina -->
-        <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_producto.js"></script>
+        <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/alta_producto.js"></script>
     </footer>
 
 </body>

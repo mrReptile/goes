@@ -18,7 +18,7 @@ class Orden_compra_model extends CI_Model{
         }
         else{
             $obj["resultado"] = false;
-            $obj["mensaje"] = "Ha ocurrido un error";
+            $obj["mensaje"] = "Ha ocurrido un error al guardar los datos";
         }
 
         return $obj;

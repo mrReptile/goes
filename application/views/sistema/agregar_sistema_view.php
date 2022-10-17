@@ -154,7 +154,7 @@
   <?php $this->load->view('plantillas/footer'); ?>
 
   <!-- se carga el js personalizado -->
-  <script type="text/javascript" src="<?= base_url(); ?>static/assets/js/custom-js/alta_usuario.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/alta_usuario.js"></script>
 
 </body>
 

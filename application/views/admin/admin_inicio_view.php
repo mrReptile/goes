@@ -23,7 +23,7 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Inicio pero de admin</h1> <a href="<?= base_url(); ?>static/assets/favicon.gif" class="btn btn-warning" style="display: none;">No</a>
+        <h1>Inicio pero de admin</h1> <a href="<?= base_url(); ?>static/favicon.gif" class="btn btn-warning" style="display: none;">No</a>
       </div>
 
       <!-- Work Here -->

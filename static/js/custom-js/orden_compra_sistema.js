@@ -1,0 +1,156 @@
+var tabla_productos;
+var tabla_agregar;
+
+var tabla_detalle;
+var tabla_detalle_2;
+
+$(document).ready(function () {
+	tabla = $("#tabla").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+	});
+
+	tabla2 = $("#tabla-2").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+	});
+
+	tabla_detalle = $("#tabla_detalle").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		paging: false,
+		ordering: false,
+		info: false,
+		searching: false,
+	});
+
+	tabla_detalle_2 = $("#tabla_detalle").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		paging: false,
+		ordering: false,
+		info: false,
+		searching: false,
+	});
+
+	cargar_datos();
+	cargar_orden();
+});
+
+function cargar_datos() {
+	$.ajax({
+		url: base_url + "sistema/inventario_sistema/cargar_datos",
+		datatype: "json",
+		success: function (obj) {
+			tabla.clear().draw();
+
+			$.each(obj, function (i, elemento) {
+				tabla.row
+					.add([
+						elemento.clave,
+						elemento.descripcion,
+						elemento.saldo_actual,
+						elemento.tipo_unidad,
+						'<button class="btn btn-success" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
+							elemento.id_prod +
+							')"><i class="fa-solid fa-plus"></i></button>',
+					])
+					.draw()
+					.node();
+			});
+		}
+	});
+}
+
+function cargar_orden(){
+	
+	$.ajax({
+		url: base_url + "sistema/orden_compra/cargar_orden_actual",
+		datatype: "json",
+		method: "post",
+		data: { 
+				id_producto: $("#btn_agregar").val(),
+				cantidad: $("#cantidad").val()
+			  },
+		success: function (obj) {
+
+			tabla2.clear().draw();
+
+			$.each(obj, function (i, elemento) {
+				tabla2.row
+					.add([
+						elemento.clave,
+						elemento.desc,
+						elemento.cantidad,
+						'<button class="btn btn-danger" onclick="eliminar('+
+						elemento.id_producto +
+						')"><i class="fa fa-trash"></i></button>'
+					])
+					.draw()
+					.node();
+			});
+
+		}
+	});
+
+}
+
+function agregar(id_producto) {
+
+	$.ajax({
+		url: base_url + "sistema/inventario_sistema/detalle_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function (obj) {
+			document.getElementById("clave").innerHTML = obj.clave;
+			document.getElementById("desc").innerHTML = obj.descripcion;
+			document.getElementById("btn_agregar").value = obj.id_prod;
+			//para limpiar el input cada vez que se ingresa
+			$("#cantidad").val("");
+		},
+	});
+	
+}
+
+function agregar_producto() {
+
+	$.ajax({
+		url: base_url + "sistema/orden_compra/agregar_producto",
+		datatype: "json",
+		method: "post",
+		data: { 
+				id_producto: $("#btn_agregar").val(),
+				cantidad: $("#cantidad").val(),
+				clave: document.getElementById("clave").innerHTML,
+				desc: document.getElementById("desc").innerHTML
+			  },
+		success: function (obj) {
+			//ua vez que se hayan guardado un producto se carga la tabla
+			cargar_orden();
+			$("#agregar").modal("hide");
+		},
+		error: function(obj){
+			$("alert_error").show();
+		}
+	});
+
+}
+
+function eliminar(id_producto){
+
+	$.ajax({
+		url: base_url + "sistema/orden_compra/eliminar_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function () {
+			cargar_orden();
+		},
+	});
+	
+}
