@@ -16,9 +16,9 @@
           <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"> <strong>Añadir producto</strong></span></a></li>
           <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Inventario activo </strong></span></a></li>
           <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"> <strong> Inventario inactivo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"> <strong>Añadir producto</strong></span></a></li>
         </ul>
       </li>
 

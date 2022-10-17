@@ -19,7 +19,7 @@
     <script src="<?= base_url(); ?>static/js/plugins/typehead/typeahead.bundle-conf.js"></script>
 
     <!-- InputMask -->
-    <script src="<?= base_url(); ?>static/assets/js/plugins/inputmask/jquery.inputmask.bundle.js"></script>
+    <script src="<?= base_url(); ?>static/js/plugins/inputmask/jquery.inputmask.bundle.js"></script>
 
     <!-- TagsInput -->
     <script src="<?= base_url(); ?>static/js/plugins/bootstrap-tagsinput/bootstrap-tagsinput.min.js"></script>
