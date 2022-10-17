@@ -3,6 +3,11 @@
 class Inventario_model extends CI_Model {
 
     public function cargarDatos(){
+        $query = $this->db->query("CALL inventario_completo()");
+        return $query->result();
+    }
+
+    public function cargarActivos(){
         $query = $this->db->query("CALL inventario_activo()");
         return $query->result();
     }

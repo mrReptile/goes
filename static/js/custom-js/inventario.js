@@ -32,10 +32,53 @@ function cargar_datos(){
                 tabla.row.add([
                     elemento.clave,
                     elemento.descripcion,
-                    elemento.saldo_actual,
-                    elemento.activo
+                    '<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar('+
+                    elemento.id_prod +
+                    ')"><i class="fa fa-plus"></i></button>'
                 ]).draw().node();
             });
         }
     });
+}
+
+function agregar(id_producto){
+
+    $.ajax({
+		url: base_url + "inventario/detalle_producto",
+		datatype: "json",
+		method: "post",
+		data: { id_producto: id_producto },
+		success: function (obj) {
+			document.getElementById("clave").innerHTML = obj.clave;
+			document.getElementById("desc").innerHTML = obj.descripcion;
+			document.getElementById("btn_agregar").value = obj.id_prod;
+			//para limpiar el input cada vez que se ingresa
+			$("#cantidad").val("");
+		},
+	});
+
+}
+
+function agregar_producto() {
+    
+	$.ajax({
+		url: base_url + "requerimiento/agregar_producto",
+		datatype: "json",
+		method: "post",
+		data: { 
+				id_producto: $("#btn_agregar").val(),
+				cantidad: $("#cantidad").val(),
+				//los valores de la clave y descripcion se envian unicamente por valor visual
+				clave: document.getElementById("clave").innerHTML,
+				desc: document.getElementById("desc").innerHTML
+			  },
+		success: function (obj) {
+            alert("Se ha agregado el producto");
+			$("#agregar").modal("hide");
+		},
+		error: function(obj){
+			$("alert_error").show();
+		}
+	});
+
 }

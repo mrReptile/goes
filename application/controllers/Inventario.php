@@ -24,7 +24,17 @@ class Inventario extends CI_Controller {
 
     public function cargar_datos()
     {
-        $obj = $this->Inventario_model->cargarDatos();
+        $obj = $this->Inventario_model->cargarActivos();
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function detalle_producto()
+    {
+        $id_producto = $this->input->post("id_producto");
+
+        $obj = $this->Inventario_model->detalleProducto($id_producto);
+      
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }

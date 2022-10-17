@@ -126,11 +126,12 @@ function agregar_producto() {
 		data: { 
 				id_producto: $("#btn_agregar").val(),
 				cantidad: $("#cantidad").val(),
+				//los valores de la clave y descripcion se envian unicamente por valor visual
 				clave: document.getElementById("clave").innerHTML,
 				desc: document.getElementById("desc").innerHTML
 			  },
 		success: function (obj) {
-			//ua vez que se hayan guardado un producto se carga la tabla
+			//ua vez que se haya guardado un producto se carga la tabla
 			cargar_orden();
 			$("#agregar").modal("hide");
 		},

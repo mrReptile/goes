@@ -25,15 +25,13 @@
 
       <table id="tabla">
         <thead>
-        <tr>
-          <th>clave</th>
-          <th>Descripcion</th>
-          <th>Saldo actual</th>
-          <th>Activo</th>
-        </tr>
+          <tr>
+            <th>clave</th>
+            <th>Descripcion</th>
+            <th>Agregar</th>
+          </tr>
         </thead>
         <tbody></tbody>
-
       </table>
 
 
@@ -43,9 +41,50 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
+  <!-- modal para agregar el producto -->
+  <div id="agregar" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4>Agregar a requerimiento</h4>
+        </div>
+
+        <div class="modal-body">
+          <div class="row inputs">
+            <div class="col col-md-12">
+              <h4>Clave del producto:</h4>
+              <strong>
+                <h4 id="clave"></h4>
+              </strong>
+            </div>
+            <div class="col col-md-12">
+              <h4>Descripción:</h4>
+              <strong>
+                <h4 id="desc"></h4>
+              </strong>
+            </div>
+          </div>
+
+          <div class="row inputs">
+            <div class="col col-md-4">
+              <label for="agregar_cantidad">Cantidad:</label>
+              <input id="cantidad" name="cantidad" type="text" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+          <button id="btn_agregar" name="btn_agregar" class="btn btn-success" value="" onclick="agregar_producto()"> Aceptar </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?=base_url();?>static/js/custom-js/inventario.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/inventario.js"></script>
 
 </body>
 
