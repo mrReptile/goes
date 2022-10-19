@@ -48,7 +48,7 @@
       <hr class="gradient">
       <div class="req-btns">
         <button class="btn btn-danger">Eliminar todo</button>
-        <button class="btn btn-success">Guardar</button>
+        <button class="btn btn-success" data-toggle="modal" data-target="#guardar">Guardar</button>
       </div>
 
     </div>
@@ -57,6 +57,33 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
+  <!-- modal para guardar -->
+  <div id="guardar" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-size">
+      <form id="form_guardar" name="form_guardar" action="<?= base_url(); ?>requerimiento/guardar" method="post" role="form">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4>Guardar requerimiento</h4>
+          </div>
+
+          <div class="modal-body">
+            <div class="row inputs">
+              <div class="col col-md-8">
+                <label for="obs">Obeservaciones (Obligatorio): </label>
+                <textarea id="obs" name="obs" class="form-control modal-text"></textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
+            <button id="btn_guardar" name="btn_guardar" class="btn btn-success"> Aceptar </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
   <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento.js"></script>

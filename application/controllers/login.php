@@ -26,6 +26,7 @@ class login extends CI_Controller
         $iniciar_sesion = $this->Login_model->iniciarSesion($correo, $contrasenia);
 
         if ($iniciar_sesion["login"]) {
+            $this->session->set_userdata('id_empleado', $iniciar_sesion["idEmpleado"]);
             $this->session->set_userdata('Nombre', $iniciar_sesion["Nombre"]);
             $this->session->set_userdata('Apaterno', $iniciar_sesion["Apaterno"]);
             $this->session->set_userdata('Amaterno', $iniciar_sesion["Amaterno"]);

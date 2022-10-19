@@ -95,14 +95,22 @@ class Orden_compra extends CI_Controller
         $this->form_validation->set_rules('num_orden', 'Num_orden', 'required|numeric');
 
         $num_orden = $this->input->post("num_orden");
-        $obj = $this->orden_compra_model->guardarOrden($num_orden, $_SESSION["cart_products"]);
 
-        if( $obj["resultado"] ){
-            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-            unset($_SESSION["cart_products"]);
+        if($this->form_validation->run()){
+
+            $obj = $this->orden_compra_model->guardarOrden($num_orden, $_SESSION["cart_products"]);
+
+            if( $obj["resultado"] ){
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+                unset($_SESSION["cart_products"]);
+            }
+            else{
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+
         }
         else{
-            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            $this->session->set_flashdata("mensaje_error", "Se ha encontrado un error en el formulario");
         }
 
         redirect('admin/orden_compra');

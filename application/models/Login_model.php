@@ -13,6 +13,7 @@ class Login_model extends CI_Model
             if ($result->activo === "s") {
                 $obj["mensaje"] = "Login correcto, usuario activo";
                 $obj["login"] = true;
+                $obj["idEmpleado"] = $result->idEmpleado;
                 $obj["Nombre"] = $result->Nombre;
                 $obj["Apaterno"] = $result->Apaterno;
                 $obj["Amaterno"] = $result->Amaterno;

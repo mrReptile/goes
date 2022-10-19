@@ -9,6 +9,7 @@ class Requerimiento extends CI_Controller{
 
         $this->load->library('form_validation');
         $this->load->model('requerimiento_model');
+
         if(!$this->session->userdata('sesion_activa')){
             redirect('login');
         }
@@ -65,6 +66,31 @@ class Requerimiento extends CI_Controller{
             
         } 
         
+    }
+
+    public function guardar()
+    {
+        $this->form_validation->set_rules('obs', 'Obs', 'required');
+        
+        $obs = $this->input->post('obs');
+        
+        if($this->form_validation->run()){
+
+            $obj = $this->requerimiento_model->guardar($obs, $_SESSION['id_empleado'], $_SESSION['cart_products']);
+            
+            if($obj["resultado"]){
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+                unset($_SESSION["cart_products"]);
+            }
+            else{
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", "Existe un error en el formulario");
+        }
+
+        redirect('requerimiento');
     }
 
     public function eliminar_producto()
