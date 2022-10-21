@@ -40,4 +40,10 @@ class Requerimiento_model extends CI_Model
 
         return $obj;
     }
+
+    public function cargarRequerimientos($id_empleado){
+        $query = $this->db->query("CALL ver_req_persona(?)", $id_empleado);
+
+        return $query->result();
+    }
 }

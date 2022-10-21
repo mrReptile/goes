@@ -1,21 +1,10 @@
 var tabla;
-var tabla_detalle;
 
 $(document).ready(function () {
 	tabla = $("#tabla").DataTable({
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
-	});
-
-	tabla_detalle = $("#tabla_detalle").DataTable({
-		language: {
-			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		},
-		paging: false,
-		ordering: false,
-		info: false,
-		searching: false,
 	});
 
 	cargar_usuarios();
@@ -190,5 +179,5 @@ function cargar_imagen() {
 }
 
 function nueva_img(foto){
-	$("#pfp").attr("src", base_url + "static/assets/images/empleados/" + foto);	
+	$("#pfp").attr("src", base_url + "static/images/empleados/" + foto);	
 }

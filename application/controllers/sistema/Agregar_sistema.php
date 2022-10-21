@@ -44,7 +44,7 @@ class Agregar_sistema extends CI_Controller{
         else{
             $nombre_imagen = $noEmpleado;
             $config = array(
-                'upload_path' => "./static/assets/images/empleados",
+                'upload_path' => "./static/images/empleados",
                 'allowed_types' => "gif|jpg|png|jpeg",
                 'overwrite' => TRUE,
                 'max_size' => "2048000",

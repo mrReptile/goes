@@ -10,6 +10,7 @@
         <li><a href = "<?=base_url()?>inicio"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
         <li><a href = "<?=base_url()?>inventario"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label">Inventario</span></a></li>
         <li><a href = "<?=base_url()?>requerimiento"><i class="fa-solid fa-shopping-cart"></i><span class="nav-label">Requerimiento de papeleria</span></a></li>
+        <li><a href="<?= base_url() ?>requerimiento/ver_req"><i class="fa-solid fa-clipboard-list"></i><span>Requerimientos en proceso</span></a></li>
       </ul>
     </nav>
 

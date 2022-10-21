@@ -49,7 +49,7 @@
                     <label class="col-sm-5 control-label"></label>
                     <div class="col-sm-6">
                       <div class="div-pfp">
-                        <img id="pfp" class="img-pfp" src="<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
+                        <img id="pfp" class="img-pfp" src="<?= base_url(); ?>static/images/empleados/no-foto.jpg" onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/assets/images/empleados/no-foto.jpg';" class="img-circle" alt="...">
 
                         <label for="image_pfp">
                           <i class="fa fa-edit i-pfp"></i>

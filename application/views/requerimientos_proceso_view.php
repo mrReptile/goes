@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <?php $this->load->view("plantillas/header"); ?>
+</head>
+
+<body>
+
+  <!---- sideBar--------->
+  <?php $this->load->view("plantillas/sideBar"); ?>
+  <!---- end sideBar ---->
+
+  <!---- HeaderBar ------>
+  <section class="content">
+    <?php $this->load->view("plantillas/headerBar"); ?>;
+    <!-- end HeaderBar -->
+
+
+    <div class="warper container-fluid">
+
+      <div class="page-header">
+        <h1>Requerimientos en proceso</h1>
+      </div>
+
+      <!-- Work Here -->
+      <div class="container">
+
+        <div class="col col-md-12">
+          <h3>Productos agregados</h3>
+
+          <table id="tabla">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Obeservaciones</th>
+                <th>Fecha</th>
+                <th>Estatus</th>
+                <th>Ver detalle</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- Warper Ends Here (working area) -->
+
+  </section>
+  <!-- Content Block Ends Here (right box)-->
+
+  <!-- modal para guardar -->
+  <div id="detalle_req" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-size">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+            <h4>Detalles del requerimiento</h4>
+          </div>
+
+          <div class="modal-body">
+            <div class="row inputs">
+              <div class="col col-md-4">
+                <label for="obs">Folio: </label>
+                <h4 id="folio">1</h4>
+              </div>
+
+              <div class="col col-md-4">
+                <label for="obs">Folio: </label>
+                <h4 id="folio">1</h4>
+              </div>
+            </div>
+
+            <div class="row inputs">
+              <div class="col col-md-8">
+                <label for="obs">Folio: </label>
+                <h4 id="folio">2</h4>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <?php $this->load->view('plantillas/footer'); ?>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_proceso.js"></script>
+
+</body>
+
+</html>

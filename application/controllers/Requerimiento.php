@@ -22,6 +22,10 @@ class Requerimiento extends CI_Controller{
         $this->load->view('requerimiento_view');
     }
 
+    public function ver_req(){
+        $this->load->view('requerimientos_proceso_view');
+    }
+
     public function cargar_req_actual()
     {
 
@@ -31,6 +35,15 @@ class Requerimiento extends CI_Controller{
             $this->output->set_content_type("application/json");
             $this->output->set_output(json_encode($obj));
         }
+    }
+
+    public function cargar_requerimientos(){
+
+        $id_empleado = $this->session->id_empleado; 
+        $obj = $this->requerimiento_model->cargarRequerimientos($id_empleado);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function agregar_producto()
@@ -98,6 +111,10 @@ class Requerimiento extends CI_Controller{
         $id_producto = $this->input->post("id_producto");
 
         unset($_SESSION['cart_products'][$id_producto]);
+    }
+
+    public function eliminar_requerimiento(){
+        unset($_SESSION['cart_products']);
     }
 
 }
