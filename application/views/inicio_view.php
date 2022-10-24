@@ -7,7 +7,7 @@
 <body>
 
   <!-- Preloader -->
-  <?php $this->load->view("plantillas/loading"); ?>
+  <!-- <?php $this->load->view("plantillas/loading"); ?> -->
 
 
   <!---- sideBar--------->

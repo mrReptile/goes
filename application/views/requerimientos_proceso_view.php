@@ -81,16 +81,33 @@
               </div>
 
               <div class="col col-md-4">
-                <label for="obs">Folio: </label>
-                <h4 id="folio">1</h4>
+                <label for="obs">Fecha: </label>
+                <h4 id="fecha">1</h4>
+              </div>
+
+              <div class="col col-md-4">
+                <label for="obs">Estatus: </label>
+                <h4 id="estatus">1</h4>
               </div>
             </div>
 
             <div class="row inputs">
               <div class="col col-md-8">
-                <label for="obs">Folio: </label>
-                <h4 id="folio">2</h4>
+                <label for="obs">Observaciones: </label>
+                <h4 id="obs">2</h4>
               </div>
+            </div>
+
+            <div class="row inputs">
+              <h4>Productos: </h4>
+              <table id="tabla_detalle">
+                <thead>
+                  <th>Clave</th>
+                  <th>Descripción</th>
+                  <th>Cantidad</th>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
 
           </div>

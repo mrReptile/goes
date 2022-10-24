@@ -7,6 +7,7 @@ class Inventario_inactivo extends CI_Controller {
     {
         parent::__construct();
         $this->load->model('Inventario_model');
+        $this->load->library('form_validation');
         
         if(!$this->session->userdata('sesion_activa')){
             redirect('login');

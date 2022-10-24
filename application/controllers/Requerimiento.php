@@ -37,11 +37,22 @@ class Requerimiento extends CI_Controller{
         }
     }
 
-    public function cargar_requerimientos(){
+    public function cargar_requerimientos()
+    {
 
         $id_empleado = $this->session->id_empleado; 
         $obj = $this->requerimiento_model->cargarRequerimientos($id_empleado);
 
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function ver_detalle()
+    {
+        $id_req = $this->input->post('id_req');
+
+        $obj = $this->requerimiento_model->verDetalle($id_req);
+        
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
     }
@@ -112,7 +123,7 @@ class Requerimiento extends CI_Controller{
             $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
         }
 
-        redirect('requerimiento/ver_req');
+        redirect('requerimiento/mis_requerimientos');
     }
 
     public function eliminar_producto()

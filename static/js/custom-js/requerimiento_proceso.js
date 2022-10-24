@@ -8,7 +8,8 @@ $(document).ready(function(){
         },
         "searching" : false,
         "info"      : false,
-        "paging"    : false
+        "paging"    : false,
+        "order"     : [[0, 'desc']]
     });
 
     tabla_detalle = $("#tabla_detalle").DataTable({
@@ -39,7 +40,9 @@ function cargar_datos(){
                     elemento.observacion,
                     elemento.fecha,
                     elemento.estatus,
-                    '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_req"><i class="fa fa-eye"></i></button>'
+                    '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_req" onclick = ver_detalle('+
+                    elemento.id_req +
+                    ')><i class="fa fa-eye"></i></button>'
                 ])
                 .draw()
                 .node();
@@ -48,4 +51,33 @@ function cargar_datos(){
         }
     })
     
+}
+
+function ver_detalle(id_req){
+
+    $.ajax({
+        "url"      : base_url + "requerimiento/ver_detalle",
+        "datatype" : "json",
+        "method"   : "post",
+        "data"     : { "id_req" : id_req },
+        "success"  : function(obj){
+
+            document.getElementById("folio").innerHTML = obj[0].id_req;
+            document.getElementById("fecha").innerHTML = obj[0].fecha;
+            document.getElementById("obs").innerHTML = obj[0].observacion;
+            document.getElementById("estatus").innerHTML = obj[0].estatus;
+
+            tabla_detalle.clear().draw();
+            $.each(obj, function(i, elemento){
+                tabla_detalle.row.add([
+                    elemento.clave,
+                    elemento.descripcion,
+                    elemento.cantidad
+                ])
+                .draw()
+                .node();
+            });
+        }
+    });
+
 }

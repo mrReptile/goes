@@ -46,4 +46,10 @@ class Requerimiento_model extends CI_Model
 
         return $query->result();
     }
+
+    public function verDetalle($id_req){
+        $query = $this->db->query("CALL detalle_req(?)", $id_req);
+
+        return $query->result();
+    }
 }

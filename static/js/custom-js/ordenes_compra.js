@@ -17,26 +17,6 @@ $(document).ready(function () {
 		},
 	});
 
-	tabla_detalle = $("#tabla_detalle").DataTable({
-		language: {
-			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		},
-		paging: false,
-		ordering: false,
-		info: false,
-		searching: false,
-	});
-
-    tabla_moda_detalle = $("#tabla_detalle").DataTable({
-		language: {
-			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		},
-		paging: false,
-		ordering: false,
-		info: false,
-		searching: false,
-	});
-
 	cargar_datos();
 });
 
