@@ -22,7 +22,7 @@ class Requerimiento extends CI_Controller{
         $this->load->view('requerimiento_view');
     }
 
-    public function ver_req(){
+    public function Mis_requerimientos(){
         $this->load->view('requerimientos_proceso_view');
     }
 
@@ -73,21 +73,30 @@ class Requerimiento extends CI_Controller{
             $this->session->set_userdata('cart_products', $cart_products);
 
             $obj["datos"] = $cart_products;
-
-            $this->output->set_content_type("application/json");
-            $this->output->set_output(json_encode($obj));
+            $obj["resultado"] = true;
+            $this->session->set_flashdata("mensaje_success", "Se ha agregado el producto");
             
+        }
+        else {
+            $obj["resultado"] = false;
+            //$this->session->set_flashdata("mensaje_error", "No se ha podido agregar el producto");
         } 
         
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        redirect('inicio');
+        return $obj;
     }
 
     public function guardar()
     {
-        $this->form_validation->set_rules('obs', 'Obs', 'required');
-        
         $obs = $this->input->post('obs');
         
-        if($this->form_validation->run()){
+        if(isset($_SESSION["cart_products"])){
+
+         
+            ( empty(trim($obs)) ) ? $obs = "Ninguna" : $obs = $this->input->post('obs');
 
             $obj = $this->requerimiento_model->guardar($obs, $_SESSION['id_empleado'], $_SESSION['cart_products']);
             
@@ -100,10 +109,10 @@ class Requerimiento extends CI_Controller{
             }
         }
         else{
-            $this->session->set_flashdata("mensaje_error", "Existe un error en el formulario");
+            $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
         }
 
-        redirect('requerimiento');
+        redirect('requerimiento/ver_req');
     }
 
     public function eliminar_producto()

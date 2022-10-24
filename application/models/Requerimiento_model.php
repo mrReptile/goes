@@ -26,7 +26,7 @@ class Requerimiento_model extends CI_Model
 
             if ($this->db->affected_rows() > 0) {
                 $obj["resultado"] = true;
-                $obj["mensaje"] = "Se enviado el requerimiento";
+                $obj["mensaje"] = "Se ha enviado el requerimiento";
             } else {
                 $obj["resultado"] = false;
                 $obj["mensaje"] = "Ha ocurrido un error";

@@ -1,11 +1,11 @@
 var tabla;
-var tabla_detalle;
 
 $(document).ready(function(){
     tabla = $("#tabla").DataTable({
         "language": {
             "url": "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
-        }
+        },
+		"info" : false
     });
 
     cargar_datos();
@@ -27,6 +27,7 @@ function cargar_datos(){
                     ')"><i class="fa fa-plus"></i></button>'
                 ]).draw().node();
             });
+			
         }
     });
 }
@@ -63,8 +64,10 @@ function agregar_producto() {
 				desc: document.getElementById("desc").innerHTML
 			  },
 		success: function (obj) {
-            alert("Se ha agregado el producto");
-			$("#agregar").modal("hide");
+            //alert(obj.mensaje);
+			if(obj["resultado"]){
+				$("#agregar").modal("hide");
+			}
 		},
 		error: function(obj){
 			$("alert_error").show();

@@ -19,6 +19,19 @@
 
     <div class="warper container-fluid">
 
+
+      <?php if ($this->session->flashdata('mensaje_success')) { ?>
+        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
+      <?php } ?>
+
+      <?php if ($this->session->flashdata('mensaje_error')) { ?>
+        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        </div>
+      <?php } ?>
+
       <div class="page-header">
         <h1>Requerimiento</h1>
       </div>
@@ -69,7 +82,7 @@
           <div class="modal-body">
             <div class="row inputs">
               <div class="col col-md-8">
-                <label for="obs">Obeservaciones (Obligatorio): </label>
+                <label for="obs">Obeservaciones (opcional): </label>
                 <textarea id="obs" name="obs" class="form-control modal-text"></textarea>
               </div>
             </div>
@@ -78,7 +91,7 @@
 
           <div class="modal-footer">
             <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
-            <button class="btn btn-success"> Aceptar </button>
+            <button class="btn btn-success" type="submit"> Aceptar </button>
           </div>
         </div>
       </form>
