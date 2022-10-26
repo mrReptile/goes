@@ -23,7 +23,7 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Inicio pero de admin</h1> <a href="<?= base_url(); ?>pdf" class="btn btn-warning" style="display:;">No</a>
+        <h1>Inicio pero de admin</h1> <a href="<?= base_url(); ?>pdf/pdf_requerimiento" class="btn btn-warning" style="display:;">No</a>
       </div>
 
       <!-- Work Here -->
