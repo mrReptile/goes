@@ -52,4 +52,10 @@ class Requerimiento_model extends CI_Model
 
         return $query->result();
     }
+
+    public function cargarTodos(){
+        $query = $this->db->query("CALL cargar_req()");
+
+        return $query->result();
+    }
 }

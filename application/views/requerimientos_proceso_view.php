@@ -64,7 +64,7 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
-  <!-- modal para guardar -->
+  <!-- modal de detalles -->
   <div id="detalle_req" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
         <div class="modal-content">
@@ -77,24 +77,24 @@
             <div class="row inputs">
               <div class="col col-md-4">
                 <label for="obs">Folio: </label>
-                <h4 id="folio">1</h4>
+                <h4 id="folio"></h4>
               </div>
 
               <div class="col col-md-4">
                 <label for="obs">Fecha: </label>
-                <h4 id="fecha">1</h4>
+                <h4 id="fecha"></h4>
               </div>
 
               <div class="col col-md-4">
                 <label for="obs">Estatus: </label>
-                <h4 id="estatus">1</h4>
+                <h4 id="estatus"></h4>
               </div>
             </div>
 
             <div class="row inputs">
               <div class="col col-md-8">
                 <label for="obs">Observaciones: </label>
-                <h4 id="obs">2</h4>
+                <h4 id="obs"></h4>
               </div>
             </div>
 

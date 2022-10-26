@@ -22,6 +22,9 @@
         </ul>
       </li>
 
+      <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Requerimientos pendientes</strong></span></a></li>
+      <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Todos los requerimientos</strong></span></a></li>
+
       <li class="has-sumbenu">
         <a href="#">
           <i class="fa-solid fa-money-check-dollar"></i>
