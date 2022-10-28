@@ -35,7 +35,7 @@ function cargar_datos(){
                 tabla.row
                 .add([
                     elemento.id_req,
-                    elemento.Nombre,
+                    elemento.Apaterno + " " + elemento.Amaterno + " " +elemento.Nombre,
                     elemento.fecha,
                     elemento.estatus,
                     '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_req" onclick = ver_detalle('+
@@ -60,10 +60,13 @@ function ver_detalle(id_req){
         "data"     : { "id_req" : id_req },
         "success"  : function(obj){
 
+            $("#id_req").val(obj[0].id_req);
             document.getElementById("folio").innerHTML = obj[0].id_req;
             document.getElementById("fecha").innerHTML = obj[0].fecha;
             document.getElementById("obs").innerHTML = obj[0].observacion;
             document.getElementById("estatus").innerHTML = obj[0].estatus;
+
+            document.getElementById("btn-pdf").href = base_url + "admin/Pdf/pdf_requerimiento/" + obj[0].id_req;
 
             tabla_detalle.clear().draw();
             $.each(obj, function(i, elemento){

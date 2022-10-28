@@ -61,7 +61,7 @@
       <hr class="gradient">
       <div class="req-btns">
         <button id="btn_cancelar" name="btn_cancelar" class="btn btn-danger" onclick="eliminar_requerimiento()">Eliminar todo</button>
-        <button id="btn_guardar" name="btn_guardar" class="btn btn-success" data-toggle="modal" data-target="#guardar">Guardar</button>
+        <button id="btn_guardar" name="btn_guardar" class="btn btn-success" data-toggle="modal" data-target="#guardar">Enviar</button>
       </div>
 
     </div>
@@ -91,7 +91,7 @@
 
           <div class="modal-footer">
             <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
-            <button class="btn btn-success" type="submit"> Aceptar </button>
+            <button class="btn btn-success" type="submit"> Aceptar y enviar </button>
           </div>
         </div>
       </form>

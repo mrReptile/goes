@@ -44,58 +44,65 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
-    <!-- modal de detalles -->
-    <div id="detalle_req" class="modal fade" role="dialog">
+  <!-- modal de detalles -->
+  <div id="detalle_req" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
-        <div class="modal-content">
-          <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal">&times;</button>
-            <h4>Detalles del requerimiento</h4>
-          </div>
-
-          <div class="modal-body">
-            <div class="row inputs">
-              <div class="col col-md-4">
-                <label for="obs">Folio: </label>
-                <h4 id="folio"></h4>
-              </div>
-
-              <div class="col col-md-4">
-                <label for="obs">Fecha: </label>
-                <h4 id="fecha"></h4>
-              </div>
-
-              <div class="col col-md-4">
-                <label for="obs">Estatus: </label>
-                <h4 id="estatus"></h4>
-              </div>
-            </div>
-
-            <div class="row inputs">
-              <div class="col col-md-8">
-                <label for="obs">Observaciones: </label>
-                <h4 id="obs"></h4>
-              </div>
-            </div>
-
-            <div class="row inputs">
-              <h4>Productos: </h4>
-              <table id="tabla_detalle">
-                <thead>
-                  <th>Clave</th>
-                  <th>Descripción</th>
-                  <th>Cantidad</th>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-
-          </div>
-
-          <div class="modal-footer">
-            <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
-          </div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4>Detalles del requerimiento</h4>
         </div>
+
+        <div class="modal-body">
+          <div class="row inputs">
+            <div class="col col-md-4">
+              <label for="obs">Folio: </label>
+              <input type="text" id="id_req" name="id_req" hidden>
+              <h4 id="folio"></h4>
+            </div>
+
+            <div class="col col-md-4">
+              <label for="obs">Fecha: </label>
+              <h4 id="fecha"></h4>
+            </div>
+
+            <div class="col col-md-4">
+              <label for="obs">Estatus: </label>
+              <h4 id="estatus"></h4>
+            </div>
+          </div>
+
+          <div class="row inputs">
+            <div class="col col-md-8">
+              <label for="obs">Observaciones: </label>
+              <h4 id="obs"></h4>
+            </div>
+          </div>
+
+          <div class="row inputs">
+            <h4>Productos: </h4>
+            <table id="tabla_detalle">
+              <thead>
+                <th>Clave</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="row inputs">
+            <div class="col col-md-12">
+              <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
+            </div>
+          </div>
+
+        </div>
+        </form>
+        <div class="modal-footer">
+          <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+        </div>
+      </div>
     </div>
   </div>
 

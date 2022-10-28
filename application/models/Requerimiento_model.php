@@ -53,6 +53,12 @@ class Requerimiento_model extends CI_Model
         return $query->result();
     }
 
+    public function verDetallePdf($id_req){
+        $query = $this->db->query("CALL detalle_req_pdf(?)", $id_req);
+
+        return $query->result();
+    }
+
     public function cargarTodos(){
         $query = $this->db->query("CALL cargar_req()");
 

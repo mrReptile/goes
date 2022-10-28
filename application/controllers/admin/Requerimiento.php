@@ -22,6 +22,10 @@ class Requerimiento extends CI_Controller{
         $this->load->view('admin/requerimiento_view');
     }
 
+    public function pendientes(){
+        $this->load->view("admin/req_pendientes_view");
+    }
+
     public function cargar_todos(){
         $obj = $this->Requerimiento_model->cargarTodos();
 
