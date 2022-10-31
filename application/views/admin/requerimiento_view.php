@@ -98,7 +98,6 @@
           </div>
 
         </div>
-        </form>
         <div class="modal-footer">
           <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
         </div>

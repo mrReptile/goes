@@ -13,7 +13,7 @@ class Requerimiento_model extends CI_Model
         if ($this->db->affected_rows()) {
             mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
             $result = $query->row();
-            $id_req = $result->id_req;
+            $id_req = $result->id_req; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
 
             foreach ($productos as $prod) {
 
@@ -47,6 +47,12 @@ class Requerimiento_model extends CI_Model
         return $query->result();
     }
 
+    public function cargarPendientes(){
+        $query = $this->db->query("CALL cargar_req_pendientes()");
+
+        return $query->result();
+    }
+
     public function verDetalle($id_req){
         $query = $this->db->query("CALL detalle_req(?)", $id_req);
 
@@ -63,5 +69,24 @@ class Requerimiento_model extends CI_Model
         $query = $this->db->query("CALL cargar_req()");
 
         return $query->result();
+    }
+
+    public function actualizarCantidad($id_req, $id_prod, $cantidad){
+        $this->db->query("CALL actualizar_cantidad(?, ?, ?)", array(
+            $id_req,
+            $id_prod,
+            $cantidad
+        ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha modificado el producto";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Se ha producido un error";
+        }
+
+        return $obj;
     }
 }

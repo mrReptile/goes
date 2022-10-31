@@ -33,7 +33,7 @@ function cargar_datos() {
                             (i + 1),
 							elemento.num_orden,
 							elemento.fecha,
-                            '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_orden" onclick="ver_datos('+ 
+                            '<button class="btn btn-info" data-toggle="modal" data-target="#detalle_orden" onclick="ver_datos('+ 
 							elemento.num_orden +
 							')"><i class="fa-solid fa-eye"></i></button>',
 

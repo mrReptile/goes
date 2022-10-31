@@ -38,7 +38,7 @@ function cargar_datos(){
                     elemento.Apaterno + " " + elemento.Amaterno + " " +elemento.Nombre,
                     elemento.fecha,
                     elemento.estatus,
-                    '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_req" onclick = ver_detalle('+
+                    '<button class="btn btn-info" data-toggle="modal" data-target="#detalle_req" onclick = ver_detalle('+
                     elemento.id_req +
                     ')><i class="fa fa-eye"></i></button>'
                 ])

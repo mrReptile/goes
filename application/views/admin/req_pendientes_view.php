@@ -32,7 +32,8 @@
           <th>Solicitante</th>
           <th>Fecha</th>
           <th>Estatus</th>
-          <th>Ver detalles</th>
+          <th>Previsualización</th>
+          <th>Aceptar requerimiento</th>
         </thead>
         <tbody></tbody>
       </table>
@@ -44,70 +45,57 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
-  <!-- modal de detalles -->
-  <div id="detalle_req" class="modal fade" role="dialog">
+  <!-- modal de editar -->
+  <div id="editar_req" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal">&times;</button>
-          <h4>Detalles del requerimiento</h4>
+          <h4>Editar</h4>
         </div>
 
         <div class="modal-body">
           <div class="row inputs">
-            <div class="col col-md-4">
+            <div class="col col-md-2">
               <label for="obs">Folio: </label>
               <input type="text" id="id_req" name="id_req" hidden>
-              <h4 id="folio"></h4>
+              <h4 id="editar_folio"></h4>
+            </div>
+
+            <div class="col col-md-6">
+              <label for="obs">Solicitante: </label>
+              <h4 id="editar_nombre"></h4>
             </div>
 
             <div class="col col-md-4">
               <label for="obs">Fecha: </label>
-              <h4 id="fecha"></h4>
-            </div>
-
-            <div class="col col-md-4">
-              <label for="obs">Estatus: </label>
-              <h4 id="estatus"></h4>
-            </div>
-          </div>
-
-          <div class="row inputs">
-            <div class="col col-md-8">
-              <label for="obs">Observaciones: </label>
-              <h4 id="obs"></h4>
+              <h4 id="editar_fecha"></h4>
             </div>
           </div>
 
           <div class="row inputs">
             <h4>Productos: </h4>
-            <table id="tabla_detalle">
+            <table id="tabla_editar">
               <thead>
                 <th>Clave</th>
                 <th>Descripción</th>
-                <th>Cantidad</th>
+                <th>Existencia</th>
+                <th>Requerido</th>
+                <th>Actualizar</th>
               </thead>
               <tbody></tbody>
             </table>
           </div>
 
-          <div class="row inputs">
-            <div class="col col-md-12">
-              <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
-            </div>
-          </div>
-
         </div>
-        </form>
         <div class="modal-footer">
-          <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
-        </div>
+          <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>        </div>
       </div>
     </div>
   </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/req_pendientes_admin.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/req_pendientes.js"></script>
 
 </body>
 

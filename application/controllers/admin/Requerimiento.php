@@ -35,8 +35,14 @@ class Requerimiento extends CI_Controller{
         return $obj;
     }
 
-    public function ver_detalle()
-    {
+    public function cargar_pendientes(){
+        $obj = $this->Requerimiento_model->cargarPendientes();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function ver_detalle(){
         $id_req = $this->input->post('id_req');
 
         $obj = $this->Requerimiento_model->verDetalle($id_req);
@@ -45,6 +51,17 @@ class Requerimiento extends CI_Controller{
         $this->output->set_output(json_encode($obj));
 
         return $obj;
+    }
+
+    public function actualizar_cantidad(){
+        $id_req   = $this->input->post("id_req");
+        $id_prod  = $this->input->post("id_prod");
+        $cantidad = $this->input->post("cantidad");
+
+        $obj = $this->Requerimiento_model->actualizarCantidad($id_req, $id_prod, $cantidad);
+        
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
 }
