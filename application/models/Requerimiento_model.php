@@ -89,4 +89,27 @@ class Requerimiento_model extends CI_Model
 
         return $obj;
     }
+
+    public function aceptarRequerimiento($id_req){
+        $query = $this->db->query("SELECT *FROM movimientos WHERE id_req = ? ", $id_req);
+
+        $productos = $query->result();
+
+        foreach($productos as $prod){
+            $this->db->query("UPDATE productos SET saldo_actual = saldo_actual - ? WHERE id_prod = ?", array($prod->cantidad, $prod->id_prod));
+        }
+        
+        $this->db->query("UPDATE requerimiento SET estatus = 'completo', fecha_entrega = NOW() where id_req = ?", $id_req);
+        
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha aceptado el requerimiento";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Se ha producido un error";
+        }
+
+        return $obj;
+    }
 }

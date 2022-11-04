@@ -50,7 +50,9 @@ function cargar_datos(){
                     '<button class="btn btn-warning" data-toggle="modal" data-target="#editar_req" onclick="editar_detalle('+
                     elemento.id_req +
                     ')"><i class="fa fa-edit"></i></button>',
-                    '<button class="btn btn-success btn-lg btn-block"><i class="fa fa-check"></i></button>'
+                    '<button class="btn btn-success btn-lg btn-block" onclick="aceptar('+
+                    elemento.id_req +
+                    ')"><i class="fa fa-check"></i></button>'
                 ])
                 .draw()
                 .node();
@@ -80,7 +82,7 @@ function editar_detalle(id_req){
                     elemento.descripcion,
                     elemento.saldo_actual,
                     '<input id="e_'+ elemento.id_prod +'" class="form-control" style="width: 50px;" value="'+ elemento.cantidad +'">',
-                    '<button class="btn btn-success btn-lg btn-block" onclick="actulizar_cantidad('+ elemento.id_req + ", " + elemento.id_prod +')"><i class="fa fa-check"></i></button>'
+                    '<button class="btn btn-success btn-lg btn-block" onclick="actualizar_cantidad('+ elemento.id_req + ", " + elemento.id_prod +')"><i class="fa fa-check"></i></button>'
                 ])
                 .draw()
                 .node();
@@ -89,7 +91,7 @@ function editar_detalle(id_req){
     });  
 }
 
-function actulizar_cantidad(id_req, id_prod){
+function actualizar_cantidad(id_req, id_prod){
     //se obtiene el valor input de cantidad en base al id_prod 
     //que es el id del input, con le prefio e_
     var cantidad = $("#e_"+id_prod).val();
@@ -107,6 +109,16 @@ function actulizar_cantidad(id_req, id_prod){
             alert("si");
         }
     });
-    
-    alert(id_req + ", " + id_prod + ", " + cantidad);
+}
+
+function aceptar(id_req){
+    $.ajax({
+        "url"      : base_url + "admin/requerimiento/aceptar_requerimiento",
+        "datatype" : "json",
+        "method"   : "POST",
+        "data"     : { "id_req" : id_req },
+        "success"  : function(obj){
+            location.reload();
+        }
+    });
 }

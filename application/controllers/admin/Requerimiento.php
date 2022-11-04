@@ -64,4 +64,15 @@ class Requerimiento extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
+    public function aceptar_requerimiento(){
+        $id_req = $this->input->post("id_req");
+
+        $obj = $this->Requerimiento_model->aceptarRequerimiento($id_req);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        redirect('admin/requerimiento/cargar_todos');
+    }
+
 }
