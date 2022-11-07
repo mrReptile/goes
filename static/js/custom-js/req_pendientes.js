@@ -81,7 +81,7 @@ function editar_detalle(id_req){
                     elemento.clave,
                     elemento.descripcion,
                     elemento.saldo_actual,
-                    '<input id="e_'+ elemento.id_prod +'" class="form-control" style="width: 50px;" value="'+ elemento.cantidad +'">',
+                    '<input id="e_'+ elemento.id_prod +'" class="form-control" style="width: 60px;" value="'+ elemento.cantidad +'">',
                     '<button class="btn btn-success btn-lg btn-block" onclick="actualizar_cantidad('+ elemento.id_req + ", " + elemento.id_prod +')"><i class="fa fa-check"></i></button>'
                 ])
                 .draw()
@@ -106,7 +106,7 @@ function actualizar_cantidad(id_req, id_prod){
             "cantidad" : cantidad
         },
         "success"  : function(obj){
-            alert("si");
+            alert("Se ha modificado la cantidad");
         }
     });
 }
