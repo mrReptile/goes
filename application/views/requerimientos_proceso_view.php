@@ -39,7 +39,6 @@
       <div class="container">
 
         <div class="col col-md-12">
-          <h3>Productos agregados</h3>
 
           <table id="tabla">
             <thead>
@@ -81,7 +80,7 @@
               </div>
 
               <div class="col col-md-4">
-                <label for="obs">Fecha: </label>
+                <label for="obs">Fecha de pedido: </label>
                 <h4 id="fecha"></h4>
               </div>
 

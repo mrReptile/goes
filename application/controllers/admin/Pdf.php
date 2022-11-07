@@ -10,23 +10,29 @@ class Pdf extends CI_Controller
         parent::__construct();
 
         $this->load->model('Requerimiento_model');
-                //ruta del archivo para crear pdf
+        
+        if (!$this->session->userdata('sesion_activa')) {
+            redirect('login');
+        }
+        if ($this->session->userdata('tipo') != 1) {
+            redirect($this->session->url);
+        }
     }
 
     public function pdf_requerimiento($id_req = null)
     {
-        if($id_req || is_numeric($id_req)){
+        if ($id_req || is_numeric($id_req)) {
             $obj = $this->Requerimiento_model->verDetallePdf($id_req);
+            if ($obj["resultado"]) {
+                redirect("Errors");
+            } else {
+                // se guarda dentro de un arreglo para que llegue igual.
+                $data["obj"] = $obj;
 
-        // se guarda dentro de un arreglo para que llegue igual.
-        $data["obj"] = $obj;
-
-        $this->load->view("admin/ver_pdf", $data);
-        }
-        else{
+                $this->load->view("admin/ver_pdf", $data);
+            }
+        } else {
             redirect("Errors");
         }
-        
     }
-
 }

@@ -7,14 +7,21 @@
 <body>
 
     <div class="container login">
+
+        <div class="row" >
+                <img src="<?=base_url();?>static/images/logos/q-no-back.png" alt="" style="height: 30%; width: 30%;">
+        </div>
+        
         <div class="row">
             <div class="col-lg-4 col-lg-offset-4">
-                <h3 class="text-center">Inicio de sesión</h3>
                 <hr>
-                <?php if($this->session->flashdata('mensaje')){?>
-                <div class="alert alert-danger" role="alert"><?=$this->session->flashdata('mensaje')?></div>
+                <?php if ($this->session->flashdata('mensaje')) { ?>
+                    <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje') ?>
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    </div>
                 <?php } ?>
-                <form role="form" action="<?=base_url();?>login/iniciar_sesion" method="POST">
+                
+                <form role="form" action="<?= base_url(); ?>login/iniciar_sesion" method="POST">
                     <div class="form-group input-group">
                         <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
                         <input id="correo" name="correo" type="email" class="form-control" placeholder="Correo">
@@ -30,7 +37,6 @@
         </div>
     </div>
 
-    <!----- JS de la pagina------->
     <?php $this->load->view('plantillas/footer'); ?>
 
 </body>
