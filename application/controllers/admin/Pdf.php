@@ -18,6 +18,7 @@ class Pdf extends CI_Controller
         if($id_req || is_numeric($id_req)){
             $obj = $this->Requerimiento_model->verDetallePdf($id_req);
 
+        // se guarda dentro de un arreglo para que llegue igual.
         $data["obj"] = $obj;
 
         $this->load->view("admin/ver_pdf", $data);

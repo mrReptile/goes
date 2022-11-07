@@ -138,7 +138,7 @@ tr:nth-child(even)
     font-size: medium;
   }
 
-  /* extilo para el apartado de requerimieto - usuario */
+  /* estilo para el apartado de requerimieto - usuario */
   hr.gradient {
     height: 3px;
     border: none;
@@ -155,3 +155,16 @@ tr:nth-child(even)
   .req-btns{
     text-align: center;
   }
+
+  /*para cambiar lo que se muestra en el modal y si el texto de la observacion es largo, 
+  se pueda visualizar con salto de linea*/
+  .modal-body {
+    word-break: break-all;
+  }
+
+  /* linea para acomodar los datos que tienen muchos caracteres dentro de las tablas */
+  table.dataTable tbody td {
+    word-break: break-word;
+    vertical-align: top;
+  }
+

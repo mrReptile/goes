@@ -64,7 +64,7 @@ class Requerimiento extends CI_Controller{
         $desc = $this->input->post("desc");
         $cantidad = $this->input->post("cantidad");
 
-        $this->form_validation->set_rules("cantidad", "cantidad", "required|numeric");
+        $this->form_validation->set_rules("cantidad", "cantidad", "required|numeric|greater_than[0]");
 
         if ($this->form_validation->run()) {
 
@@ -90,7 +90,7 @@ class Requerimiento extends CI_Controller{
         }
         else {
             $obj["resultado"] = false;
-            //$this->session->set_flashdata("mensaje_error", "No se ha podido agregar el producto");
+            $this->session->set_flashdata("mensaje_error", "No se ha podido agregar el producto");
         } 
         
         $this->output->set_content_type("application/json");

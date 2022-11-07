@@ -82,7 +82,7 @@
             <div class="row inputs">
               <div class="col col-md-4">
                 <label for="agregar_cantidad">Cantidad:</label>
-                <input id="cantidad" name="cantidad" type="text" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
+                <input id="cantidad" name="cantidad" type="text" class="form-control" min=1 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
               </div>
             </div>
           </div>

@@ -51,6 +51,14 @@ function agregar(id_producto){
 }
 
 function agregar_producto() {
+	let cantidad;
+
+	if( $("#cantidad").val() < 1 ){
+		cantidad = 1;
+	}
+	else{
+		cantidad = $("#cantidad").val();
+	}
     
 	$.ajax({
 		url: base_url + "requerimiento/agregar_producto",
@@ -58,7 +66,7 @@ function agregar_producto() {
 		method: "post",
 		data: { 
 				id_producto: $("#btn_agregar").val(),
-				cantidad: $("#cantidad").val(),
+				cantidad: cantidad,
 				//los valores de la clave y descripcion se envian unicamente por valor visual
 				clave: document.getElementById("clave").innerHTML,
 				desc: document.getElementById("desc").innerHTML

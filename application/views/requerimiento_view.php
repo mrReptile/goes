@@ -83,7 +83,7 @@
             <div class="row inputs">
               <div class="col col-md-8">
                 <label for="obs">Obeservaciones (opcional): </label>
-                <textarea id="obs" name="obs" class="form-control modal-text"></textarea>
+                <textarea id="obs" name="obs" class="form-control modal-text" maxlength="255"></textarea>
               </div>
             </div>
 

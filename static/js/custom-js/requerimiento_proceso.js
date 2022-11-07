@@ -32,7 +32,7 @@ function cargar_datos(){
         "datatype" : "json",
         "success"  : function(obj){
 
-            tabla.clear().draw();
+            tabla.columns.adjust().draw();
 
             $.each(obj, function(i, elemento){
                 tabla.row.add([

@@ -7,6 +7,9 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         //logo, orden: origen, pos X, pos Y, DPI
         $pdf->Image('static/images/logos/Secretaria de Turismo.jpg',5,5,-450);
 
+        //logo, orden: origen, pos X, pos Y, DPI
+        $pdf->Image('static/images/logos/queretaro.jpg',155,10,-500);
+
         //////Cabecera de documento
         $pdf->setFont('Arial', '', 11);
         $pdf->SetFillColor(210, 210, 210, 1);
@@ -22,7 +25,7 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         $pdf->Cell(140, 6, utf8_decode("DIRECCIÓN DE PROMOCIÓN TURISTICA DE SECTUR"), 'R, L, B', 0, 'L');
         $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha , 1, 1, 'L');
         //////fin tabla de datos
-        $pdf->Cell(140, 10, "", 1, 1, 'L');
+        $pdf->Ln(10);
 
         /////////empieza la tabla de productos
         $pdf->SetFont('Arial', '', 11);

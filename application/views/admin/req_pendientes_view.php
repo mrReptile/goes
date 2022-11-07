@@ -18,6 +18,17 @@
   <section class="content">
     <?php $this->load->view("plantillas/headerBar"); ?>
 
+    <?php if ($this->session->flashdata('mensaje_success')) { ?>
+        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+          <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+        </div>
+      <?php } ?>
+
+      <?php if ($this->session->flashdata('mensaje_error')) { ?>
+        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+          <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+        </div>
+      <?php } ?>
 
 
     <div class="warper container-fluid">
@@ -33,7 +44,7 @@
           <th>Fecha</th>
           <th>Estatus</th>
           <th>Previsualización</th>
-          <th>Aceptar requerimiento</th>
+          <th>Autorizar</th>
         </thead>
         <tbody></tbody>
       </table>

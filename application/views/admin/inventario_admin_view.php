@@ -35,7 +35,7 @@
         </div>
       <?php } ?>
 
-      <table id="tabla">
+      <table id="tabla" class="display dt-responsive">
         <thead>
           <tr>
             <th>clave</th>
@@ -87,7 +87,7 @@
             <div class="row inputs">
               <div class="col col-md-12">
                 <label>Descripción:</label>
-                <textarea id="desc_modal" name="desc_modal" type="text" class="form-control modal-text" required></textarea>
+                <textarea id="desc_modal" name="desc_modal" type="text" class="form-control modal-text" style="white-space: pre-line;" maxlength="255" required></textarea>
               </div>
             </div>
 

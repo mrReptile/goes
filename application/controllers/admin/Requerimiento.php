@@ -69,10 +69,15 @@ class Requerimiento extends CI_Controller{
 
         $obj = $this->Requerimiento_model->aceptarRequerimiento($id_req);
 
+        if($obj["resultado"]){
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+        
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
-
-        redirect('admin/requerimiento/cargar_todos');
     }
 
 }
