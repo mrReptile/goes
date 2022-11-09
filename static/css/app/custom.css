@@ -168,3 +168,10 @@ tr:nth-child(even)
     vertical-align: top;
   }
 
+  /* estilos de las paginas de inicio de usuario, admin, sistema */
+  .text-1{
+    text-align: center;
+  }
+
+
+

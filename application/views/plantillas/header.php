@@ -2,7 +2,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Inventario</title>
+<title>Requerimiento de papeleria</title>
 
 <!-- Bootstrap core CSS -->
 <link rel="stylesheet" href="<?= base_url() ?>static/css/bootstrap/bootstrap.css" />
@@ -30,6 +30,6 @@
 <link rel="stylesheet" href="<?= base_url(); ?>static/css/app/custom.css" />
 <link rel="stylesheet" href="<?= base_url(); ?>static/css/app/datatables_bootstrap4.min.css"/>
 
-<link rel="icon" href="<?=base_url()?>static/favicon.gif" type="image/gif">
+<link rel="icon" href="<?=base_url()?>static/favicon.png" type="image/png">
 
 <script>var base_url = "<?= base_url() ?>"</script>

@@ -16,23 +16,30 @@
           <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Activo </strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"> <strong> Inactivo </strong></span></a></li>
           <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"> <strong>Añadir producto</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Inventario activo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"> <strong> Inventario inactivo </strong></span></a></li>
         </ul>
       </li>
 
-      <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Requerimientos pendientes</strong></span></a></li>
-      <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Todos los requerimientos</strong></span></a></li>
-
+      <li class="has-submenu">
+        <a href="#">
+          <i class="fa fa-box"></i>
+          <span class="nav-label">Requerimiento</span>
+        </a>
+        <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Consulta</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Pendientes</strong></span></a></li>
+        </ul>
+      </li>
       <li class="has-sumbenu">
         <a href="#">
           <i class="fa-solid fa-money-check-dollar"></i>
           <span class="nav-label">Ordenes de compra</span>
         </a>
         <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label submenu"><strong>Consulta</strong></span></a></li>
           <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"><strong>Agregar orden</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label submenu"><strong>Ver ordenes de compra</strong></span></a></li>
         </ul>
       </li>
 

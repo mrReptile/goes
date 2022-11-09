@@ -38,16 +38,20 @@
       <table id="tabla" class="display dt-responsive">
         <thead>
           <tr>
-            <th>clave</th>
+            <th>Clave</th>
             <th>Descripcion</th>
             <th>Saldo actual</th>
+            <th> 
+              <select id="filtro">
+                <option value="" default>Categoría</option>
+              </select> 
+            </th>
             <th>Tipo</th>
             <th>Activo</th>
             <th>Editar</th>
           </tr>
         </thead>
         <tbody></tbody>
-
       </table>
 
 

@@ -41,6 +41,11 @@
             <th>clave</th>
             <th>Descripcion</th>
             <th>Saldo actual</th>
+            <th>
+              <select id="filtro">
+                <option value="" default>Categoría</option>
+              </select> 
+            </th>
             <th>Tipo</th>
             <th>Activo</th>
             <th>Editar</th>

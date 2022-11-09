@@ -23,9 +23,34 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Inicio de admin</h1> <a href="<?= base_url(); ?>static/favicon.gif" class="btn btn-warning" style="display:none;">No</a>
+        <h3>Bienvenido <?= $_SESSION["Nombre"] ?> <?= $_SESSION["Apaterno"] ?></h3> <a href="<?= base_url(); ?>static/secreto.gif" class="btn btn-warning" style="display:none;">No</a>
       </div>
 
+      <div>
+        <div class="col col-md-5">
+          <h4 class="text-1">Productos con pocas unidades</h4>
+          <hr class="gradient">
+
+          <table id="tabla">
+            <thead>
+              <tr>
+                <th>Clave</th>
+                <th>Producto</th>
+                <th>Saldo actual</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+        </div>
+      </div>
+      
+      <div class="cell-1">
+        <div class="col col-md-4">
+          <h4>Gráficas</h4>
+          <hr class="gradient">
+        </div>
+      </div>
       <!-- Work Here -->
 
     </div>
@@ -35,6 +60,7 @@
   <!-- Content Block Ends Here (right box)-->
 
   <?php $this->load->view('plantillas/footer'); ?>
+  <script src="<?= base_url(); ?>static/js/custom-js/inicio_admin.js"></script>
 
 </body>
 
