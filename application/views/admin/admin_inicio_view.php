@@ -2,6 +2,12 @@
 
 <head>
   <?php $this->load->view("plantillas/header"); ?>
+
+  <!-- highcharts -->
+  <script src="<?= base_url(); ?>static/charts/code/highcharts.js"></script>
+  <script src="<?= base_url(); ?>static/charts/code/modules/data.js"></script>
+  <script src="<?= base_url(); ?>static/charts/code/modules/accessibility.js"></script>
+
 </head>
 
 <body>
@@ -44,11 +50,16 @@
 
         </div>
       </div>
-      
+
       <div class="cell-1">
-        <div class="col col-md-4">
+        <div class="col col-md-7">
           <h4>Gráficas</h4>
           <hr class="gradient">
+
+          <figure class="highcharts-figure">
+            <div id="container"></div>
+          </figure>
+
         </div>
       </div>
       <!-- Work Here -->

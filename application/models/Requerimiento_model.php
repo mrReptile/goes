@@ -119,4 +119,10 @@ class Requerimiento_model extends CI_Model
 
         return $obj;
     }
+
+    public function cargarGrafica(){
+        $query = $this->db->query("CALL grafica_1()");
+
+        return $query->result();
+    }
 }

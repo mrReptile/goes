@@ -80,4 +80,12 @@ class Requerimiento extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
+    public function cargar_grafica(){
+        $obj = $this->Requerimiento_model->cargarGrafica();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+    }
+
 }
