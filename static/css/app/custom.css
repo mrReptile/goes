@@ -173,5 +173,7 @@ tr:nth-child(even)
     text-align: center;
   }
 
-
-
+/* estilo del select para las categorias en tabla */
+.filtro{
+  background-color: transparent;
+}

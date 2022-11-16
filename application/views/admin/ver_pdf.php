@@ -3,7 +3,7 @@
 include "static/fpdf/fpdf.php";
 $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         $pdf->AddPage();
-        
+        $pdf->SetTitle("Requerimento: " . $obj[0]->id_req);
         //logo, orden: origen, pos X, pos Y, DPI
         $pdf->Image('static/images/logos/Secretaria de Turismo.jpg',5,5,-450);
 
@@ -20,7 +20,7 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
 
         //////tabla de datos
         $pdf->SetFont('Arial', '', 9);
-        $pdf->Cell(140, 6, "Nombre: " . $obj[0]->Apaterno . " ". $obj[0]->Amaterno . " " . $obj[0]->Nombre, 'R, L , T', 0, 'L');
+        $pdf->Cell(140, 6, "Nombre: " . utf8_decode($obj[0]->Apaterno) . " ". utf8_decode($obj[0]->Amaterno) . " " . utf8_decode($obj[0]->Nombre), 'R, L , T', 0, 'L');
         $pdf->Cell(45, 6, "  Folio: ". $obj[0]->id_req, 1, 1, 'L');
         $pdf->Cell(140, 6, utf8_decode($obj[0]->nombre_dir), 'R, L, B', 0, 'L');
         $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha , 1, 1, 'L');
@@ -59,19 +59,18 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         $width = $w[1];
         $line_height = 5;
         $pdf->SetFont('Arial', '', 10);
-        $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth($obj[0]->observacion) / $width)) * $line_height), $obj[0]->observacion, 1, 'L', 0);
+        $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth($obj[0]->observacion) / $width)) * $line_height), utf8_decode($obj[0]->observacion), 1, 'L', 0);
         //cuerpo
         $pdf->Cell(185, 6, );
         //////Termina tabla de observaciones
 
         //////Empieza tabla de firma
-        $pdf->setFont('Arial', 'b', 9);
-        $pdf->Ln(30);
-        $pdf->SetX(130);
-        $pdf->Cell(65, 7, "Recibido", 1, 1, 'L', 1);
-        $pdf->SetX(130);
-        $pdf->Cell(65, 45, "", 1, 1, 'L');
+        $pdf->setFont('Arial', 'b', 10);
+        $pdf->Ln(10);
+        $pdf->SetX(140);
+        $pdf->Cell(55, 55, "", 1, 0, 'R');
+        $pdf->SetX($pdf->GetX() - 55);
+        $pdf->Cell(55, 7, 'Recibido ', 1, 0, 'C', 1);
         //////Termina tabla de firma
 
         $pdf->output();
-?>

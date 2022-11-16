@@ -38,4 +38,10 @@ class Inventario extends CI_Controller {
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }
+
+    public function cargar_cat(){
+        $obj = $this->Inventario_model->cargarCat();
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
 }

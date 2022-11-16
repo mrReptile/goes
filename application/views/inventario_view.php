@@ -19,6 +19,10 @@
 
     <div class="warper container-fluid">
 
+      <div class="page-header">
+        <h1>Inventario</h1>
+      </div>
+
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
           <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
@@ -31,21 +35,21 @@
         </div>
       <?php } ?>
 
-      <div class="page-header">
-        <h1>Inventario</h1>
-      </div>
-
-      <table id="tabla">
+      <table id="tabla" class="display dt-responsive">
         <thead>
           <tr>
             <th>Clave</th>
-            <th>Descripcion</th>
+            <th>Descripción</th>
+            <th>
+              <select id="filtro" class="form-control filtro" onchange="cargar_datos_filtro(this.value)">
+                <option value="" default>Categoría (Todos)</option>
+              </select>
+            </th>
             <th>Agregar</th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
-
 
     </div>
     <!-- Warper Ends Here (working area) -->
@@ -58,7 +62,7 @@
     <div class="modal-dialog">
       <form action="#" onsubmit="agregar_producto();" method="post">
         <div class="modal-content">
-          <div class="modal-header">
+          <div class="modal-header border-0">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
             <h4>Agregar a requerimiento</h4>
           </div>
@@ -71,10 +75,18 @@
                   <h4 id="clave"></h4>
                 </strong>
               </div>
+              <hr class="gradient">
               <div class="col col-md-12">
                 <h4>Descripción:</h4>
                 <strong>
                   <h4 id="desc"></h4>
+                </strong>
+              </div>
+              <hr>
+              <div class="col col-md-12">
+                <h4>Tipo de unidad:</h4>
+                <strong>
+                  <h4 id="tipo_unidad"></h4>
                 </strong>
               </div>
             </div>

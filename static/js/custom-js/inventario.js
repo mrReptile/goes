@@ -1,40 +1,84 @@
 var tabla;
 
-$(document).ready(function(){
-    tabla = $("#tabla").DataTable({
-        "language": {
-            "url": "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
-        },
-		"info" : false
-    });
+$(document).ready(function () {
+	
+	tabla = $("#tabla").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		ajax: {
+			type: "GET",
+			url: base_url + "inventario/cargar_datos",
+			success: function (obj) {
+				$.each(obj, function (i, elemento) {
+					tabla.row
+						.add([
+							elemento.clave,
+							elemento.descripcion,
+							elemento.nombre_cat,
+							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
+								elemento.id_prod +
+								')"><i class="fa fa-plus"></i></button>',
+						])
+						.draw()
+						.node();
+				});
 
-    cargar_datos();
+				return obj;
+			},
+			complete: function(){
+				cargar_categorias();
+			}
+		},
+		ordering : false
+	});
+
 });
 
-function cargar_datos(){
-    $.ajax({
-        "url": base_url + 'inventario/cargar_datos',
-        "datatype": 'json',
-        "success": function(obj){
-            tabla.clear().draw();
+function cargar_datos_filtro(id_cat) {
+	$.ajax({
+		url: base_url + "inventario/cargar_datos",
+		datatype: "json",
+		success: function (obj) {
+			tabla.clear().draw();
 
-            $.each(obj, function (i, elemento) {
-                tabla.row.add([
-                    elemento.clave,
-                    elemento.descripcion,
-                    '<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar('+
-                    elemento.id_prod +
-                    ')"><i class="fa fa-plus"></i></button>'
-                ]).draw().node();
-            });
-			
-        }
-    });
+			if (id_cat == "" || id_cat == null) {
+				$.each(obj, function (i, elemento) {
+						tabla.row
+							.add([
+								elemento.clave,
+								elemento.descripcion,
+								elemento.nombre_cat,
+								'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
+									elemento.id_prod +
+									')"><i class="fa fa-plus"></i></button>',
+							])
+							.draw()
+							.node();
+				});
+			}
+
+			$.each(obj, function (i, elemento) {
+				if (elemento.activo == "si" && elemento.id_cat == id_cat) {
+					tabla.row
+						.add([
+							elemento.clave,
+							elemento.descripcion,
+							elemento.nombre_cat,
+							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
+								elemento.id_prod +
+								')"><i class="fa fa-plus"></i></button>',
+						])
+						.draw()
+						.node();
+				}
+			});
+		},
+	});
 }
 
-function agregar(id_producto){
-
-    $.ajax({
+function agregar(id_producto) {
+	$.ajax({
 		url: base_url + "inventario/detalle_producto",
 		datatype: "json",
 		method: "post",
@@ -42,44 +86,59 @@ function agregar(id_producto){
 		success: function (obj) {
 			document.getElementById("clave").innerHTML = obj.clave;
 			document.getElementById("desc").innerHTML = obj.descripcion;
+			document.getElementById("tipo_unidad").innerHTML = obj.tipo_unidad;
 			document.getElementById("btn_agregar").value = obj.id_prod;
 			//para limpiar el input cada vez que se ingresa
 			$("#cantidad").val("");
 		},
 	});
-
 }
 
 function agregar_producto() {
 	let cantidad;
 
-	if( $("#cantidad").val() < 1 ){
+	if ($("#cantidad").val() < 1) {
 		cantidad = 1;
-	}
-	else{
+	} else {
 		cantidad = $("#cantidad").val();
 	}
-    
+
 	$.ajax({
 		url: base_url + "requerimiento/agregar_producto",
 		datatype: "json",
 		method: "post",
-		data: { 
-				id_producto: $("#btn_agregar").val(),
-				cantidad: cantidad,
-				//los valores de la clave y descripcion se envian unicamente por valor visual
-				clave: document.getElementById("clave").innerHTML,
-				desc: document.getElementById("desc").innerHTML
-			  },
+		data: {
+			id_producto: $("#btn_agregar").val(),
+			cantidad: cantidad,
+			//los valores de la clave y descripcion se envian unicamente por valor visual
+			clave: document.getElementById("clave").innerHTML,
+			desc: document.getElementById("desc").innerHTML,
+		},
 		success: function (obj) {
-            //alert(obj.mensaje);
-			if(obj["resultado"]){
+			//alert(obj.mensaje);
+			if (obj["resultado"]) {
 				$("#agregar").modal("hide");
 			}
 		},
-		error: function(obj){
+		error: function (obj) {
 			$("alert_error").show();
-		}
+		},
 	});
+}
 
+function cargar_categorias() {
+	$.ajax({
+		url: base_url + "inventario/cargar_cat",
+		datatype: "json",
+		method: "get",
+		success: function (obj) {
+			obj.forEach(llenar_cat);
+		},
+	});
+}
+
+function llenar_cat(item, index) {
+	$("#filtro").append(
+		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
+	);
 }

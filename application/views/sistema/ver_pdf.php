@@ -20,7 +20,7 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
 
         //////tabla de datos
         $pdf->SetFont('Arial', '', 9);
-        $pdf->Cell(140, 6, "Nombre: " . $obj[0]->Apaterno . " ". $obj[0]->Amaterno . " " . $obj[0]->Nombre, 'R, L , T', 0, 'L');
+        $pdf->Cell(140, 6, "Nombre: " . utf8_decode($obj[0]->Apaterno) . " ". utf8_decode($obj[0]->Amaterno) . " " . utf8_decode($obj[0]->Nombre), 'R, L , T', 0, 'L');
         $pdf->Cell(45, 6, "  Folio: ". $obj[0]->id_req, 1, 1, 'L');
         $pdf->Cell(140, 6, utf8_decode($obj[0]->nombre_dir), 'R, L, B', 0, 'L');
         $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha , 1, 1, 'L');

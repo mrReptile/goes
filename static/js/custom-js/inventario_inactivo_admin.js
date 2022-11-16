@@ -5,23 +5,8 @@ $(document).ready(function () {
 	tabla = $("#tabla").DataTable({
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		},
-		ordering : false
+		}
 	});
-
-	tabla_detalle = $("#tabla_detalle").DataTable({
-		language: {
-			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		},
-		paging: false,
-		ordering: false,
-		info: false,
-		searching: false,
-	});
-
-	$("#filtro").on('change', function() {
-		cargar_datos_filtro(this.value);
-	  });
 
 	cargar_datos();
 	cargar_categorias();
@@ -123,10 +108,6 @@ function cargar_categorias() {
 
 function llenar_cat(item, index) {
 	$("#categoria_modal").append(
-		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
-	);
-
-	$("#filtro").append(
 		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
 	);
 }
