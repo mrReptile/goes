@@ -37,9 +37,9 @@
       </div>
 
       <!-- Work Here -->
-      <div class="container">
+      <div class="container" style="width: 100%;">
 
-        <div class="col col-md-12">
+        <div class="col col-md-12" >
           <h3>Productos agregados</h3>
 
           <table id="tabla">

@@ -37,7 +37,7 @@
         <h1>Requerimientos pendientes</h1> <a href="<?= base_url(); ?>static/favicon.gif" class="btn btn-warning" style="display:none;">No</a>
       </div>
 
-      <table id="tabla">
+      <table id="tabla" class="display dt-responsive">
         <thead>
           <th>Folio</th>
           <th>Solicitante</th>
@@ -86,7 +86,7 @@
 
           <div class="row inputs">
             <h4>Productos: </h4>
-            <table id="tabla_editar">
+            <table id="tabla_editar" class="display dt-responsive">
               <thead>
                 <th>Clave</th>
                 <th>Descripción</th>

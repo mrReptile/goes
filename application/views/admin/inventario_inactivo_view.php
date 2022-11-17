@@ -35,7 +35,7 @@
         </div>
       <?php } ?>
 
-      <table id="tabla">
+      <table id="tabla" class="display dt-responsive">
         <thead>
           <tr>
             <th>clave</th>

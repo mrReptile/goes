@@ -9,7 +9,8 @@ $(document).ready(function(){
         "searching" : false,
         "info"      : false,
         "paging"    : false,
-        "order"     : [[0, 'desc']]
+        //"ordering"     : [[0, 'desc']]
+        "ordering"  : true
     });
 
     tabla_detalle = $("#tabla_detalle").DataTable({

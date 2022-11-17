@@ -8,8 +8,8 @@
 
     <div class="container login">
 
-        <div class="row" >
-                <img src="<?=base_url();?>static/images/logos/q-no-back.png" alt="" style="height: 30%; width: 30%;">
+        <div class="row">
+                <img class="img-login" src="<?=base_url();?>static/images/logos/q-no-back.png" alt="">
         </div>
         
         <div class="row">

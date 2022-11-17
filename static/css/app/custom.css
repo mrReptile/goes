@@ -42,6 +42,11 @@ tr:nth-child(even)
     background-color:#fff; 
 }
 
+.table-orden
+{
+    width: fit-content;
+}
+
 /* Estilos para el modulo de login  */
 .login
 {
@@ -92,10 +97,20 @@ tr:nth-child(even)
   display:none;
 }
 
-/* Estilo del panel que conorma el formulario de alta de usuario y productos ?  */
+.img-login{
+  max-width: 500px; 
+  max-height: 500px; 
+  width: 100%;
+}
+
+/* Estilo del panel que conorma el formulario de alta de usuario y productos  */
 .panel-footer{
     padding: 20px;
     text-align: center;
+}
+
+.form-agregar{
+  max-width: 70em; width: auto;
 }
 
 /* estilos para la foto de perfil en el formulario de alta y cambio */
@@ -177,3 +192,9 @@ tr:nth-child(even)
 .filtro{
   background-color: transparent;
 }
+
+/* sidebar, estilo extra */
+.above{
+  z-index: 1;
+}
+

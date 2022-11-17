@@ -37,7 +37,7 @@
           <h4 class="text-1">Productos con pocas unidades</h4>
           <hr class="gradient">
 
-          <table id="tabla">
+          <table id="tabla" class="display dt-responsive">
             <thead>
               <tr>
                 <th>Clave</th>

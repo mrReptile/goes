@@ -1,4 +1,4 @@
-<aside class="left-panel">
+<aside class="left-panel above">
 
     <div class="user text-center">
       <img src="<?= base_url(); ?>static/images/empleados/<?= $this->session->foto?>"  onerror="if (this.src != 'error.jpg') this.src = '<?= base_url(); ?>static/images/empleados/no-foto.jpg';"class="img-circle" alt="...">

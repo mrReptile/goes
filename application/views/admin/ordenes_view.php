@@ -24,7 +24,7 @@
 
       <!-- Work Here -->
 
-      <table id="tabla">
+      <table id="tabla" class="display dt-responsive">
         <thead>
         <tr>
             <th>Número</th>
@@ -71,7 +71,7 @@
             </div>
 
             <div class="row inputs">
-                <table id="tabla_modal">
+                <table id="tabla_modal" class="display dt-responsive">
                     <thead>
                         <tr>
                             <th>Clave</th>

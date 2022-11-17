@@ -37,9 +37,9 @@
         </div>
       <?php } ?>
 
-      <div class="col col-md-12">
+      <div class="col col-md-12" >
         <form action="<?= base_url(); ?>admin/Orden_compra/guardar_orden" method="post" role="form">
-          <div class="col col-md-2">
+          <div class="col col-md-2" style="width: 100%; width: auto;">
             <input id="num_orden" name="num_orden" type="text" class="form-control" placeholder="NO. de orden" required>
           </div>
 
@@ -51,12 +51,8 @@
       </div>
 
       <!-- Work Here -->
-      <div class="col col-md-12">
 
-        <div class="row">
-
-
-          <div class="col col-md-5">
+          <div class="table-orden col col-md-6">
 
 
             <h3>Productos agregados</h3>
@@ -75,7 +71,7 @@
             </table>
           </div>
 
-          <div class="col col-md-7">
+          <div class="table-orden col col-md-6">
             <h3>Busca los productos</h3>
             <table id="tabla">
               <thead>
@@ -91,9 +87,9 @@
 
             </table>
           </div>
-        </div>
+      
 
-      </div>
+      
     </div>
     <!-- Warper Ends Here (working area) -->
 
