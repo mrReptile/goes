@@ -15,14 +15,22 @@
           <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>sistema/inventario_sistema"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"><strong>Activo</strong></span></a></li>
+          <li><a href="<?= base_url() ?>sistema/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"><strong>Inactivo</strong></span></a></li>
           <li><a href="<?= base_url() ?>sistema/agregar_inventario"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"><strong>Añadir producto</strong></span></a></li>
-          <li><a href="<?= base_url() ?>sistema/inventario_sistema"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"><strong>Inventario activo</strong></span></a></li>
-          <li><a href="<?= base_url() ?>sistema/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"><strong>Inventario inactivo</strong></span></a></li>
         </ul>
       </li>
 
-      <li><a href="<?= base_url() ?>sistema/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Requerimientos pendientes</strong></span></a></li>
-      <li><a href="<?= base_url() ?>sistema/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Todos los requerimientos</strong></span></a></li>
+      <li class="has-submenu">
+        <a href="#">
+          <i class="fa fa-edit"></i>
+          <span class="nav-label">Requerimiento</span>
+        </a>
+        <ul class="list-unstyled">
+          <li><a href="<?= base_url() ?>sistema/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Consulta</strong></span></a></li>  
+          <li><a href="<?= base_url() ?>sistema/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Pendientes</strong></span></a></li>
+        </ul>
+      </li>
 
       <li class="has-sumbenu">
         <a href="#">

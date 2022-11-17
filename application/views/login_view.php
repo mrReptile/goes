@@ -7,11 +7,10 @@
 <body>
 
     <div class="container login">
-
         <div class="row">
                 <img class="img-login" src="<?=base_url();?>static/images/logos/q-no-back.png" alt="">
         </div>
-        
+
         <div class="row">
             <div class="col-lg-4 col-lg-offset-4">
                 <hr>
@@ -35,6 +34,7 @@
                 </form>
             </div>
         </div>
+        
     </div>
 
     <?php $this->load->view('plantillas/footer'); ?>

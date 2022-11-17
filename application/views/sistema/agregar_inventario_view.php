@@ -29,7 +29,7 @@
             <?php } ?>
 
             <!-- panel de registro de inventario -->
-            <div class="container">
+            <div class="container form-agregar">
                 <div class="row">
 
                     <div class="col-md-12">

@@ -52,8 +52,11 @@ tr:nth-child(even)
 {
     border-radius: 25px; 
     text-align: center; 
-    margin-top: 250px;
-    width: 70%;
+    margin-top: 200px;
+    margin-bottom: auto;
+    max-width: 70%;
+    margin-right: auto;
+    margin-left: auto;
 }
 
 .img-login{
@@ -169,6 +172,16 @@ tr:nth-child(even)
 
   .req-btns{
     text-align: center;
+  }
+
+  .req-container{
+    max-width: 1000px; 
+    width: auto;
+  }
+
+  .proceso-container{
+    max-width: 1250px; 
+    width: auto;
   }
 
   /*para cambiar lo que se muestra en el modal y si el texto de la observacion es largo, 

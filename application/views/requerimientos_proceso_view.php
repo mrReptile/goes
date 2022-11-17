@@ -36,11 +36,11 @@
       </div>
 
       <!-- Work Here -->
-      <div class="container" style="width: 100%;">
+      <div class="container proceso-container">
 
         <div class="col col-md-12" >
 
-          <table id="tabla">
+          <table id="tabla" class="display dt-responsive">
             <thead>
               <tr>
                 <th>Folio</th>

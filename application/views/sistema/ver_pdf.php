@@ -14,7 +14,7 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         $pdf->setFont('Arial', '', 11);
         $pdf->SetFillColor(210, 210, 210, 1);
         $pdf->setY(25);
-        $pdf->Cell(185, 7, "REQUERIMIENTO DE PAPELERIA", 1, 1, 'L', 1);
+        $pdf->Cell(185, 7, UTF8_DECODE("REQUERIMIENTO DE PAPELERÍA"), 1, 1, 'L', 1);
         $pdf->Ln(3);
         //////Fin tabla de datos 
 
@@ -59,19 +59,20 @@ $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter' );
         $width = $w[1];
         $line_height = 5;
         $pdf->SetFont('Arial', '', 10);
-        $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth($obj[0]->observacion) / $width)) * $line_height), $obj[0]->observacion, 1, 'L', 0);
+        $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth($obj[0]->observacion) / $width)) * $line_height), utf8_decode($obj[0]->observacion), 1, 'L', 0);
         //cuerpo
         $pdf->Cell(185, 6, );
         //////Termina tabla de observaciones
 
         //////Empieza tabla de firma
-        $pdf->setFont('Arial', 'b', 9);
-        $pdf->Ln(30);
-        $pdf->SetX(130);
-        $pdf->Cell(65, 7, "Recibido", 1, 1, 'L', 1);
-        $pdf->SetX(130);
-        $pdf->Cell(65, 45, "", 1, 1, 'L');
-        //////Termina tabla de firma
+       //////Empieza tabla de firma
+       $pdf->setFont('Arial', 'b', 10);
+       $pdf->Ln(10);
+       $pdf->SetX(140);
+       $pdf->Cell(55, 55, "", 1, 0, 'R');
+       $pdf->SetX($pdf->GetX() - 55);
+       $pdf->Cell(55, 7, 'Recibido ', 1, 0, 'C', 1);
+       //////Termina tabla de firma
 
         $pdf->output();
 ?>
