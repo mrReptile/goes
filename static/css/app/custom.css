@@ -47,13 +47,19 @@ tr:nth-child(even)
     width: fit-content;
 }
 
-/* Estilos para el modulo de login  */
+/* Estilos para el modulo de login y logout */
 .login
 {
     border-radius: 25px; 
     text-align: center; 
     margin-top: 250px;
     width: 70%;
+}
+
+.img-login{
+  max-width: 500px; 
+  max-height: 500px; 
+  width: 100%;
 }
 
 .login-btn
@@ -95,12 +101,6 @@ tr:nth-child(even)
  option:empty
 {
   display:none;
-}
-
-.img-login{
-  max-width: 500px; 
-  max-height: 500px; 
-  width: 100%;
 }
 
 /* Estilo del panel que conorma el formulario de alta de usuario y productos  */
