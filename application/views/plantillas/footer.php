@@ -24,16 +24,6 @@
     <!-- TagsInput -->
     <script src="<?= base_url(); ?>static/js/plugins/bootstrap-tagsinput/bootstrap-tagsinput.min.js"></script>
 
-
-    <!-- Chosen -->
-    <script src="<?= base_url(); ?>static/js/plugins/bootstrap-chosen/chosen.jquery.js"></script>
-
-    <!-- moment -->
-    <script src="<?= base_url(); ?>static/js/moment/moment.js"></script>
-
-    <!-- DateTime Picker -->
-    <script src="<?= base_url(); ?>static/js/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.js"></script>
-
     <!-- Custom JQuery -->
     <script src="<?= base_url(); ?>static/js/app/custom.js" type="text/javascript"></script>
     <script src="<?= base_url(); ?>static/js/custom-js/datatables.min.js" type="text/javascript"></script>

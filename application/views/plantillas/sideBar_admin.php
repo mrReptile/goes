@@ -8,38 +8,39 @@
   <nav class="navigation">
     <ul class="list-unstyled">
 
-      <li><a href="<?= base_url() ?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
+      <li class="<?php if(basename($_SERVER['PHP_SELF'])=='inicio_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
 
-      <li class="has-sumbenu">
+      <li class="has-sumbenu <?php if(basename($_SERVER['PHP_SELF'])=='inventario_admin'||basename($_SERVER['PHP_SELF'])=='inventario_inactivo'||basename($_SERVER['PHP_SELF'])=='agregar'){echo 'active';}else{echo "";}?>">
         <a href="#">
           <i class="fa fa-edit"></i>
           <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="submenu"> <strong> Activo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="submenu"> <strong> Inactivo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="submenu"> <strong>Añadir producto</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='inventario_admin'){echo 'active';}else{echo "";}?>" ><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="submenu"> <strong> Activo </strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='inventario_inactivo'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="submenu"> <strong> Inactivo </strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='agregar'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="submenu"> <strong>Añadir producto</strong></span></a></li>
         </ul>
       </li>
 
-      <li class="has-submenu">
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='requerimiento' || basename($_SERVER['PHP_SELF'])=='pendientes'){echo 'active';}else{echo "";}?>">
         <a href="#">
           <i class="fa fa-box"></i>
           <span class="nav-label">Requerimiento</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='requerimiento'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='pendientes'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
         </ul>
       </li>
-      <li class="has-sumbenu">
+
+      <li class="has-sumbenu <?php if(basename($_SERVER['PHP_SELF'])=='ordenes' || basename($_SERVER['PHP_SELF'])=='orden_compra'){echo 'active';}else{echo "";}?>">
         <a href="#">
           <i class="fa-solid fa-money-check-dollar"></i>
           <span class="nav-label">Ordenes de compra</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Agregar orden</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='ordenes'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='orden_compra'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Agregar orden</strong></span></a></li>
         </ul>
       </li>
 
