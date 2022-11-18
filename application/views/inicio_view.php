@@ -6,10 +6,6 @@
 
 <body>
 
-  <!-- Preloader -->
-  <!-- <?php $this->load->view("plantillas/loading"); ?> -->
-
-
   <!---- sideBar--------->
   <?php $this->load->view("plantillas/sideBar"); ?>
 
@@ -17,8 +13,6 @@
   <!---- HeaderBar ------>
   <section class="content">
     <?php $this->load->view("plantillas/headerBar"); ?>
-
-
 
     <div class="warper container-fluid">
 

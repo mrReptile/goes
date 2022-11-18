@@ -12,10 +12,6 @@
 
 <body>
 
-  <!-- Preloader -->
-  <!-- <?php $this->load->view("plantillas/loading"); ?> -->
-
-
   <!---- sideBar--------->
   <?php $this->load->view("plantillas/sideBar_admin"); ?>
 

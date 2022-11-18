@@ -25,9 +25,6 @@ a:hover{
 	text-decoration:none;}
 
 
-
-
-
 /*****************************
 Loader
 *****************************/
@@ -172,12 +169,12 @@ aside.left-panel.lg + .content{
 /*** Aside Collapsed ***/
 @media (min-width: 768px) {
 aside.left-panel.collapsed{
-	width:75px;
+	width:80px;
 	text-align:center;
 	overflow: hidden;
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
+	-webkit-line-clamp: 1;
 }
 	
 aside.left-panel.collapsed + .content{
@@ -189,12 +186,10 @@ aside.left-panel.collapsed span.nav-label{
 	
 
 aside.left-panel.collapsed .navigation > ul > li > a{
-	padding:20px;}
-
+	padding:25px;}
 
 	
-aside.left-panel.collapsed i.fa{
-	font-size:22px;}
+
 	
 aside.left-panel.collapsed .navigation > ul > li.has-submenu:after{
 	display:none;}
@@ -1371,7 +1366,7 @@ Tabs with panel
 
 /****************************************
 =========================================
-Responsive Stying
+Responsive Styling
 =========================================
 *****************************************/
 
@@ -1392,7 +1387,6 @@ Responsive Stying
 	-moz-transition: translate3d(250px, 0px, 0px);
 	-o-transition: translate3d(250px, 0px, 0px)}
 	
-
 	
 	aside.left-panel{
 		left:100%;}
@@ -1408,8 +1402,6 @@ Responsive Stying
 		margin-top:0px;}
 	
 }
-
-
 
 
 
@@ -1455,10 +1447,6 @@ Just For Demo / Showcase
 	margin-top:10px;
 	margin-bottom:10px;}
 
-
-
-
-	
 .showcase-icons div{
 	line-height:40px;
 	cursor:pointer;

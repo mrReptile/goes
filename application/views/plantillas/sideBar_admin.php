@@ -16,9 +16,9 @@
           <span class="nav-label">Inventario</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label submenu"> <strong> Activo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="nav-label submenu"> <strong> Inactivo </strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"> <strong>Añadir producto</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="submenu"> <strong> Activo </strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/inventario_inactivo"><i class="fa-solid fa-truck-ramp-box"></i><span class="submenu"> <strong> Inactivo </strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/agregar"><i class="fa-solid fa-plus"></i><span class="submenu"> <strong>Añadir producto</strong></span></a></li>
         </ul>
       </li>
 
@@ -28,8 +28,8 @@
           <span class="nav-label">Requerimiento</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="nav-label submenu"><strong>Consulta</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label submenu"><strong>Pendientes</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/requerimiento"><i class="fa-solid fa-receipt"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/requerimiento/pendientes"><i class="fa-solid fa-hourglass-half"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
         </ul>
       </li>
       <li class="has-sumbenu">
@@ -38,8 +38,8 @@
           <span class="nav-label">Ordenes de compra</span>
         </a>
         <ul class="list-unstyled">
-          <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label submenu"><strong>Consulta</strong></span></a></li>
-          <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="nav-label submenu"><strong>Agregar orden</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
+          <li><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Agregar orden</strong></span></a></li>
         </ul>
       </li>
 
