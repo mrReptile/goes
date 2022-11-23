@@ -14,6 +14,7 @@ $(document).ready(function () {
 
 	cargar_datos();
 	cargar_grafica();
+	//setInterval(cargar_grafica, 60000);
 });
 
 function cargar_datos() {
@@ -24,7 +25,7 @@ function cargar_datos() {
 			tabla.clear().draw();
 
 			$.each(obj, function (i, elemento) {
-				if (elemento.activo === "si" && elemento.saldo_actual <= 10) {
+				if (elemento.activo === "si" && elemento.saldo_actual <= 5) {
 					tabla.row
 						.add([elemento.clave, elemento.descripcion, elemento.saldo_actual])
 						.draw()

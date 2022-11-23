@@ -22,16 +22,19 @@ class Pdf extends CI_Controller
     public function pdf_requerimiento($id_req = null)
     {
         if ($id_req || is_numeric($id_req)) {
+
             $obj = $this->Requerimiento_model->verDetallePdf($id_req);
+
             if ($obj["resultado"]) {
                 redirect("Errors");
-            } else {
+            } 
+            else {
                 // se guarda dentro de un arreglo para que llegue igual.
                 $data["obj"] = $obj;
-
                 $this->load->view("sistema/ver_pdf", $data);
             }
-        } else {
+        } 
+        else {
             redirect("Errors");
         }
     }
