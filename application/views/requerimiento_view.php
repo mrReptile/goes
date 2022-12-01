@@ -13,7 +13,7 @@
 
   <!---- HeaderBar ------>
   <section class="content">
-    <?php $this->load->view("plantillas/headerBar"); ?>;
+    <?php $this->load->view("plantillas/headerBar"); ?>
     <!-- end HeaderBar -->
 
 
