@@ -20,7 +20,7 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Inventario</h1>
+        <h1>Inventario (Papelería, café, limpieza, consumibles)</h1>
       </div>
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>

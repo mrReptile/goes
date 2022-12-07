@@ -32,7 +32,7 @@
       <?php } ?>
 
       <div class="page-header">
-        <h1>Requerimientos en proceso</h1>
+        <h1>Mis requerimientos</h1>
       </div>
 
       <!-- Work Here -->
