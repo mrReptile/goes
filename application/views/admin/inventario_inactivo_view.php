@@ -103,6 +103,7 @@
                   <option value="HOJA">HOJA</option>
                   <option value="JUEGO">JUEGO</option>
                   <option value="BOLSA">BOLSA</option>
+                  <option value="BOTE">BOTE</option>
                 </select>
               </div>
               <div class="col col-md-2">
