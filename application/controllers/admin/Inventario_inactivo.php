@@ -25,7 +25,7 @@ class Inventario_inactivo extends CI_Controller {
 
     public function cargar_datos()
     {
-        $obj = $this->Inventario_model->cargarDatos();
+        $obj = $this->Inventario_model->cargarInactivos();
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }

@@ -12,6 +12,11 @@ class Inventario_model extends CI_Model {
         return $query->result();
     }
 
+    public function cargarInactivos(){
+        $query = $this->db->query("CALL inventario_inactivo()");
+        return $query->result();
+    }
+
     public function detalleProducto($id_producto){
         $query = $this->db->query("CALL detalle_producto(?)", $id_producto);
         if($query->num_rows() > 0){

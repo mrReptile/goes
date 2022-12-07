@@ -20,7 +20,6 @@ function cargar_datos() {
 			tabla.clear().draw();
 
 			$.each(obj, function (i, elemento) {
-				if (elemento.activo === "no") {
 					tabla.row
 						.add([
 							elemento.clave,
@@ -37,7 +36,6 @@ function cargar_datos() {
 						])
 						.draw()
 						.node();
-				}
 			});
 		},
 	});
