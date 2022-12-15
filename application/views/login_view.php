@@ -27,7 +27,7 @@
                     </div>
                     <div class="form-group input-group">
                         <span class="input-group-addon"><i class="fa fa-key"></i></span>
-                        <input id="contrasenia" name="contrasenia" type="text" class="form-control" placeholder="Contraseña">
+                        <input id="contrasenia" name="contrasenia" type="password" class="form-control" placeholder="Contraseña">
                     </div>
                     <hr>
                     <button type="submit" class="btn btn-purple login-btn">Iniciar sesión</button>

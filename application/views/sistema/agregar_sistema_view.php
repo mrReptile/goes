@@ -94,21 +94,21 @@
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Nombre: </label>
                     <div class="col-sm-4">
-                      <input id="nombre" name="nombre" type="text" class="form-control" placeholder="" required>
+                      <input id="nombre" name="nombre" type="text" class="form-control" placeholder="" style="text-transform:uppercase"  required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Apellido Paterno: </label>
                     <div class="col-sm-4">
-                      <input id="apaterno" name="apaterno" type="text" class="form-control" placeholder="" required>
+                      <input id="apaterno" name="apaterno" type="text" class="form-control" style="text-transform:uppercase"  placeholder="" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="col-sm-2 control-label">Apellido Materno: </label>
                     <div class="col-sm-4">
-                      <input id="amaterno" name="amaterno" type="text" class="form-control" placeholder="" required>
+                      <input id="amaterno" name="amaterno" type="text" class="form-control" style="text-transform:uppercase"  placeholder="" required>
                     </div>
                   </div>
 
