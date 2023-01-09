@@ -13,7 +13,6 @@ $(document).ready(function () {
 				$.each(obj, function (i, elemento) {
 					tabla.row
 						.add([
-							elemento.clave,
 							elemento.descripcion,
 							elemento.nombre_cat,
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
@@ -46,7 +45,6 @@ function cargar_datos_filtro(id_cat) {
 				$.each(obj, function (i, elemento) {
 						tabla.row
 							.add([
-								elemento.clave,
 								elemento.descripcion,
 								elemento.nombre_cat,
 								'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
@@ -62,7 +60,6 @@ function cargar_datos_filtro(id_cat) {
 				if (elemento.activo == "si" && elemento.id_cat == id_cat) {
 					tabla.row
 						.add([
-							elemento.clave,
 							elemento.descripcion,
 							elemento.nombre_cat,
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +

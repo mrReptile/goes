@@ -38,7 +38,6 @@
       <table id="tabla" class="display dt-responsive">
         <thead>
           <tr>
-            <th>Clave</th>
             <th>Descripción</th>
             <th>
               <select id="filtro" class="form-control filtro" onchange="cargar_datos_filtro(this.value)">
