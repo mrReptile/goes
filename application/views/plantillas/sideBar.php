@@ -9,7 +9,19 @@
       <ul class="list-unstyled">
         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='inventario'){echo 'active';}else{echo "";}?>"><a href = "<?=base_url()?>inventario"><i class="fa-solid fa-boxes-packing"></i><span class="nav-label">Crear requerimiento</span></a></li>
         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='requerimiento'){echo 'active';}else{echo "";}?>"><a href = "<?=base_url()?>requerimiento"><i class="fa-solid fa-shopping-cart"></i><span class="nav-label">Enviar requerimiento</span></a></li>
-        <li class="<?php if(basename($_SERVER['PHP_SELF'])=='mis_requerimientos'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>requerimiento/mis_requerimientos"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label">Mis requerimientos</span></a></li>
+        <li class="<?php if(basename($_SERVER['PHP_SELF'])=='mis_requerimientos'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>requerimiento/mis_requerimientos"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label">Mis requerimientos</span></a></li>        
+      
+        <li class="has-submenu">
+          <a href="#">
+            <i class="fa fa-box"></i>
+            <span class="nav-label">Requerimiento externo</span>
+          </a>
+          <ul class="list-unstyled">
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Crear</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-envelope"></i><span class="submenu"><strong>Enviar</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Consultar</strong></span></a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
 

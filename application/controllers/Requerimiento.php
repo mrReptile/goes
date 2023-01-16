@@ -10,7 +10,7 @@ class Requerimiento extends CI_Controller{
         $this->load->library('form_validation');
         $this->load->model('requerimiento_model');
 
-        if(!$this->session->userdata('sesion_activa')){
+        if(!$this->session->userdata('sesion_activa')){ 
             redirect('login');
         }
         if($this->session->userdata('tipo')!= 2){
