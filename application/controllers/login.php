@@ -27,11 +27,14 @@ class login extends CI_Controller
 
         if ($iniciar_sesion["login"]) {
             $this->session->set_userdata('id_empleado', $iniciar_sesion["idEmpleado"]);
+            $this->session->set_userdata('NumEmp', $iniciar_sesion["NumEmp"]);
             $this->session->set_userdata('Nombre', $iniciar_sesion["Nombre"]);
             $this->session->set_userdata('Apaterno', $iniciar_sesion["Apaterno"]);
             $this->session->set_userdata('Amaterno', $iniciar_sesion["Amaterno"]);
             $this->session->set_userdata('tipo', $iniciar_sesion["tipo"]);
             $this->session->set_userdata('foto', $iniciar_sesion["foto"]);
+            $this->session->set_userdata('dir_nombre', $iniciar_sesion["dir_nombre"]);
+            $this->session->set_userdata('dir_clave', $iniciar_sesion["dir_clave"]);
             $this->session->set_userdata('sesion_activa', true);
 
             if( $iniciar_sesion["tipo"] == 1 ){

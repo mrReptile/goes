@@ -100,7 +100,7 @@
 
           <div class="modal-footer">
             <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
-            <button id="btn_agregar" name="btn_agregar" type="submit" class="btn btn-success" value="" onclick="agregar_producto()"> Aceptar </button>
+            <button id="btn_agregar" name="btn_agregar" type="submit" class="btn btn-success" value="" onclick="enviar()"> Aceptar </button>
           </div>
         </div>
       </form>

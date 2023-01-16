@@ -6,6 +6,7 @@ class Requerimiento_Externo extends CI_Controller{
     function __construct(){
         parent::__construct();
         
+        $this->load->model('Externo_model');
         $this->load->library('form_validation');
         
         if(!$this->session->userdata('sesion_activa')){
@@ -20,4 +21,28 @@ class Requerimiento_Externo extends CI_Controller{
         $this->load->view('requerimiento_externo_view');
     }
 
+    public function enviar(){
+        $this->form_validation->set_rules("pres", "pres", "required|numeric");
+        $this->form_validation->set_rules("desc", "desc", "required");
+        $this->form_validation->set_rules("jus", "jus", "required");
+
+        $id_empleado = $this->session->id_empleado;
+        $presupuesto = $this->input->post("pres");
+        $descripcion = $this->input->desc("desc");
+        $justificacion = $this->input->post("jus");
+        
+        if($this->form_validation->run()){
+            $data = array(
+                'id_empleado'   => $id_empleado,
+                'presupuesto'   => $presupuesto,
+                'descripcion'   => $descripcion,
+                'justificacion' => $justificacion
+            );
+
+            $obj = $this->Externo_model->enviar($data);
+        }
+        else{
+            $this->session->set_flashdata("error", "Error en el formulario, revise los datos");
+        }
+    }
 }

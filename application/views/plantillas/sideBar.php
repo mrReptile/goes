@@ -18,7 +18,6 @@
           </a>
           <ul class="list-unstyled">
             <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Crear</strong></span></a></li>
-            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-envelope"></i><span class="submenu"><strong>Enviar</strong></span></a></li>
             <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Consultar</strong></span></a></li>
           </ul>
         </li>

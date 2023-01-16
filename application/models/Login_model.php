@@ -14,11 +14,14 @@ class Login_model extends CI_Model
                 $obj["mensaje"] = "Login correcto, usuario activo";
                 $obj["login"] = true;
                 $obj["idEmpleado"] = $result->idEmpleado;
+                $obj["NumEmp"] = $result->NumEmp;
                 $obj["Nombre"] = $result->Nombre;
                 $obj["Apaterno"] = $result->Apaterno;
                 $obj["Amaterno"] = $result->Amaterno;
                 $obj["foto"] = $result->foto;
                 $obj["tipo"] = $result->id_usuario;
+                $obj["dir_nombre"] = $result->dir_nombre;
+                $obj["dir_clave"] = $result->dir_clave;
             } 
             else {
                 $obj["mensaje"] = "Usuario inactivo";
