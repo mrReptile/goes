@@ -28,7 +28,7 @@ class Requerimiento_Externo extends CI_Controller{
 
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres");
-        $descripcion = $this->input->desc("desc");
+        $descripcion = $this->input->post("desc");
         $justificacion = $this->input->post("jus");
         
         if($this->form_validation->run()){
@@ -40,9 +40,18 @@ class Requerimiento_Externo extends CI_Controller{
             );
 
             $obj = $this->Externo_model->enviar($data);
+
+            if($obj["resultado"]){
+                $this->session->set_flashdata("mensaje_uccess", "Se ha enviado el requerimiento por GEQ");
+                redirect('Consulta_externo');
+            }
+            else{
+                $this->session->set_flashdata("mensaje_error", "Se ha encontrado un error en la conexión");
+                redirect('Consulta_externo');
+            }
         }
         else{
-            $this->session->set_flashdata("error", "Error en el formulario, revise los datos");
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, revise los datos");
         }
     }
 }

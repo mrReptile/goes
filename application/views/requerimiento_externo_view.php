@@ -14,7 +14,7 @@
         <div class="warper container-fluid">
 
             <div class="page-header">
-                <h1>Crear requerimiento externo</h1>
+                <h1>Crear requerimiento externo por GEQ</h1>
             </div>
 
             <!-- panel de registro de inventario -->
@@ -50,7 +50,7 @@
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Presupuesto: </label>
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-4">
                                             <input id="pres" name="pres" type="number" class="form-control" required>
                                         </div>
                                     </div>
@@ -85,41 +85,6 @@
 
         </div>
     </section>
-
-    <!-- modal para enviar requerimiento externo -->
-    <div id="agregar" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <form action="#" onsubmit="agregar_producto();" method="post">
-                <div class="modal-content">
-                    <div class="modal-header border-0">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4>Agregar a requerimiento</h4>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="row inputs">
-                            <div class="col col-md-4">
-                                <label for="agregar_cantidad">Cantidad:</label>
-                                <input id="modal_cantidad" name="cantidad" type="text" class="form-control" min=1 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
-                            </div>
-                        </div>
-
-                        <div class="row inputs">
-                            <div class="col col-md-12">
-                                <label for="desc">Descripción:</label>
-                                <textarea id="modal_desc" name="desc" class="form-control modal-text"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
-                        <button id="btn_agregar" name="btn_agregar" type="submit" class="btn btn-success" value="" onclick="agregar_servicio()"> Aceptar </button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo.js"></script>

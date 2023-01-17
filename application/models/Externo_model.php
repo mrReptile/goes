@@ -5,7 +5,51 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Externo_model extends CI_Model{
 
     public function enviar($data){
-        
+        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?)", array(
+            $data["id_empleado"],
+            $data["presupuesto"],
+            $data["descripcion"],
+            $data["justificacion"]
+        ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha enviado el requerimiento";
+        }
+        else{
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Ha ocurrido un error";
+        }
+
+        return $obj;
+    }
+
+    public function cargarDatos($idEmpleado){
+        $query = $this->db->query("CALL externo_persona(?)", $idEmpleado);
+
+        return $query->result();
+    }
+
+    public function cargarDetalle($folio){
+        $query = $this->db->query("CALL cargar_detalle_externo(?)", $folio);
+
+        if($query->num_rows() > 0){
+            $result = $query->row();
+
+            $obj["mensaje"]        = "Consulta correcta";
+            $obj["idExterno"]      = $result->idExterno;
+            $obj["idEmpleado"]     = $result->idEmpleado;
+            $obj["presupuesto"]    = $result->presupuesto;
+            $obj["descripcion"]    = $result->descripcion;
+            $obj["justificacion"]  = $result->justificacion;
+            $obj["fecha_recibido"] = $result->fecha_recibido;
+            $obj["fecha_revisado"] = $result->fecha_revisado;
+            $obj["fecha_aprobado"] = $result->fecha_aprobado;
+            $obj["estatus"]        = $result->estatus;
+            $obj["tipo"]           = $result->tipo;  
+        }
+
+        return $obj;
     }
 
 }
