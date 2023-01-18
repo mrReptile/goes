@@ -14,7 +14,7 @@
         <div class="warper container-fluid">
 
             <div class="page-header">
-                <h1>Crear requerimiento externo por GEQ</h1>
+                <h1>Crear requerimiento por GEQ</h1>
             </div>
 
             <!-- panel de registro de inventario -->
@@ -44,14 +44,19 @@
                                             <input type="text" class="form-control" value="<?= $this->session->NumEmp; ?>" disabled>
                                         </div>
                                         <div class="col-sm-6">
-                                            <input type="text" class="form-control" value="<?= $this->session->Nombre; ?> <?= $this->session->Apaterno;?> <?= $this->session->Amaterno;?>" disabled>
+                                            <input type="text" class="form-control" value="<?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?> <?= $this->session->Amaterno; ?>" disabled>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Presupuesto: </label>
                                         <div class="col-sm-4">
-                                            <input id="pres" name="pres" type="number" class="form-control" required>
+                                            <div class="input-group">
+                                                <div class="input-group-addon">
+                                                    $
+                                                </div>
+                                                <input id="pres" name="pres" type="text" class="form-control" required/>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -66,6 +71,19 @@
                                         <label class="col-sm-2 control-label">Justificación: </label>
                                         <div class="col-sm-8">
                                             <textarea class="form-control modal-text" name="jus" id="jus" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Nombre del contacto: </label>
+                                        <div class="col-sm-4">
+                                                <input id="nombreC" name="nombreC" type="text" class="form-control" required/>                                         
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Número o correo del contacto: </label>
+                                        <div class="col-sm-4">
+                                                <input id="numeroC" name="numeroC" type="text" class="form-control" required/>                                         
                                         </div>
                                     </div>
                                 </div>

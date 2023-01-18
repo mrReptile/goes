@@ -18,7 +18,8 @@
           </a>
           <ul class="list-unstyled">
             <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
-            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>consulta_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Consultar</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>consulta_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Historial</strong></span></a></li>
           </ul>
         </li>
       </ul>

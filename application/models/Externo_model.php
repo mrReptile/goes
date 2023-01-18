@@ -5,11 +5,37 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Externo_model extends CI_Model{
 
     public function enviar($data){
-        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
             $data["descripcion"],
-            $data["justificacion"]
+            $data["justificacion"],
+            $data["nombreC"],
+            $data["numeroC"]
+        ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha enviado el requerimiento";
+        }
+        else{
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Ha ocurrido un error";
+        }
+
+        return $obj;
+    }
+
+    public function enviarFiprotur($data){
+        $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
+            $data["id_empleado"],
+            $data["presupuesto"],
+            $data["descripcion"],
+            $data["justificacion"],
+            $data["nombreC"],
+            $data["numeroC"],
+            $data["reunion"],
+            $data["proyecto"]
         ));
 
         if($this->db->affected_rows() > 0){
@@ -50,6 +76,12 @@ class Externo_model extends CI_Model{
         }
 
         return $obj;
+    }
+
+    public function cargarProyectos(){
+        $query = $this->db->query("CALL ver_catalogo_fiprotur()");
+
+        return $query->result();
     }
 
 }
