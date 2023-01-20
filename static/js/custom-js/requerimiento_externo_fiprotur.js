@@ -1,29 +1,55 @@
+var tabla;
+
 $(document).ready(function(){
-    $("#pres").on('keyup',function(){
-        updateTextView($(this));
+      tabla = $("#tabla").DataTable({
+        language: {
+          url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+        },
+        searching  : false,
+        info       : false,
+        paging     : false,
+        ordering   : false
       });
 
       cargar_proyectos();
+      cargar_areas();
+      cargar_datos();
 });
 
-function updateTextView(_obj){
-    var num = getNumber(_obj.val());
-    if(num==0){
-      _obj.val('');
-    }else{
-      _obj.val(num.toLocaleString());
+function cargar_datos(){
+  $.ajax({
+    url     : base_url + 'requerimiento_externo/cargar_fiprotur_actual',
+    method  : 'get',
+    success : function(obj){
+      tabla.clear().draw();
+
+      $.each(obj, function(i, elemento){
+        tabla.row
+          .add([
+            elemento
+          ])
+          .draw()
+          .node();
+      });
     }
-  }
-  function getNumber(_str){
-    var arr = _str.split('');
-    var out = new Array();
-    for(var cnt=0;cnt<arr.length;cnt++){
-      if(isNaN(arr[cnt])==false){
-        out.push(arr[cnt]);
-      }
+  });
+}
+
+function cargar_areas(){
+  $.ajax({
+    url     : base_url + 'requerimiento_externo/cargar_areas',
+    method  : 'get',
+    success : function(result){
+      result.forEach(llenar_areas);
     }
-    return Number(out.join(''));
-  }
+  });
+}
+
+function llenar_areas(item, index){
+  $("#area").append(
+    "<option value='"+ item.idArea +"'>" + item.area + "</option>"
+  );
+}
 
   function cargar_proyectos(){
     $.ajax({
@@ -39,4 +65,35 @@ function updateTextView(_obj){
     $("#proyecto").append(
       "<option value='"+ item.idServicio +"'>" + item.proyecto + "</option>"
     );
+  }
+
+  function agregar_descripcion(){
+    $.ajax({
+      url      : base_url + 'requerimiento_externo/agregar_descripcion_fiprotur',
+      method   : 'post',
+      dataType : 'json',
+      data     : { 
+        desc : $("#desc").val()
+      },
+      success : function(){
+       alertify.success("Se ha agregado una descripción");
+       $("#desc").val('');
+       $("#agregar").modal("hide");
+       cargar_datos();
+      }
+    });
+  }
+
+  function eliminar(){
+    $.ajax({
+      url      : base_url + 'requerimiento_externo/eliminar_fiprotur',
+      method   : 'get',
+      success  : function(){
+        alertify.success("Se han eliminado las descripciones");
+        cargar_datos();
+      },
+      error: function(){
+        alertify.error("Ha ocurrido un error");
+      }
+    });
   }

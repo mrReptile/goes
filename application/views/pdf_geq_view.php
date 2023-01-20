@@ -25,7 +25,7 @@ $pdf->Cell(45, 6, "  Folio: " . $obj[0]->idExterno, 1, 1, 'L');
 $pdf->Cell(140, 6, mb_convert_encoding($obj[0]->direccion, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha_recibido_formato, 1, 1, 'L');
 $pdf->Cell(140, 6, "", 0, 0, 'L');
-$pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto, 1, 1, 'L');
+$pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos
 $pdf->Ln(10);
 

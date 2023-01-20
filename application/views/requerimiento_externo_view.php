@@ -86,7 +86,7 @@
                                                 <div class="input-group-addon">
                                                     $
                                                 </div>
-                                                <input id="pres" name="pres" type="text" class="form-control" required />
+                                                <input id="pres" name="pres" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
                                             </div>
                                         </div>
                                     </div>

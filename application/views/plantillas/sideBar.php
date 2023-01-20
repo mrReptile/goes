@@ -11,15 +11,15 @@
         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='requerimiento'){echo 'active';}else{echo "";}?>"><a href = "<?=base_url()?>requerimiento"><i class="fa-solid fa-shopping-cart"></i><span class="nav-label">Enviar requerimiento</span></a></li>
         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='mis_requerimientos'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>requerimiento/mis_requerimientos"><i class="fa-solid fa-clipboard-list"></i><span class="nav-label">Mis requerimientos</span></a></li>        
       
-        <li class="has-submenu">
+        <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='requerimiento_externo' || basename($_SERVER['PHP_SELF'])=='fiprotur' || basename($_SERVER['PHP_SELF'])=='consulta_externo'){echo 'active';}else{echo "";}?>">
           <a href="#">
             <i class="fa fa-box"></i>
             <span class="nav-label">Requerimiento externo</span>
           </a>
           <ul class="list-unstyled">
-            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
-            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
-            <li class="<?php if(basename($_SERVER['PHP_SELF'])==''){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>consulta_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Historial</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])=='requerimiento_externo'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])=='fiprotur'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>requerimiento_externo/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
+            <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_externo'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>consulta_externo"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Historial</strong></span></a></li>
           </ul>
         </li>
       </ul>

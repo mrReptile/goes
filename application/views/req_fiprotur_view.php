@@ -49,14 +49,11 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="col-sm-2 control-label">Presupuesto: </label>
+                                        <label class="col-sm-2 control-label">Área responsable:</label>
                                         <div class="col-sm-4">
-                                            <div class="input-group">
-                                                <div class="input-group-addon">
-                                                    $
-                                                </div>
-                                                <input id="pres" name="pres" type="text" class="form-control" required />
-                                            </div>
+                                            <select name="area" id="area" class="form-control" required>
+                                                <option value="" disabled selected>--Selecciona una opción--</option>
+                                            </select>
                                         </div>
                                     </div>
 
@@ -83,9 +80,36 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="col-sm-2 control-label">Descripción: </label>
+                                        <label class="col-sm-2 control-label">Descripción</label>
                                         <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="desc" id="desc" required></textarea>
+                                            <table id="tabla">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Descripción</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#agregar">
+                                                <i class="fa fa-plus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger" onclick="eliminar()"><i class="fa fa-trash"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Presupuesto: </label>
+                                        <div class="col-sm-4">
+                                            <div class="input-group">
+                                                <div class="input-group-addon">
+                                                    $
+                                                </div>
+                                                <input id="pres" name="pres" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
+                                            </div>
                                         </div>
                                     </div>
 
@@ -122,6 +146,32 @@
             </div>
         </div>
     </section>
+
+    <!-- modal para añadir descripcion -->
+    <div id="agregar" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Agregar descripción</h4>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row inputs">
+                        <div class="col col-md-8">
+                            <label for="obs">Descripción: </label>
+                            <textarea id="desc" name="desc" class="form-control modal-text" maxlength="500"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                    <button class="btn btn-success" type="submit" onclick="agregar_descripcion()"> Guardar </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo_fiprotur.js"></script>

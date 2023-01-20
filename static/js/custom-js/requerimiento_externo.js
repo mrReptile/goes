@@ -1,9 +1,9 @@
 var tabla;
 
 $(document).ready(function(){
-    $("#pres").on('keyup',function(){
-        updateTextView($(this));
-      });
+    // $("#pres").on('keyup',function(){
+    //     updateTextView($(this));
+    //   });
 
       tabla = $("#tabla").DataTable({
         language: {
@@ -12,8 +12,7 @@ $(document).ready(function(){
         searching  : false,
         info       : false,
         paging     : false,
-        ordering   : false,
-        lengthMenu : [3, 5]
+        ordering   : false
       });
 
       cargar_areas();
