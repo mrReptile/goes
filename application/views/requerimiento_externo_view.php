@@ -26,7 +26,7 @@
                             <div class="panel-heading">
                                 Registro
                             </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>Requerimiento_externo/enviar" method="post" enctype="multipart/form-data">
+                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>Requerimiento_externo/enviar_geq" method="post" enctype="multipart/form-data">
                                 <div class="panel-body">
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Dirección: </label>
@@ -67,18 +67,15 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <button type="button" class="btn btn-warning btn-lg btn-block" data-toggle="modal" data-target="#agregar">
-                                                                <i class="fa fa-plus"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
+                                                    
                                                 </tbody>
                                             </table>
                                         </div>
                                         <div class="col-sm-2">
-                                            <button type="button" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+                                            <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#agregar">
+                                                <i class="fa fa-plus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger" onclick="eliminar()"><i class="fa fa-trash"></i></button>
                                         </div>
                                     </div>
 
@@ -127,7 +124,6 @@
             </div>
         </div>
         <!-- fin de area de trabajo -->
-
         </div>
     </section>
 

@@ -28,7 +28,6 @@ class Requerimiento extends CI_Controller{
 
     public function cargar_req_actual()
     {
-
         if ($this->session->cart_products) {
             $obj = $this->session->cart_products;
 

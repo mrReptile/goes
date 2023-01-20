@@ -12,6 +12,7 @@ class Requerimiento_model extends CI_Model
         
         if ($this->db->affected_rows()) {
             mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
+            
             $result = $query->row();
             $id_req = $result->id_req; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
 
@@ -29,12 +30,12 @@ class Requerimiento_model extends CI_Model
                 $obj["mensaje"] = "Se ha enviado el requerimiento";
             } else {
                 $obj["resultado"] = false;
-                $obj["mensaje"] = "Ha ocurrido un error";
+                $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 2";
             }
         }
         else{
             $obj["resultado"] = false;
-            $obj["mensaje"] = "Ha ocurrido un error";
+            $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 1";
         }
 
 

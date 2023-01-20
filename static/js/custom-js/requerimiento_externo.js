@@ -22,7 +22,20 @@ $(document).ready(function(){
 
   function cargar_datos(){
     $.ajax({
+      url     : base_url + 'requerimiento_externo/cargar_geq_actual',
+      method  : 'get',
+      success : function(obj){
+        tabla.clear().draw();
 
+        $.each(obj, function(i, elemento){
+          tabla.row
+            .add([
+              elemento
+            ])
+            .draw()
+            .node();
+        });
+      }
     });
   }
 
@@ -51,7 +64,24 @@ $(document).ready(function(){
         desc : $("#desc").val()
       },
       success : function(){
+       alertify.success("Se ha agregado una descripción");
+       $("#desc").val('');
+       $("#agregar").modal("hide");
+       cargar_datos();
+      }
+    });
+  }
+
+  function eliminar(){
+    $.ajax({
+      url      : base_url + 'requerimiento_externo/eliminar_geq',
+      method   : 'get',
+      success  : function(){
+        alertify.success("Se han eliminado las descripciones");
         cargar_datos();
+      },
+      error: function(){
+        alertify.error("Ha ocurrido un error");
       }
     });
   }

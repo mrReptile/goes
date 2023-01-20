@@ -4,7 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Externo_model extends CI_Model{
 
-    public function enviar($data){
+    public function enviarGeq($data, $descripcion){
         $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
@@ -15,12 +15,31 @@ class Externo_model extends CI_Model{
         ));
 
         if($this->db->affected_rows() > 0){
-            $obj["resultado"] = true;
-            $obj["mensaje"] = "Se ha enviado el requerimiento";
+            mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
+
+            $result = $query->row();
+            $idExterno = $result->idExterno; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
+
+            foreach ($descripcion as $desc) {
+
+                $this->db->query("CALL guardar_desc(?, ?)", array(
+                    $idExterno,
+                    $desc
+                ));
+            }
+
+            if ($this->db->affected_rows() > 0) {
+                $obj["resultado"] = true;
+                $obj["mensaje"] = "Se ha enviado el requerimiento";
+            } else {
+                $obj["resultado"] = false;
+                $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 2";
+            }
+            
         }
         else{
             $obj["resultado"] = true;
-            $obj["mensaje"] = "Ha ocurrido un error";
+            $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 1";
         }
 
         return $obj;
@@ -66,7 +85,6 @@ class Externo_model extends CI_Model{
             $obj["idExterno"]      = $result->idExterno;
             $obj["idEmpleado"]     = $result->idEmpleado;
             $obj["presupuesto"]    = $result->presupuesto;
-            $obj["descripcion"]    = $result->descripcion;
             $obj["justificacion"]  = $result->justificacion;
             $obj["fecha_recibido"] = $result->fecha_recibido;
             $obj["fecha_revisado"] = $result->fecha_revisado;
@@ -85,7 +103,7 @@ class Externo_model extends CI_Model{
     }
 
     public function verDetallePdf($id_externo){
-        $query = $this->db->query("CALL detalle_externo_pdf(?)", $id_externo);
+        $query = $this->db->query("CALL cargar_detalle_externo(?)", $id_externo);
 
         if($query->num_rows() > 0){
             $obj["resultado"] = true;
@@ -95,6 +113,7 @@ class Externo_model extends CI_Model{
             $obj["resultado"] = false;
             
         }
+
         return $obj;
     }
 

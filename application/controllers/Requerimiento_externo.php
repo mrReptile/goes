@@ -29,7 +29,7 @@ class Requerimiento_Externo extends CI_Controller
         $this->load->view('req_fiprotur_view');
     }
 
-    public function enviar()
+    public function enviar_geq()
     {
         $this->form_validation->set_rules("pres", "pres", "required");
         $this->form_validation->set_rules("jus", "jus", "required");
@@ -55,13 +55,13 @@ class Requerimiento_Externo extends CI_Controller
                 'area'          => $area
             );
 
-            $obj = $this->Externo_model->enviar($data);
+            $obj = $this->Externo_model->enviarGeq($data, $_SESSION["geq_desc"]);
 
             if ($obj["resultado"]) {
-                $this->session->set_flashdata("mensaje_uccess", "Se ha enviado el requerimiento por GEQ");
+                $this->session->set_flashdata("mensaje_success", "Se ha enviado el requerimiento por GEQ");
                 redirect('Consulta_externo');
             } else {
-                $this->session->set_flashdata("mensaje_error", "Se ha encontrado un error en la conexión");
+                $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
                 redirect('Consulta_externo');
             }
         } else {
@@ -115,55 +115,57 @@ class Requerimiento_Externo extends CI_Controller
         }
     }
 
-    public function cargar_proyectos(){
+    public function cargar_proyectos()
+    {
         $obj = $this->Externo_model->cargarProyectos();
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
     }
 
-    public function cargar_areas(){
+    public function cargar_areas()
+    {
         $obj = $this->Externo_model->cargarAreas();
 
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }
 
-    public function agregar_descripcion_geq(){
-        $this->form_validation->set_rules("desc", "desc", "required");
+    public function agregar_descripcion_geq()
+    {
         $descripcion = $this->input->post("desc");
 
-        if ($this->form_validation->run()) {
+        // Con la siguiente linea se guarda todo los que ya se hayan 
+        // - guardado en el mismo, y la variable a la cual se le va a guardar
+        $geq_desc = $this->session->userdata('geq_desc');
 
-            // Con la siguiente linea se guarda todo los que ya se hayan 
-            // - guardado en el mismo, y la variable a la cual se le va a guardar
-            $geq_desc = $this->session->userdata('geq_desc');
+        // Se agrega el nuevo item de acuerdo al item
+        $geq_desc[] = $descripcion;
 
-            // Se agrega el nuevo item de acuerdo al item
-            $geq_desc[$id_producto] = array(
-                'id_producto' => $id_producto,
-                'clave' => $clave,
-                'desc' => $desc,
-                'cantidad' => $cantidad
-            );
+        // se regresan los valores a la sesion
+        $this->session->set_userdata('geq_desc', $geq_desc);
 
-            // se regresan los valores a la sesion
-            $this->session->set_userdata('geq_desc', $geq_desc);
+        $obj["datos"] = $geq_desc;
+        $obj["resultado"] = true;
 
-            $obj["datos"] = $cart_products;
-            $obj["resultado"] = true;
-            $this->session->set_flashdata("mensaje_success", "Se ha agregado el producto");
-            
-        }
-        else {
-            $obj["resultado"] = false;
-            $this->session->set_flashdata("mensaje_error", "No se ha podido agregar el producto");
-        } 
-        
+
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
 
-        redirect('inicio');
         return $obj;
+    }
+
+    public function cargar_geq_actual()
+    {
+        if ($this->session->geq_desc) {
+            $obj = $this->session->geq_desc;
+
+            $this->output->set_content_type("application/json");
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_geq(){
+        unset($_SESSION["geq_desc"]);
     }
 }
