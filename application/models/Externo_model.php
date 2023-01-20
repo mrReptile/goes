@@ -8,10 +8,10 @@ class Externo_model extends CI_Model{
         $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
-            $data["descripcion"],
             $data["justificacion"],
             $data["nombreC"],
-            $data["numeroC"]
+            $data["numeroC"],
+            $data["area"]
         ));
 
         if($this->db->affected_rows() > 0){
@@ -80,6 +80,26 @@ class Externo_model extends CI_Model{
 
     public function cargarProyectos(){
         $query = $this->db->query("CALL ver_catalogo_fiprotur()");
+
+        return $query->result();
+    }
+
+    public function verDetallePdf($id_externo){
+        $query = $this->db->query("CALL detalle_externo_pdf(?)", $id_externo);
+
+        if($query->num_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["data"] = $query->result();
+        }
+        else{
+            $obj["resultado"] = false;
+            
+        }
+        return $obj;
+    }
+
+    public function cargarAreas(){
+        $query = $this->db->query("CALL ver_areas()");
 
         return $query->result();
     }

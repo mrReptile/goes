@@ -70,7 +70,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="col-sm-2 control-label">Reunion:</label>
+                                        <label class="col-sm-2 control-label">Sesión:</label>
                                         <div class="col-sm-8">
                                             <select name="reunion" id="reunion" class="form-control" required>
                                                 <option disabled selected>--Seleccione una opción--</option>

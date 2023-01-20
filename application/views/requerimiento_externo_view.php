@@ -49,21 +49,48 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label class="col-sm-2 control-label">Área responsable:</label>
+                                        <div class="col-sm-4">
+                                            <select name="area" id="area" class="form-control" required>
+                                                <option value="" disabled selected>--Selecciona una opción--</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Descripción</label>
+                                        <div class="col-sm-8">
+                                            <table id="tabla">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Descripción</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <button type="button" class="btn btn-warning btn-lg btn-block" data-toggle="modal" data-target="#agregar">
+                                                                <i class="fa fa-plus"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
                                         <label class="col-sm-2 control-label">Presupuesto: </label>
                                         <div class="col-sm-4">
                                             <div class="input-group">
                                                 <div class="input-group-addon">
                                                     $
                                                 </div>
-                                                <input id="pres" name="pres" type="text" class="form-control" required/>
+                                                <input id="pres" name="pres" type="text" class="form-control" required />
                                             </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Descripción: </label>
-                                        <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="desc" id="desc" required></textarea>
                                         </div>
                                     </div>
 
@@ -77,13 +104,13 @@
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Nombre del contacto: </label>
                                         <div class="col-sm-4">
-                                                <input id="nombreC" name="nombreC" type="text" class="form-control" required/>                                         
+                                            <input id="nombreC" name="nombreC" type="text" class="form-control" required />
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Número o correo del contacto: </label>
                                         <div class="col-sm-4">
-                                                <input id="numeroC" name="numeroC" type="text" class="form-control" required/>                                         
+                                            <input id="numeroC" name="numeroC" type="text" class="form-control" required />
                                         </div>
                                     </div>
                                 </div>
@@ -103,6 +130,32 @@
 
         </div>
     </section>
+
+    <!-- modal para añadir descripcion -->
+    <div id="agregar" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Agregar descripción</h4>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row inputs">
+                        <div class="col col-md-8">
+                            <label for="obs">Descripción: </label>
+                            <textarea id="desc" name="desc" class="form-control modal-text" maxlength="500"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                    <button class="btn btn-success" type="submit" onclick="agregar_descripcion()"> Guardar </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo.js"></script>

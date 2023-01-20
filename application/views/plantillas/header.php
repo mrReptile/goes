@@ -32,4 +32,10 @@
 
 <link rel="icon" href="<?=base_url()?>static/favicon.png" type="image/png">
 
+<!-- alertify -->
+<!-- include the style -->
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/alertify/alertify.min.css" />
+<!-- include a theme -->
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/alertify/default.min.css" />
+
 <script>var base_url = "<?= base_url() ?>"</script>

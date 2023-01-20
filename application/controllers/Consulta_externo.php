@@ -31,4 +31,39 @@ class Consulta_externo extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
+    public function pdf_fiprotur($id_externo = null){
+        if ($id_externo || is_numeric($id_externo)) {
+            $obj = $this->Externo_model->verDetallePdf($id_externo);
+
+            if (!$obj["resultado"]){
+                var_dump($obj["resultado"]);
+            }
+            else {
+                // se guarda dentro de un arreglo para que llegue igual.
+                $data["obj"] = $obj;
+                $this->load->view("pdf_fiprotur_view", $data);
+            }
+        } else {
+            redirect("Errors");
+        }
+    }
+
+    public function pdf_geq($id_externo = null){
+        if ($id_externo || is_numeric($id_externo)) {
+            $obj = $this->Externo_model->verDetallePdf($id_externo);
+
+            if (!$obj["resultado"])
+                redirect("Errors");
+
+            else {
+                // se guarda dentro de un arreglo para que llegue igual.
+                $data["obj"] = $obj;
+
+                $this->load->view("pdf_geq_view", $data);
+            }
+        } else {
+            redirect("Errors");
+        }
+    }
+
 }

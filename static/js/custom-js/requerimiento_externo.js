@@ -1,10 +1,63 @@
+var tabla;
+
 $(document).ready(function(){
     $("#pres").on('keyup',function(){
         updateTextView($(this));
       });
+
+      tabla = $("#tabla").DataTable({
+        language: {
+          url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+        },
+        searching  : false,
+        info       : false,
+        paging     : false,
+        ordering   : false,
+        lengthMenu : [3, 5]
+      });
+
+      cargar_areas();
+      cargar_datos();
 });
 
-function updateTextView(_obj){
+  function cargar_datos(){
+    $.ajax({
+
+    });
+  }
+
+  function cargar_areas(){
+    $.ajax({
+      url     : base_url + 'requerimiento_externo/cargar_areas',
+      method  : 'get',
+      success : function(result){
+        result.forEach(llenar_areas);
+      }
+    });
+  }
+
+  function llenar_areas(item, index){
+    $("#area").append(
+      "<option value='"+ item.idArea +"'>" + item.area + "</option>"
+    );
+  }
+
+  function agregar_descripcion(){
+    $.ajax({
+      url      : base_url + 'requerimiento_externo/agregar_descripcion_geq',
+      method   : 'post',
+      dataType : 'json',
+      data     : { 
+        desc : $("#desc").val()
+      },
+      success : function(){
+        cargar_datos();
+      }
+    });
+  }
+
+  //en funcion unicamente del input de presupuesto
+  function updateTextView(_obj){
     var num = getNumber(_obj.val());
     if(num==0){
       _obj.val('');

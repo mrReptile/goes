@@ -113,12 +113,12 @@ function agregar_producto() {
 		},
 		success: function (obj) {
 			//alert(obj.mensaje);
-			if (obj["resultado"]) {
+			
 				$("#agregar").modal("hide");
-			}
+				alertify.success("Se ha agregado el producto");
 		},
 		error: function (obj) {
-			$("alert_error").show();
+			alertify.error("Ha ocurrido un error");
 		},
 	});
 }

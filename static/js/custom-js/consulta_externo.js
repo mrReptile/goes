@@ -44,7 +44,11 @@ function cargar_detalle(folio){
         success  : function(obj){
             document.getElementById("folio").innerHTML = obj.idExterno;
             document.getElementById("desc").innerHTML = obj.descripcion;
-            document.getElementById("pres").innerHTML = obj.presupuesto; 
+            document.getElementById("pres").innerHTML = obj.presupuesto;
+            if(obj.tipo == 'FIPROTUR')
+                document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_fiprotur/" + obj.idExterno;
+            else
+                document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_geq/" + obj.idExterno;
         }
     });
 }

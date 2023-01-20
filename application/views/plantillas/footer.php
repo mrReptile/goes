@@ -18,12 +18,9 @@
     <script src="<?= base_url(); ?>static/js/plugins/typehead/typeahead.bundle.js"></script>
     <script src="<?= base_url(); ?>static/js/plugins/typehead/typeahead.bundle-conf.js"></script>
 
-    <!-- InputMask -->
-    <script src="<?= base_url(); ?>static/js/plugins/inputmask/jquery.inputmask.bundle.js"></script>
-
-    <!-- TagsInput -->
-    <script src="<?= base_url(); ?>static/js/plugins/bootstrap-tagsinput/bootstrap-tagsinput.min.js"></script>
-
     <!-- Custom JQuery -->
     <script src="<?= base_url(); ?>static/js/app/custom.js" type="text/javascript"></script>
     <script src="<?= base_url(); ?>static/js/custom-js/datatables.min.js" type="text/javascript"></script>
+
+    <!-- include the script -->
+    <script src="<?=base_url(); ?>static/js/alertify/alertify.min.js"></script>

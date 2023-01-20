@@ -62,13 +62,12 @@
                                 </strong>
                             </div>
                             <div class="col col-md-12">
-                                    <button class="btn btn-info btn-lg btn-block">Imprimir PDF</button>
+                                <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
                             </div>
                         </div>
 
                     <div class="modal-footer">
                         <button class="btn btn-danger" data-dismiss="modal"> Cancelar</button>
-                        <button id="btn_agregar" name="btn_agregar" type="submit" class="btn btn-success" value="" onclick="enviar()"> Aceptar </button>
                     </div>
                 </div>
             </form>
