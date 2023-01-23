@@ -32,7 +32,7 @@ $pdf->Ln(10);
 /////////empieza la tabla de productos
 $pdf->SetFont('Arial', '', 11);
 // Header
-$pdf->Cell(185, 8, mb_convert_encoding("Descripción", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L');
+$pdf->Cell(185, 8, mb_convert_encoding("Descripción", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 
 $pdf->SetFont('Arial', '', 9);
 
@@ -55,9 +55,9 @@ $pdf->SetFont('Arial', '', 11);
 $pdf->Ln(20);
 $pdf->Cell(185, 7, mb_convert_encoding("JUSTIFICACIÓN", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 $width = $w[1];
-$line_height = 5;
-$pdf->SetFont('Arial', '', 10);
-$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth($obj[0]->justificacion) / $width)) * $line_height), mb_convert_encoding($obj[0]->justificacion, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
+$line_height = 6;
+$pdf->SetFont('Arial', '', 9);
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->justificacion, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 //cuerpo
 $pdf->Cell(185, 6,);
 //////Termina tabla de justificacion
@@ -65,8 +65,8 @@ $pdf->Cell(185, 6,);
 //cabecera
 $pdf->SetFont('Arial', '', 8);
 $pdf->Ln(10);
-$pdf->Cell(92, 7, mb_convert_encoding("VEGA VAZQUÉZ MELLADO ADRIANA", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Cell(92, 7, mb_convert_encoding("JEFE DE UNIDAD DE APOYO ADMINISTRATIVO", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding(($obj[0]->direccion), 'windows-1252', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding("Jefe de unidad de apoyo administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 6);

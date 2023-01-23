@@ -45,25 +45,44 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function enviarFiprotur($data){
+    public function enviarFiprotur($data, $descripcion){
         $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
-            $data["descripcion"],
             $data["justificacion"],
             $data["nombreC"],
             $data["numeroC"],
             $data["reunion"],
-            $data["proyecto"]
+            $data["proyecto"],
+            $data["area"]
         ));
 
         if($this->db->affected_rows() > 0){
-            $obj["resultado"] = true;
-            $obj["mensaje"] = "Se ha enviado el requerimiento";
+            mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
+
+            $result = $query->row();
+            $idExterno = $result->idExterno; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
+
+            foreach ($descripcion as $desc) {
+
+                $this->db->query("CALL guardar_desc(?, ?)", array(
+                    $idExterno,
+                    $desc
+                ));
+            }
+
+            if ($this->db->affected_rows() > 0) {
+                $obj["resultado"] = true;
+                $obj["mensaje"] = "Se ha enviado el requerimiento";
+            } else {
+                $obj["resultado"] = false;
+                $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 2";
+            }
+            
         }
         else{
             $obj["resultado"] = true;
-            $obj["mensaje"] = "Ha ocurrido un error";
+            $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 1";
         }
 
         return $obj;

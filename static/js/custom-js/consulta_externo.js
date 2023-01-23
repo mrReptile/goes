@@ -5,7 +5,8 @@ $(document).ready(function(){
     tabla = $("#tabla").DataTable({
         language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
-		}
+		},
+        order: [[0, 'desc']]
     });
 
     cargar_datos();
@@ -24,6 +25,7 @@ function cargar_datos(){
                 tabla.row.add([
                     elemento.idExterno,
                     elemento.fecha_recibido,
+                    elemento.justificacion,
                     elemento.estatus,
                     elemento.tipo,
                     '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle('+ elemento.idExterno +')"><i class="fa fa-eye"></i></button>'
@@ -43,8 +45,9 @@ function cargar_detalle(folio){
         data     : { folio : folio },
         success  : function(obj){
             document.getElementById("folio").innerHTML = obj.idExterno;
-            document.getElementById("desc").innerHTML = obj.descripcion;
             document.getElementById("pres").innerHTML = obj.presupuesto;
+
+            //esto ayuda a redirigir a un pdf si es de geq o fiprotur
             if(obj.tipo == 'FIPROTUR')
                 document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_fiprotur/" + obj.idExterno;
             else

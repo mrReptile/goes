@@ -39,7 +39,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
+        $justificacion = strtolower($this->input->post("jus"));
         $nombreC = $this->input->post("nombreC");
         $numeroC = $this->input->post("numeroC");
         $presupuestoInt = intval($presupuesto);
@@ -73,16 +73,16 @@ class Requerimiento_Externo extends CI_Controller
     public function enviar_fiprotur()
     {
         $this->form_validation->set_rules("pres", "pres", "required|numeric");
-        $this->form_validation->set_rules("proyecto", "proyecto", "required");
-        $this->form_validation->set_rules("reunion", "reunion", "required");
         $this->form_validation->set_rules("jus", "jus", "required");
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
         $this->form_validation->set_rules("numeroC", "numeroC", "required");
+        $this->form_validation->set_rules("reunion", "reunion", "required");
+        $this->form_validation->set_rules("proyecto", "proyecto", "required");
         $this->form_validation->set_rules("area", "area", "required|numeric");
 
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
+        $justificacion = strtolower($this->input->post("jus"));
         $nombreC = $this->input->post("nombreC");
         $numeroC = $this->input->post("numeroC");
         $reunion = $this->input->post("reunion");
@@ -104,10 +104,11 @@ class Requerimiento_Externo extends CI_Controller
             $obj = $this->Externo_model->enviarFiprotur($data, $_SESSION["fiprotur_desc"]);
 
             if ($obj["resultado"]) {
-                $this->session->set_flashdata("mensaje_uccess", "Se ha enviado el requerimiento por GEQ");
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+                unset($_SESSION["fiprotur_desc"]);
                 redirect('Consulta_externo');
             } else {
-                $this->session->set_flashdata("mensaje_error", "Se ha encontrado un error en la conexión");
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
                 redirect('Consulta_externo');
             }
         } else {
@@ -133,7 +134,7 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_geq()
     {
-        $descripcion = $this->input->post("desc");
+        $descripcion = strtolower($this->input->post("desc"));
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar
@@ -171,7 +172,7 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_fiprotur()
     {
-        $descripcion = $this->input->post("desc");
+        $descripcion = strtolower($this->input->post("desc"));
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar

@@ -9,6 +9,13 @@ class Consulta_externo extends CI_Controller{
         parent::__construct();
 
         $this->load->model('Externo_model');
+
+        if(!$this->session->userdata('sesion_activa')){
+            redirect('login');
+        }
+        if($this->session->userdata('tipo')!= 2){
+            redirect($this->session->url);
+        }
     }
 
     public function index(){
@@ -35,13 +42,14 @@ class Consulta_externo extends CI_Controller{
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if (!$obj["resultado"]){
-                var_dump($obj["resultado"]);
-            }
-            else {
-                // se guarda dentro de un arreglo para que llegue igual.
-                $data["obj"] = $obj;
+            if ($obj["resultado"]){
+
+                $data["obj"] = $obj["data"];
                 $this->load->view("pdf_fiprotur_view", $data);
+            }
+            else{
+                // se guarda dentro de un arreglo para que llegue igual.
+                redirect("errors");
             }
         } else {
             redirect("Errors");
