@@ -13,7 +13,7 @@ $pdf->Image('static/images/logos/fiprotur.jpg', 7, 5, 30);
 $pdf->setFont('Arial', '', 11);
 $pdf->SetFillColor(210, 210, 210, 1);
 $pdf->setY(25);
-$pdf->Cell(185, 7, "REQUERIMIENTO EXTERNO", 1, 1, 'L', 1);
+$pdf->Cell(185, 7, "REQUERIMIENTO ADMINISTRATIVO", 1, 1, 'L', 1);
 $pdf->Ln(3);
 //////Fin tabla de datos 
 

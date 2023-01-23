@@ -22,6 +22,7 @@ class Login_model extends CI_Model
                 $obj["tipo"] = $result->id_usuario;
                 $obj["dir_nombre"] = $result->dir_nombre;
                 $obj["dir_clave"] = $result->dir_clave;
+                $obj["idArea"] = $result->idArea;
             } 
             else {
                 $obj["mensaje"] = "Usuario inactivo";
