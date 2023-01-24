@@ -39,7 +39,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres");
-        $justificacion = strtolower($this->input->post("jus"));
+        $justificacion = $this->input->post("jus");
         $nombreC = $this->input->post("nombreC");
         $numeroC = $this->input->post("numeroC");
         $presupuestoInt = intval($presupuesto);
@@ -82,7 +82,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres");
-        $justificacion = strtolower($this->input->post("jus"));
+        $justificacion = $this->input->post("jus");
         $nombreC = $this->input->post("nombreC");
         $numeroC = $this->input->post("numeroC");
         $reunion = $this->input->post("reunion");
@@ -134,7 +134,7 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_geq()
     {
-        $descripcion = strtolower($this->input->post("desc"));
+        $descripcion = $this->input->post("desc");
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar
@@ -172,7 +172,7 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_fiprotur()
     {
-        $descripcion = strtolower($this->input->post("desc"));
+        $descripcion = $this->input->post("desc");
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar

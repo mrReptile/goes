@@ -36,7 +36,7 @@ function cargar_datos(){
                         elemento.solicitante,
                         elemento.fecha_recibido,
                         '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle('+ elemento.idExterno +')"><i class="fa fa-eye"></i></button>',
-                        '<button class="btn btn-success" onclick="aprobar('+elemento.idExterno+')"><i class="fa fa-check"></i></button>',
+                        '<button class="btn btn-success" data-toggle="modal" data-target="#aprobar-modal" onclick="agregar_cuenta('+elemento.idExterno+')"><i class="fa fa-check"></i></button>',
                         '<button class="btn btn-danger"><i class="fa fa-x"></i></button>'
                     ])
                     .draw()
@@ -90,19 +90,16 @@ function revisar(folio){
     });
 }
 
-function aprobar(folio){
+function agregar_cuenta(folio){
     $.ajax({
-        url      : base_url + 'consulta_externo/aprobar',
+        url      : base_url + 'consulta_externo/cargar_detalle',
         method   : 'post',
         datatype : 'json',
         data     : { folio : folio },
         success  : function(obj){
-            if(obj.resultado)
-                alertify.success(obj.mensaje);
-            else
-                alertify.error(obj.mensaje);
-
-            cargar_datos();
+                document.getElementById("folio_aprobar").innerHTML = obj.idExterno;
+                document.getElementById("solicitante").innerHTML = obj.nombre_empleado;
+                document.form_aprobar.folio.value = folio;
         },
         error    : function(obj){
             alertify.error("Error en la conexión");

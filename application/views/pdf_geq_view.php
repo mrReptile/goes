@@ -21,10 +21,10 @@ $pdf->Ln(3);
 //////tabla de datos
 $pdf->SetFont('Arial', '', 9);
 $pdf->Cell(140, 6, "Nombre: " . mb_convert_encoding($obj[0]->nombre_empleado, 'ISO-8859-1', 'UTF-8'), 'R, L , T', 0, 'L');
-$pdf->Cell(45, 6, "  Folio: " . $obj[0]->idExterno, 1, 1, 'L');
+$pdf->Cell(45, 6, "  Folio: " . $obj[0]->idExterno, 1, 1, 'L');$pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . $obj[0]->area_designada, 'ISO-8859-1', 'UTF-8'), 1, 0, 'L');
 $pdf->Cell(140, 6, mb_convert_encoding($obj[0]->direccion, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha_recibido_formato, 1, 1, 'L');
-$pdf->Cell(140, 6, "", 0, 0, 'L');
+
 $pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos
 $pdf->Ln(10);
@@ -59,7 +59,7 @@ $line_height = 6;
 $pdf->SetFont('Arial', '', 9);
 $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->justificacion, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 //cuerpo
-$pdf->Cell(185, 6,);
+$pdf->Cell(185, 6,'', 0, 1);
 //////Termina tabla de justificacion
 
 //cabecera
@@ -68,11 +68,17 @@ $pdf->Ln(10);
 $pdf->Cell(92, 7, mb_convert_encoding(($obj[0]->direccion), 'windows-1252', 'UTF-8'), 0, 0, 'L', 0);
 $pdf->Cell(92, 7, mb_convert_encoding("Jefe de unidad de apoyo administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
+$pdf->SetFont('Arial', '', 9);
+$pdf->Ln(50);
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
+
 //cabecera
 $pdf->SetFont('Arial', '', 6);
-$pdf->Ln(60);
+$pdf->Ln(5);
 $pdf->Cell(92, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Ln(10);
+$pdf->Ln(5);
 $pdf->Cell(92, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Ln(5);
+$pdf->Cell(92, 7, mb_convert_encoding("AUTORIZADO: " . $obj[0]->fecha_aprobado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 $pdf->output();

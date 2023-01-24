@@ -23,7 +23,7 @@
                         <th>Solicitante</th>
                         <th>Fecha de recibido</th>
                         <th>Ver detalles</th>
-                        <th>Aceptar</th>
+                        <th>Aprobar</th>
                         <th>Rechazar</th>
                     </tr>
                 </thead>
@@ -67,6 +67,51 @@
         </div>
     </div>
     <!-- fin modal de detalle -->
+
+  <!-- modal para aprobar(solo financiero) -->
+  <div id="aprobar-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-size">
+      <form id="form_aprobar" name="form_aprobar" action="<?= base_url(); ?>consulta_externo/aprobar" method="post" role="form">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4>Guardar requerimiento</h4>
+          </div>
+
+          <div class="modal-body">
+            <div class="row inputs">
+                <div class="col col-md-12">
+                    <h4>Folio:</h4>
+                    <strong>
+                        <h4 id="folio_aprobar"></h4>
+                    </strong>
+                </div>
+            </div>
+            <div class="row inputs">
+                <div class="col col-md-12">
+                    <h4>Solicita:</h4>
+                    <strong>
+                        <h4 id="solicitante"></h4>
+                    </strong>
+                </div>
+            </div>
+            <div class="row inputs">
+              <div class="col col-md-8">
+                <label>Cuenta y monto: </label>
+                <textarea id="cuenta" name="cuenta" class="form-control modal-text" maxlength="400" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+            <button id="folio" name="folio" class="btn btn-success" value=""><i class="fa fa-check"></i> Aprobar </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- fin modal aprobar -->
+
 </body>
 
 <?php $this->load->view('plantillas/footer'); ?>

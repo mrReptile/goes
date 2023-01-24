@@ -100,16 +100,17 @@ class Externo_model extends CI_Model{
         if($query->num_rows() > 0){
             $result = $query->row();
 
-            $obj["mensaje"]        = "Consulta correcta";
-            $obj["idExterno"]      = $result->idExterno;
-            $obj["idEmpleado"]     = $result->idEmpleado;
-            $obj["presupuesto"]    = $result->presupuesto;
-            $obj["justificacion"]  = $result->justificacion;
-            $obj["fecha_recibido"] = $result->fecha_recibido;
-            $obj["fecha_revisado"] = $result->fecha_revisado;
-            $obj["fecha_aprobado"] = $result->fecha_aprobado;
-            $obj["estatus"]        = $result->estatus;
-            $obj["tipo"]           = $result->tipo;  
+            $obj["mensaje"]         = "Consulta correcta";
+            $obj["idExterno"]       = $result->idExterno;
+            $obj["idEmpleado"]      = $result->idEmpleado;
+            $obj["presupuesto"]     = $result->presupuesto;
+            $obj["justificacion"]   = $result->justificacion;
+            $obj["fecha_recibido"]  = $result->fecha_recibido;
+            $obj["fecha_revisado"]  = $result->fecha_revisado;
+            $obj["fecha_aprobado"]  = $result->fecha_aprobado;
+            $obj["estatus"]         = $result->estatus;
+            $obj["nombre_empleado"] = $result->nombre_empleado;
+            $obj["tipo"]            = $result->tipo;  
         }
 
         return $obj;
@@ -166,8 +167,8 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function aprobarExterno($folio){
-        $query = $this->db->query("CALL aprobar_externo(?)", $folio);
+    public function aprobarExterno($folio, $cuenta){
+        $query = $this->db->query("CALL aprobar_externo(?, ?)", array($folio, $cuenta));
 
         if($this->db->affected_rows() > 0){
             $obj["mensaje"] = "Se ha aprobado el requerimiento";

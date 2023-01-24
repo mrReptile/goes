@@ -9,6 +9,7 @@ class Consulta_externo extends CI_Controller{
         parent::__construct();
 
         $this->load->model('Externo_model');
+        $this->load->library('form_validation');
 
         if(!$this->session->userdata('sesion_activa')){
             redirect('login');
@@ -86,7 +87,9 @@ class Consulta_externo extends CI_Controller{
     }
 
     public function revisar(){
+
         $folio = $this->input->post("folio");
+        $cuenta = $this->input->post("cuenta");
 
         $obj = $this->Externo_model->revisarExterno($folio);
 
@@ -95,12 +98,17 @@ class Consulta_externo extends CI_Controller{
     }
 
     public function aprobar(){
+        $this->form_validation->set_rules('folio', 'folio', 'required|numeric');
+        $this->form_validation->set_rules('cuenta', 'cuenta', 'required');
+
         $folio = $this->input->post("folio");
+        $cuenta = $this->input->post("cuenta");
 
-        $obj = $this->Externo_model->aprobarExterno($folio);
+        if($this->form_validation->run()){
+            $obj = $this->Externo_model->aprobarExterno($folio, $cuenta);
+        }
 
-        $this->output->set_content_type("application/json");
-        $this->output->set_output(json_encode($obj));
+        redirect('consulta_externo/externo_area');
     }
 
 }
