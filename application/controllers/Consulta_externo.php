@@ -74,4 +74,33 @@ class Consulta_externo extends CI_Controller{
         }
     }
 
+    public function externo_area(){
+        $this->load->view('externo_area_view');
+    }
+
+    public function consulta_area(){
+        $obj = $this->Externo_model->consultaArea($_SESSION["idArea"]);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function revisar(){
+        $folio = $this->input->post("folio");
+
+        $obj = $this->Externo_model->revisarExterno($folio);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function aprobar(){
+        $folio = $this->input->post("folio");
+
+        $obj = $this->Externo_model->aprobarExterno($folio);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
 }

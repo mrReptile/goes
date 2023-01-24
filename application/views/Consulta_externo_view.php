@@ -78,10 +78,11 @@
                 </div>
             </div>
         </div>
-        <!-- fin modal de detalle -->
+    </div>
+    <!-- fin modal de detalle -->
 
-        <?php $this->load->view("plantillas/footer"); ?>
-        <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/consulta_externo.js"></script>
+    <?php $this->load->view("plantillas/footer"); ?>
+    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/consulta_externo.js"></script>
 </body>
 
 </html>

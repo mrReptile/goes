@@ -142,4 +142,43 @@ class Externo_model extends CI_Model{
         return $query->result();
     }
 
+    public function consultaArea($idArea){
+        if($idArea == 4)
+            $query = $this->db->query("CALL consulta_area_revisado()");
+        else
+            $query = $this->db->query("CALL consulta_area(?)", $idArea);
+
+        return $query->result();
+    }
+
+    public function revisarExterno($folio){
+        $query = $this->db->query("CALL revisar_externo(?)", $folio);
+
+        if($this->db->affected_rows() > 0){
+            $obj["mensaje"] = "Se ha revisado el requerimiento";
+            $obj["resultado"] = true;
+        }
+        else{
+            $obj["mensaje"] = "Error al revisar el requerimiento";
+            $obj["resultado"] = false;
+        }
+
+        return $obj;
+    }
+
+    public function aprobarExterno($folio){
+        $query = $this->db->query("CALL aprobar_externo(?)", $folio);
+
+        if($this->db->affected_rows() > 0){
+            $obj["mensaje"] = "Se ha aprobado el requerimiento";
+            $obj["resultado"] = true;
+        }
+        else{
+            $obj["mensaje"] = "Error al aprobar el requerimiento";
+            $obj["resultado"] = false;
+        }
+
+        return $obj;
+    }
+
 }
