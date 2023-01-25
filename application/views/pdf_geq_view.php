@@ -51,6 +51,12 @@ foreach ($obj as $prod) {
 
 ///////Empieza tabla de justificacion
 
+///////contacto
+$pdf->SetFont('Arial', '', 9);
+$pdf->Ln(5);
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
+/////fin contacto
+
 //cabecera
 $pdf->SetFont('Arial', '', 11);
 $pdf->Ln(20);

@@ -54,11 +54,15 @@ foreach ($obj as $desc) {
 }
 ////////Termina tabla de descripciones
 
-///////Empieza tabla de justificacion
+///////contacto
+$pdf->SetFont('Arial', '', 9);
+$pdf->Ln(5);
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);/////fin contacto
 
+///////Empieza tabla de justificacion
 //cabecera
 $pdf->SetFont('Arial', '', 11);
-$pdf->Ln(10);
+$pdf->Ln(5);
 $pdf->Cell(185, 7, mb_convert_encoding("JUSTIFICACIÓN", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 $width = $w[1];
 $line_height = 6;
@@ -74,7 +78,7 @@ $pdf->Cell(185, 7, 'Lo anterior alineado al Plan Estatal de Desarrollo 2021-2027
 $pdf->Cell(185, 7, 'Proyecto: ' . mb_convert_encoding($obj[0]->nombre_proyecto, 'ISO-8859-1', 'UTF-8') );
 
 $pdf->SetFont('Arial', '', 9);
-$pdf->Ln(5);
+$pdf->Ln(10);
 $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 
 //cabecera
