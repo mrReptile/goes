@@ -31,7 +31,7 @@ $pdf->Ln(5);
 $pdf->SetFont('Arial', '', 9);
 $pdf->Cell(185, 6, "A QUIEN CORRESPONDA", 0, 1);
 $pdf->Cell(185, 6, "Presente", 0, 1);
-$pdf->MultiCell(190, 6, mb_convert_encoding("Con base en la " . $obj[0]->reunion . " reunión ordinaria del Comité Técnico del Fideicomiso Promotor de Turismo en el Estado de Querétaro, celebrada el día " . $obj[0]->fecha_recibido_formato . " solicito amablemente lo siguiente:", 'ISO-8859-1', 'UTF-8'), 0, 1);
+$pdf->MultiCell(190, 6, mb_convert_encoding("Con base en la " . $obj[0]->reunion . " sesión ordinaria del Comité Técnico del Fideicomiso Promotor de Turismo en el Estado de Querétaro, celebrada el día " . $obj[0]->fecha_recibido_formato . " solicito amablemente lo siguiente:", 'ISO-8859-1', 'UTF-8'), 0, 1);
 
 $pdf->Ln(5);
 

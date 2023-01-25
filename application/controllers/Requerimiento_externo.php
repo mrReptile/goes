@@ -45,7 +45,7 @@ class Requerimiento_Externo extends CI_Controller
         $presupuestoInt = intval($presupuesto);
         $area = $this->input->post("area");
 
-        if ($this->form_validation->run()) {
+        if ($this->form_validation->run() && $_SESSION["geq_desc"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
@@ -66,7 +66,8 @@ class Requerimiento_Externo extends CI_Controller
                 redirect('Consulta_externo');
             }
         } else {
-            redirect(Inicio);
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos");
+            redirect('requerimiento_externo');
         }
     }
 
@@ -89,7 +90,7 @@ class Requerimiento_Externo extends CI_Controller
         $proyecto = $this->input->post("proyecto");
         $area = $this->input->post("area");
 
-        if ($this->form_validation->run()) {
+        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuesto,                
@@ -112,7 +113,7 @@ class Requerimiento_Externo extends CI_Controller
                 redirect('Consulta_externo');
             }
         } else {
-            redirect(Inicio);
+            redirect('requerimiento_externo');
         }
     }
 

@@ -17,6 +17,18 @@
                 <h1>Crear requerimiento por FIPROTUR</h1>
             </div>
 
+            <?php if ($this->session->flashdata('mensaje_success')) { ?>
+                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                </div>
+            <?php } ?>
+
+            <?php if ($this->session->flashdata('mensaje_error')) { ?>
+                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                </div>
+            <?php } ?>
+
             <!-- panel de registro de inventario -->
             <div class="container form-agregar">
                 <div class="row">
@@ -81,6 +93,7 @@
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Descripción</label>
+                                        <label for=""><small>(Para agregar una descripción, presione el botón de más)</small></label>
                                         <div class="col-sm-8">
                                             <table id="tabla">
                                                 <thead>
@@ -89,7 +102,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    
+
                                                 </tbody>
                                             </table>
                                         </div>

@@ -1,0 +1,202 @@
+<?php
+
+defined('BASEPATH') or exit('NO direct script access allowed');
+
+class externo_admin extends CI_Controller{
+
+    function __construct(){
+        parent::__construct();
+
+        $this->load->model('Externo_model');
+        $this->load->library('form_validation');
+
+        if(!$this->session->userdata('sesion_activa')){
+            redirect('login');
+        }
+        if($this->session->tipo != 1){
+			redirect($this->session->url);
+		}
+    }
+
+    public function index(){
+        $this->load->view('admin/geq_admin_view');
+    }
+
+    public function fiprotur(){
+        $this->load->view('admin/fiprotur_admin_view');
+    }
+
+    public function enviar_geq(){
+        $this->form_validation->set_rules("pres", "pres", "required");
+        $this->form_validation->set_rules("jus", "jus", "required");
+        $this->form_validation->set_rules("nombreC", "nombreC", "required");
+        $this->form_validation->set_rules("numeroC", "numeroC", "required");
+        $this->form_validation->set_rules("area", "area", "required|numeric");
+
+        $id_empleado = $this->session->id_empleado;
+        $presupuesto = $this->input->post("pres");
+        $justificacion = $this->input->post("jus");
+        $nombreC = $this->input->post("nombreC");
+        $numeroC = $this->input->post("numeroC");
+        $presupuestoInt = intval($presupuesto);
+        $area = $this->input->post("area");
+
+        if ($this->form_validation->run() && $_SESSION["geq_desc"]) {
+            $data = array(
+                'id_empleado'   => $id_empleado,
+                'presupuesto'   => $presupuestoInt,
+                'justificacion' => $justificacion,
+                'nombreC'       => $nombreC,
+                'numeroC'       => $numeroC,
+                'area'          => $area
+            );
+
+            $obj = $this->Externo_model->enviarGeq($data, $_SESSION["geq_desc"]);
+
+            if ($obj["resultado"]) {
+                $this->session->set_flashdata("mensaje_success", "Se ha enviado el requerimiento por GEQ");
+                unset($_SESSION["geq_desc"]);
+                redirect('admin/Consulta_externo_admin');
+            } else {
+                $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
+                redirect('admin/Consulta_externo_admin');
+            }
+        } else {
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos");
+            redirect('admin/externo_admin');
+        }
+    }
+
+    public function enviar_fiprotur(){
+        $this->form_validation->set_rules("pres", "pres", "required|numeric");
+        $this->form_validation->set_rules("jus", "jus", "required");
+        $this->form_validation->set_rules("nombreC", "nombreC", "required");
+        $this->form_validation->set_rules("numeroC", "numeroC", "required");
+        $this->form_validation->set_rules("reunion", "reunion", "required");
+        $this->form_validation->set_rules("proyecto", "proyecto", "required");
+        $this->form_validation->set_rules("area", "area", "required|numeric");
+
+        $id_empleado = $this->session->id_empleado;
+        $presupuesto = $this->input->post("pres");
+        $justificacion = $this->input->post("jus");
+        $nombreC = $this->input->post("nombreC");
+        $numeroC = $this->input->post("numeroC");
+        $reunion = $this->input->post("reunion");
+        $proyecto = $this->input->post("proyecto");
+        $area = $this->input->post("area");
+
+        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
+            $data = array(
+                'id_empleado'   => $id_empleado,
+                'presupuesto'   => $presupuesto,                
+                'justificacion' => $justificacion,
+                'nombreC'       => $nombreC,
+                'numeroC'       => $numeroC,
+                'reunion'       => $reunion,
+                'proyecto'      => $proyecto,
+                'area'          => $area
+            );
+
+            $obj = $this->Externo_model->enviarFiprotur($data, $_SESSION["fiprotur_desc"]);
+
+            if ($obj["resultado"]) {
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+                unset($_SESSION["fiprotur_desc"]);
+                redirect('admin/Consulta_externo_admin');
+            } else {
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+                redirect('admin/Consulta_externo_admin');
+            }
+        } else {
+            redirect('admin/externo_admin');
+        }
+    }
+
+    public function cargar_proyectos(){
+        $obj = $this->Externo_model->cargarProyectos();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function cargar_areas(){
+        $obj = $this->Externo_model->cargarAreas();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function agregar_descripcion_geq(){
+        $descripcion = $this->input->post("desc");
+
+        // Con la siguiente linea se guarda todo los que ya se hayan 
+        // - guardado en el mismo, y la variable a la cual se le va a guardar
+        $geq_desc = $this->session->userdata('geq_desc');
+
+        // Se agrega el nuevo item de acuerdo al item
+        $geq_desc[] = $descripcion;
+
+        // se regresan los valores a la sesion
+        $this->session->set_userdata('geq_desc', $geq_desc);
+
+        $obj["datos"] = $geq_desc;
+        $obj["resultado"] = true;
+
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        return $obj;
+    }
+
+    public function cargar_geq_actual(){
+        if ($this->session->geq_desc) {
+            $obj = $this->session->geq_desc;
+
+            $this->output->set_content_type("application/json");
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_geq(){
+        unset($_SESSION["geq_desc"]);
+    }
+
+    public function agregar_descripcion_fiprotur(){
+
+        $descripcion = $this->input->post("desc");
+
+        // Con la siguiente linea se guarda todo los que ya se hayan 
+        // - guardado en el mismo, y la variable a la cual se le va a guardar
+        $fiprotur_desc = $this->session->userdata('fiprotur_desc');
+
+        // Se agrega el nuevo item de acuerdo al item
+        $fiprotur_desc[] = $descripcion;
+
+        // se regresan los valores a la sesion
+        $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
+
+        $obj["datos"] = $fiprotur_desc;
+        $obj["resultado"] = true;
+
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        return $obj;
+    }
+
+    public function cargar_fiprotur_actual(){
+        if ($this->session->fiprotur_desc) {
+            $obj = $this->session->fiprotur_desc;
+
+            $this->output->set_content_type("application/json");
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_fiprotur(){
+        unset($_SESSION["fiprotur_desc"]);
+    }
+
+}

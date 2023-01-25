@@ -21,9 +21,10 @@ $pdf->Ln(3);
 //////tabla de datos
 $pdf->SetFont('Arial', '', 9);
 $pdf->Cell(140, 6, "Nombre: " . mb_convert_encoding($obj[0]->nombre_empleado, 'ISO-8859-1', 'UTF-8'), 'R, L , T', 0, 'L');
-$pdf->Cell(45, 6, "  Folio: " . $obj[0]->idExterno, 1, 1, 'L');$pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . $obj[0]->area_designada, 'ISO-8859-1', 'UTF-8'), 1, 0, 'L');
+$pdf->Cell(45, 6, "  Folio: " . $obj[0]->idExterno, 1, 1, 'L');
 $pdf->Cell(140, 6, mb_convert_encoding($obj[0]->direccion, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha_recibido_formato, 1, 1, 'L');
+$pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . $obj[0]->area_designada, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 
 $pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos

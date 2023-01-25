@@ -89,7 +89,6 @@ class Consulta_externo extends CI_Controller{
     public function revisar(){
 
         $folio = $this->input->post("folio");
-        $cuenta = $this->input->post("cuenta");
 
         $obj = $this->Externo_model->revisarExterno($folio);
 
