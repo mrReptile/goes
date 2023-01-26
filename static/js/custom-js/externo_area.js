@@ -1,4 +1,5 @@
 var tabla;
+var tabla_detalle;
 
 $(document).ready(function(){
     tabla = $("#tabla").DataTable({
@@ -6,6 +7,16 @@ $(document).ready(function(){
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
         order: [[0, 'desc']]
+    });
+
+    tabla_detalle = $("#tabla_detalle").DataTable({
+        language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+        paging: false,
+        searching: false,
+        info: false,
+        order: false
     });
 
     cargar_datos();
@@ -30,7 +41,7 @@ function cargar_datos(){
                     .draw()
                     .node();
                 }
-                else if(elemento.estatus == 'REVISADO' || elemento.idArea == 4){
+                else if(elemento.estatus == 'REVISADO' || elemento.idArea == 4 && elemento.estatus == 'RECIBIDO'){
                     tabla.row.add([
                         elemento.idExterno,
                         elemento.solicitante,
@@ -102,6 +113,59 @@ function agregar_cuenta(folio){
                 document.form_aprobar.folio.value = folio;
         },
         error    : function(obj){
+            alertify.error("Error en la conexión");
+        } 
+    });
+}
+
+function agregar_monto(){
+    $.ajax({
+        url      : base_url + 'consulta_externo/agregar_monto',
+        method   : 'post',
+        datatype : 'json',
+        data     : {
+            cuenta: $("#cuenta").val(),
+            monto: $("#monto").val()
+        },
+        success  : function(){
+            $("#cuenta").val('');
+            $("#monto").val('');
+            cargar_cuentas();
+        } 
+    });
+}
+
+function cargar_cuentas(){
+    $.ajax({
+        url     : base_url + 'consulta_externo/cargar_monto',
+        method  : 'get',
+        success : function(obj){
+            tabla_detalle.clear().draw();
+
+            $.each(obj, function(i, elemento){
+                tabla_detalle.row.add([
+                    elemento.cuenta,
+                    elemento.monto
+                ])
+                .draw()
+                .node();
+            });
+        },
+        error   : function(){
+            alertify.error("Error en la conexión");
+        }
+    });
+}
+
+function eliminar_monto(){
+    $.ajax({
+        url     : base_url + 'consulta_externo/eliminar_monto',
+        method  : 'get',
+        success : function(){
+            alertify.success("Se han eliminado las cuentas");
+            cargar_cuentas();
+        },
+        error   : function(){
             alertify.error("Error en la conexión");
         } 
     });

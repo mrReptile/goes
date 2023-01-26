@@ -97,17 +97,74 @@ class Consulta_externo extends CI_Controller{
     }
 
     public function aprobar(){
+
         $this->form_validation->set_rules('folio', 'folio', 'required|numeric');
-        $this->form_validation->set_rules('cuenta', 'cuenta', 'required');
 
         $folio = $this->input->post("folio");
-        $cuenta = $this->input->post("cuenta");
 
-        if($this->form_validation->run()){
-            $obj = $this->Externo_model->aprobarExterno($folio, $cuenta);
+        if($this->form_validation->run() && $_SESSION["cuenta_monto"]){
+            $obj = $this->Externo_model->aprobarExterno($folio, $_SESSION["cuenta_monto"]);
+
+            if($obj["resultado"])
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            
+                else
+                    $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", "Error, agregue una cuenta para aprobar el requerimiento");
         }
 
         redirect('consulta_externo/externo_area');
+    }
+
+    public function agregar_monto(){
+        $cuenta = $this->input->post("cuenta");
+        $monto = $this->input->post("monto");
+
+        if(!isset($cuenta) || trim($cuenta) == ''){
+            $cuenta = "sin cuenta";
+        }
+        if(!isset($monto) || trim($monto) == ''){
+            $monto = 0;
+        }
+
+        $datos = array(
+            'cuenta' => $cuenta,
+            'monto' => $monto
+        );
+
+        // Con la siguiente linea se guarda todo los que ya se hayan 
+        // - guardado en el mismo, y la variable a la cual se le va a guardar
+        $cuenta_monto = $this->session->userdata('cuenta_monto');
+
+        // Se agrega el nuevo item de acuerdo al item
+        $cuenta_monto[] = $datos;
+
+        // se regresan los valores a la sesion
+        $this->session->set_userdata('cuenta_monto', $cuenta_monto);
+
+        $obj["datos"] = $cuenta_monto;
+        $obj["resultado"] = true;
+
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+
+        return $obj;
+    }
+
+    public function cargar_monto(){
+        if ($this->session->cuenta_monto) {
+            $obj = $this->session->cuenta_monto;
+
+            $this->output->set_content_type("application/json");
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_monto(){
+        unset($_SESSION["cuenta_monto"]);
     }
 
 }

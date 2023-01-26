@@ -167,16 +167,30 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function aprobarExterno($folio, $cuenta){
-        $query = $this->db->query("CALL aprobar_externo(?, ?)", array($folio, $cuenta));
+    public function aprobarExterno($folio, $cuentas){
+        $query = $this->db->query("CALL aprobar_externo(?)", $folio);
 
         if($this->db->affected_rows() > 0){
-            $obj["mensaje"] = "Se ha aprobado el requerimiento";
-            $obj["resultado"] = true;
+            foreach($cuentas as $cuenta){
+                $this->db->query("CALL aprobar_cuentas(?, ?, ?)", array(
+                    $folio,
+                    $cuenta["cuenta"],
+                    $cuenta["monto"]
+                ));
+
+                if($this->db->affected_rows() > 0){
+                    $obj["mensaje"] = "Se ha aprobado el requerimiento";
+                    $obj["resultado"] = true;
+                }
+                else{
+                    $obj["mensaje"] = "Error al agregar las cuentas";
+                    $obj["resultado"] = false;
+                }
+            }
         }
         else{
-            $obj["mensaje"] = "Error al aprobar el requerimiento";
             $obj["resultado"] = false;
+            $obj["mensaje"] = "Error al aprobar el requerimiento";
         }
 
         return $obj;
