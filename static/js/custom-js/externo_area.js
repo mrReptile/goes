@@ -36,7 +36,7 @@ function cargar_datos(){
                         elemento.fecha_recibido,
                         '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle('+ elemento.idExterno +')"><i class="fa fa-eye"></i></button>',
                         '<button class="btn btn-success" onclick="revisar('+elemento.idExterno+')"><i class="fa fa-check"></i></button>',
-                        '<button class="btn btn-danger"><i class="fa fa-x"></i></button>'
+                        '<button class="btn btn-danger" data-toggle="modal" data-target="#rechazar_modal" onclick="detalle_rechazar('+ elemento.idExterno +')"><i class="fa fa-x"></i></button>'
                     ])
                     .draw()
                     .node();
@@ -48,7 +48,7 @@ function cargar_datos(){
                         elemento.fecha_recibido,
                         '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle('+ elemento.idExterno +')"><i class="fa fa-eye"></i></button>',
                         '<button class="btn btn-success" data-toggle="modal" data-target="#aprobar-modal" onclick="agregar_cuenta('+elemento.idExterno+')"><i class="fa fa-check"></i></button>',
-                        '<button class="btn btn-danger"><i class="fa fa-x"></i></button>'
+                        '<button class="btn btn-danger" data-toggle="modal" data-target="#rechazar_modal" onclick="detalle_rechazar('+ elemento.idExterno +')"><i class="fa fa-x"></i></button>'
                     ])
                     .draw()
                     .node();
@@ -77,6 +77,20 @@ function cargar_detalle(folio){
                 document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_fiprotur/" + obj.idExterno;
             else
                 document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_geq/" + obj.idExterno;
+        }
+    });
+}
+
+function detalle_rechazar(folio){
+    $.ajax({
+        url      : base_url + "consulta_externo/cargar_detalle",
+        method   : "post",
+        datatype : "json",
+        data     : { folio : folio },
+        success  : function(obj){
+            document.getElementById("folio_rechazar").innerHTML = obj.idExterno;
+            document.getElementById("solicita_rechazo").innerHTML = obj.nombre_empleado;
+            document.form_rechazar.folio.value = obj.idExterno;
         }
     });
 }

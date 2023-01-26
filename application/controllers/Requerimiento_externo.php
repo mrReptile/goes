@@ -60,10 +60,10 @@ class Requerimiento_Externo extends CI_Controller
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", "Se ha enviado el requerimiento por GEQ");
                 unset($_SESSION["geq_desc"]);
-                redirect('Consulta_externo');
+                redirect('consulta_externo');
             } else {
                 $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
-                redirect('Consulta_externo');
+                redirect('consulta_externo');
             }
         } else {
             $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos");
@@ -107,10 +107,10 @@ class Requerimiento_Externo extends CI_Controller
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
                 unset($_SESSION["fiprotur_desc"]);
-                redirect('Consulta_externo');
+                redirect('consulta_externo');
             } else {
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
-                redirect('Consulta_externo');
+                redirect('consulta_externo');
             }
         } else {
             redirect('requerimiento_externo');

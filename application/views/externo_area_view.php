@@ -151,6 +151,50 @@
     </div>
     <!-- fin modal aprobar -->
 
+    <!-- modal para rechazar -->
+    <div id="rechazar_modal" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>consulta_externo/rechazar_externo" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>Guardar requerimiento</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <h4>Folio:</h4>
+                                <strong>
+                                    <h4 id="folio_rechazar"></h4>
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <h4>Solicita:</h4>
+                                <strong>
+                                    <h4 id="solicita_rechazo"></h4>
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="row inputs">
+                            <div class="col col-md-8">
+                                <h4>Observaciones: (Obligatorio)</h4>
+                                <textarea id="obs" name="obs" class="form-control modal-text" maxlength="255" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                        <button id="folio" name="folio" class="btn btn-warning" type="submit" value=""> Rechazar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- fin modal rechazar -->
+
 </body>
 
 <?php $this->load->view('plantillas/footer'); ?>

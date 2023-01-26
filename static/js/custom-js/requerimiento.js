@@ -66,9 +66,9 @@ function eliminar_requerimiento() {
 function habilitar() {
 
 	var info = tabla.page.info();
-	tot = info.recordsTotal;
+	total = info.recordsTotal;
 
-	if (tot > 0) {
+	if (total > 0) {
 		$("#btn_cancelar").removeAttr("disabled");
 		$("#btn_guardar").removeAttr("disabled");
 	} else {

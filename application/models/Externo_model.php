@@ -152,6 +152,21 @@ class Externo_model extends CI_Model{
         return $query->result();
     }
 
+    public function rechazarExterno($folio, $obs){
+        $query = $this->db->query("CALL rechazar_externo(?, ?)", array($folio, $obs));
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha rechazado el requerimiento";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "No se ha rechazado el requerimiento";
+        }
+
+        return $obj;
+    }
+
     public function revisarExterno($folio){
         $query = $this->db->query("CALL revisar_externo(?)", $folio);
 
@@ -194,6 +209,12 @@ class Externo_model extends CI_Model{
         }
 
         return $obj;
+    }
+
+    public function cargarRechazado($idEmpleado){
+        $query = $this->db->query("CALL externo_persona_rechazado(?)", $idEmpleado);
+
+        return $query->result();
     }
 
 }

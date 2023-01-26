@@ -1,8 +1,9 @@
 <?php
 
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-class Consulta_externo extends CI_Controller{
+class Consulta_externo extends CI_Controller
+{
 
     function __construct()
     {
@@ -11,19 +12,21 @@ class Consulta_externo extends CI_Controller{
         $this->load->model('Externo_model');
         $this->load->library('form_validation');
 
-        if(!$this->session->userdata('sesion_activa')){
+        if (!$this->session->userdata('sesion_activa')) {
             redirect('login');
         }
-        if($this->session->userdata('tipo')!= 2){
+        if ($this->session->userdata('tipo') != 2) {
             redirect($this->session->url);
         }
     }
 
-    public function index(){
-        $this->load->view('Consulta_externo_view');
+    public function index()
+    {
+        $this->load->view('consulta_externo_view');
     }
 
-    public function cargar_datos(){
+    public function cargar_datos()
+    {
         $id_empleado = $this->session->id_empleado;
         $obj = $this->Externo_model->cargarDatos($id_empleado);
 
@@ -31,7 +34,8 @@ class Consulta_externo extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function cargar_detalle(){
+    public function cargar_detalle()
+    {
         $folio = $this->input->post("folio");
         $obj = $this->Externo_model->CargarDetalle($folio);
 
@@ -39,16 +43,16 @@ class Consulta_externo extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function pdf_fiprotur($id_externo = null){
+    public function pdf_fiprotur($id_externo = null)
+    {
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if ($obj["resultado"]){
+            if ($obj["resultado"]) {
 
                 $data["obj"] = $obj["data"];
                 $this->load->view("pdf_fiprotur_view", $data);
-            }
-            else{
+            } else {
                 // se guarda dentro de un arreglo para que llegue igual.
                 redirect("errors");
             }
@@ -57,16 +61,16 @@ class Consulta_externo extends CI_Controller{
         }
     }
 
-    public function pdf_geq($id_externo = null){
+    public function pdf_geq($id_externo = null)
+    {
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if ($obj["resultado"]){
+            if ($obj["resultado"]) {
 
                 $data["obj"] = $obj["data"];
                 $this->load->view("pdf_geq_view", $data);
-            }
-            else{
+            } else {
                 // se guarda dentro de un arreglo para que llegue igual.
                 redirect("errors");
             }
@@ -75,18 +79,53 @@ class Consulta_externo extends CI_Controller{
         }
     }
 
-    public function externo_area(){
+    public function externo_area()
+    {
         $this->load->view('externo_area_view');
     }
 
-    public function consulta_area(){
+    public function consulta_rechazado(){
+        $this->load->view('rechazado_area_view');
+    }
+
+    public function cargar_rechazado(){
+        $id_empleado = $this->session->id_empleado;
+        $obj = $this->Externo_model->cargarRechazado($id_empleado);
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function consulta_area()
+    {
         $obj = $this->Externo_model->consultaArea($_SESSION["idArea"]);
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
     }
 
-    public function revisar(){
+    public function rechazar_externo()
+    {
+        $folio = $this->input->post("folio");
+        $obs = $this->input->post("obs");
+
+        if (!isset($obs) || trim($obs) == '') {
+            $this->session->set_flashdata("mensaje_error", "Error al rechazar, se debe agregar una observación");
+        } 
+        else { 
+            $obj = $this->Externo_model->rechazarExterno($folio, $obs);
+
+            if ($obj["resultado"])
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            else
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        redirect('consulta_externo/externo_area');
+    }
+
+    public function revisar()
+    {
 
         $folio = $this->input->post("folio");
 
@@ -96,36 +135,37 @@ class Consulta_externo extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function aprobar(){
+    public function aprobar()
+    {
 
         $this->form_validation->set_rules('folio', 'folio', 'required|numeric');
 
         $folio = $this->input->post("folio");
 
-        if($this->form_validation->run() && $_SESSION["cuenta_monto"]){
+        if ($this->form_validation->run() && $_SESSION["cuenta_monto"]) {
             $obj = $this->Externo_model->aprobarExterno($folio, $_SESSION["cuenta_monto"]);
 
-            if($obj["resultado"])
+            if ($obj["resultado"])
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-            
-                else
-                    $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
-        }
-        else{
+
+            else
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        } else {
             $this->session->set_flashdata("mensaje_error", "Error, agregue una cuenta para aprobar el requerimiento");
         }
 
         redirect('consulta_externo/externo_area');
     }
 
-    public function agregar_monto(){
+    public function agregar_monto()
+    {
         $cuenta = $this->input->post("cuenta");
         $monto = $this->input->post("monto");
 
-        if(!isset($cuenta) || trim($cuenta) == ''){
+        if (!isset($cuenta) || trim($cuenta) == '') {
             $cuenta = "sin cuenta";
         }
-        if(!isset($monto) || trim($monto) == ''){
+        if (!isset($monto) || trim($monto) == '') {
             $monto = 0;
         }
 
@@ -154,7 +194,8 @@ class Consulta_externo extends CI_Controller{
         return $obj;
     }
 
-    public function cargar_monto(){
+    public function cargar_monto()
+    {
         if ($this->session->cuenta_monto) {
             $obj = $this->session->cuenta_monto;
 
@@ -163,8 +204,8 @@ class Consulta_externo extends CI_Controller{
         }
     }
 
-    public function eliminar_monto(){
+    public function eliminar_monto()
+    {
         unset($_SESSION["cuenta_monto"]);
     }
-
 }
