@@ -79,12 +79,13 @@
     </div>
     <!-- fin modal de detalle -->
 
-    <!-- modal para editar -->
+    <!-- modal para editar geq-->
     <div id="editar_modal_geq" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
             <form id="form_editar_geq" name="form_editar_geq" action="<?= base_url(); ?>consulta_externo/reenviar" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
                         <h4>Editar requerimiento</h4>
                     </div>
 
@@ -159,7 +160,96 @@
             </form>
         </div>
     </div>
-    <!-- fin modal editar -->
+    <!-- fin modal editar geq -->
+
+    <!-- modal para editar fiprotur-->
+    <div id="editar_modal_fiprotur" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_editar_fiprotur" name="form_editar_fiprotur" action="<?= base_url(); ?>consulta_externo/reenviar_fiprotur" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button class="close" data-dismiss="modal">&times;</button>
+                        <h4>Editar requerimiento</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <h4>Folio:</h4>
+                                <strong>
+                                    <h4 id="folio_editar_fiprotur"></h4>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-4">
+                                <label>Area responsable:</label>
+                                <select id="area_fiprotur" name="area_fiprotur" class="form-control" required>
+                                    <option value="" disabled selected>--Seleccione una opción--</option>
+                                </select>
+                            </div>
+                            <div class="col col-md-4">
+                                <label>Proyecto:</label>
+                                <select id="proyectos" name="proyectos" class="form-control" required>
+                                    <option value="" disabled selected>--Seleccione una opción--</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col-sm-12">
+                                <table id="tabla_editar_fiprotur">
+                                    <thead>
+                                        <tr>
+                                            <th>Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-4">
+                                <label>Presupuesto:</label>
+                                <div class="input-group">
+                                    <div class="input-group-addon">
+                                        $
+                                    </div>
+                                    <input id="pres_editar_fiprotur" name="pres_editar_fiprotur" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                            <label>Justificación:</label>
+                            <textarea class="form-control modal-text" name="jus_editar_fiprotur" id="jus_editar_fiprotur" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-6">
+                                <label>Nombre del contacto:</label>
+                                <input id="nombreC_editar_fiprotur" name="nombreC_editar_fiprotur" class="form-control" type="text" required>
+                            </div>
+                            <div class="col col-md-6">
+                                <label>Número o correo del contacto:</label>
+                                <input id="numeroC_editar_fiprotur" name="numeroC_editar_fiprotur" class="form-control" type="text" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+                        <button id="folio_fiprotur" name="folio_fiprotur" class="btn btn-success" type="submit" value=""> Reenviar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- fin modal editar fiprotur -->
 
 </body>
 

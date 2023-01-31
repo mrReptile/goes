@@ -7,10 +7,11 @@ class Externo_model extends CI_Model
 
     public function enviarGeq($data, $descripcion)
     {
-        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
             $data["justificacion"],
+            $data["estatus"],
             $data["nombreC"],
             $data["numeroC"],
             $data["area"]
@@ -47,10 +48,11 @@ class Externo_model extends CI_Model
 
     public function enviarFiprotur($data, $descripcion)
     {
-        $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
             $data["justificacion"],
+            $data["estatus"],
             $data["nombreC"],
             $data["numeroC"],
             $data["reunion"],
@@ -115,6 +117,7 @@ class Externo_model extends CI_Model
             $obj["nombre_contacto"] = $result->nombre_contacto;
             $obj["numero_contacto"] = $result->numero_contacto;
             $obj["idArea"]          = $result->idArea;
+            $obj["idServicio"]      = $result->idServicio;
             $obj["descripcion"]     = $query->result();
         }
 
@@ -135,6 +138,13 @@ class Externo_model extends CI_Model
         if ($query->num_rows() > 0) {
             $obj["resultado"] = true;
             $obj["data"] = $query->result();
+
+            mysqli_next_result($this->db->conn_id);
+
+            $query_2 = $this->db->query("CALL cargar_cuentas(?)", $id_externo);
+
+            if($query_2->num_rows >= 0)
+                $obj["cuentas"] = $query_2->result();
         } else {
             $obj["resultado"] = false;
         }
@@ -226,11 +236,49 @@ class Externo_model extends CI_Model
 
     public function reEnviar($data, $descripcion)
     {
-        $query = $this->db->query("CALL update_externo(?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL update_externo(?, ?, ?, ?, ?, ?, ?)", array(
             $data["folio"],
             $data["area"],
             $data["presupuesto"],
             $data["justificacion"],
+            $data["estatus"],
+            $data["nombreC"],
+            $data["numeroC"]
+        ));
+
+        if ($this->db->affected_rows() >= 0) {
+            foreach ($descripcion as $desc) {
+                $this->db->query("CALL update_descripcion_externo(?, ?)", array(
+                    $desc["id"],
+                    $desc["desc"]
+                ));
+            }
+
+            if ($this->db->affected_rows() >= 0) {
+                $obj["resultado"] = true;
+                $obj["mensaje"] = "Se ha reenviado el requerimiento";
+            } 
+            else {
+                $obj["result"] = false;
+                $obj["mensaje"] = "Error al ejecutar el query 2";
+            }
+        } else {
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Error al ejecutar el query 1";
+        }
+
+        return $obj;
+    }
+
+    public function reEnviarFiprotur($data, $descripcion)
+    {
+        $query = $this->db->query("CALL update_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
+            $data["folio"],
+            $data["area"],
+            $data["proyecto"],
+            $data["presupuesto"],
+            $data["justificacion"],
+            $data["estatus"],
             $data["nombreC"],
             $data["numeroC"]
         ));

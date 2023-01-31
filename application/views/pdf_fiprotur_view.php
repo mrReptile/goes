@@ -57,7 +57,7 @@ foreach ($obj as $desc) {
 ///////contacto
 $pdf->SetFont('Arial', '', 9);
 $pdf->Ln(5);
-$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);/////fin contacto
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding('Contacto: ' . $obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);/////fin contacto
 
 ///////Empieza tabla de justificacion
 //cabecera
@@ -72,14 +72,35 @@ $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), 
 $pdf->Cell(185, 6,);
 //////Termina tabla de justificacion
 
+
+/////////empieza la tabla de cuentas
+$pdf->Ln(5);
+$pdf->SetFont('Arial', '', 11);
+// Header
+$pdf->Cell(25, 8, mb_convert_encoding("Monto", 'ISO-8859-1', 'UTF-8'), 1, 0, 'L', 1);
+$pdf->Cell(160, 8, mb_convert_encoding("Cuenta", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
+
+$pdf->SetFont('Arial', '', 9);
+
+// Column widths
+$w = array(30, 160);
+
+// Data
+foreach ($cuentas as $cuenta) {
+        $width = 100;
+        $line_height = 6;
+
+        $pdf->Cell(25, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->monto, 'windows-1252', 'UTF-8'), 1, 0, 'L', 0);
+        $pdf->MultiCell($w[1], (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'J', 0);
+        
+}
+////////Termina tabla de cuentas
+
+
 $pdf->SetFont('Arial', '', 9);
 $pdf->Ln(5);
 $pdf->Cell(185, 7, 'Lo anterior alineado al Plan Estatal de Desarrollo 2021-2027', 0, 1);
 $pdf->Cell(185, 7, 'Proyecto: ' . mb_convert_encoding($obj[0]->nombre_proyecto, 'ISO-8859-1', 'UTF-8') );
-
-$pdf->SetFont('Arial', '', 9);
-$pdf->Ln(10);
-$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 8);

@@ -44,12 +44,17 @@ class Requerimiento_Externo extends CI_Controller
         $numeroC = $this->input->post("numeroC");
         $presupuestoInt = intval($presupuesto);
         $area = $this->input->post("area");
+        $estatus = 'RECIBIDO';
+
+        if($area == 4)
+            $estatus = 'REVISADO';
 
         if ($this->form_validation->run() && $_SESSION["geq_desc"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
                 'justificacion' => $justificacion,
+                'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
                 'area'          => $area
@@ -89,12 +94,17 @@ class Requerimiento_Externo extends CI_Controller
         $reunion = $this->input->post("reunion");
         $proyecto = $this->input->post("proyecto");
         $area = $this->input->post("area");
+        $estatus = 'RECIBIDO';
+
+        if($area == 4)
+            $estatus = 'REVISADO';
 
         if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuesto,                
                 'justificacion' => $justificacion,
+                'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
                 'reunion'       => $reunion,

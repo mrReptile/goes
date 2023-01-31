@@ -30,7 +30,7 @@ class Login_model extends CI_Model
             }
         } 
         else {
-            $obj["mensaje"] = "Correo o contrasena incorrecta";
+            $obj["mensaje"] = "Correo o contraseña incorrecta";
             $obj["login"] = false;
         }
 

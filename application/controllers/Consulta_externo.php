@@ -49,8 +49,8 @@ class Consulta_externo extends CI_Controller
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
             if ($obj["resultado"]) {
-
                 $data["obj"] = $obj["data"];
+                $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_fiprotur_view", $data);
             } else {
                 // se guarda dentro de un arreglo para que llegue igual.
@@ -67,11 +67,11 @@ class Consulta_externo extends CI_Controller
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
             if ($obj["resultado"]) {
-
                 $data["obj"] = $obj["data"];
+                $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_geq_view", $data);
             } else {
-                // se guarda dentro de un arreglo para que llegue igual.
+                
                 redirect("errors");
             }
         } else {
@@ -98,24 +98,11 @@ class Consulta_externo extends CI_Controller
         $this->output->set_output(json_encode($obj));
     }
 
-    // public function prueba(){
-    //     foreach ($_POST as $key => $value) {
-    //         if(is_numeric($key)){
-
-    //             $data[$key] = array(
-    //                 $key => $value
-    //             );             
-
-    //         }
-    //     }
-    //     var_dump($data);
-    // }
-
     public function reenviar()
     {
 
         //esta funcion se hace para que se puedan obtener los campos de la tabla
-        //ya que son los unicos que se manejan con id de numero
+        //ya que son los unicos que se manejan con id numerico
         foreach ($_POST as $key => $value) {
             if (is_numeric($key)) {
                 if (!isset($value) || trim($value) == '') {
@@ -142,6 +129,10 @@ class Consulta_externo extends CI_Controller
         $justificacion = $this->input->post("jus_editar");
         $nombreC = $this->input->post("nombreC_editar");
         $numeroC = $this->input->post("numeroC_editar");
+        $estatus = 'RECIBIDO';
+
+        if($area == 4)
+            $estatus = 'REVISADO';
 
         if ($this->form_validation->run()) {
 
@@ -150,11 +141,76 @@ class Consulta_externo extends CI_Controller
                 'area'          => $area,
                 'presupuesto'   => $presupuesto,
                 'justificacion' => $justificacion,
+                'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC
             );
 
             $obj = $this->Externo_model->reEnviar($data, $descripcion);
+
+            if ($obj["resultado"]) {
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            } else {
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+        } else {
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, verifique los campos");
+        }
+
+        redirect('consulta_externo');
+    }
+
+    public function reenviar_fiprotur()
+    {
+        //esta funcion se hace para que se puedan obtener los campos de la tabla
+        //ya que son los unicos que se manejan con id numerico
+        foreach ($_POST as $key => $value) {
+            if (is_numeric($key)) {
+                if (!isset($value) || trim($value) == '') {
+                    $descripcion[$key] = "Sin descripción";
+                } else {
+                    $descripcion[$key] = array(
+                        "id" => $key,
+                        "desc" => $value
+                    );
+                }
+            }
+        }
+
+        $this->form_validation->set_rules('folio_fiprotur', 'folio_fiprotur', 'required|numeric');
+        $this->form_validation->set_rules('area_fiprotur', 'area_fiprotur', 'required|numeric');
+        $this->form_validation->set_rules('proyectos', 'proyectos', 'required|numeric');
+        $this->form_validation->set_rules('pres_editar_fiprotur', 'pres_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('jus_editar_fiprotur', 'jus_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('nombreC_editar_fiprotur', 'nombreC_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('numeroC_editar_fiprotur', 'numeroC_editar_fiprotur', 'required');
+
+        $folio = $this->input->post("folio_fiprotur");
+        $area = $this->input->post("area_fiprotur");
+        $proyecto = $this->input->post("proyectos");
+        $presupuesto = $this->input->post("pres_editar_fiprotur");
+        $justificacion = $this->input->post("jus_editar_fiprotur");
+        $nombreC = $this->input->post("nombreC_editar_fiprotur");
+        $numeroC = $this->input->post("numeroC_editar_fiprotur");
+        $estatus = 'RECIBIDO';
+
+        if($area == 4)
+            $estatus = 'REVISADO';
+
+        if ($this->form_validation->run()) {
+
+            $data = array(
+                'folio'         => $folio,
+                'area'          => $area,
+                'proyecto'      => $proyecto,
+                'presupuesto'   => $presupuesto,
+                'justificacion' => $justificacion,
+                'estatus'       => $estatus,
+                'nombreC'       => $nombreC,
+                'numeroC'       => $numeroC
+            );
+
+            $obj = $this->Externo_model->reEnviarFiprotur($data, $descripcion);
 
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);

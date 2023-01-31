@@ -30,7 +30,7 @@ $pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos
 $pdf->Ln(10);
 
-/////////empieza la tabla de productos
+/////////empieza la tabla de descripciones
 $pdf->SetFont('Arial', '', 11);
 // Header
 $pdf->Cell(185, 8, mb_convert_encoding("Descripción", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
@@ -54,12 +54,12 @@ foreach ($obj as $prod) {
 ///////contacto
 $pdf->SetFont('Arial', '', 9);
 $pdf->Ln(5);
-$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
+$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding('Contacto: ' . $obj[0]->nombre_contacto . ' | ' . $obj[0]->numero_contacto, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 /////fin contacto
 
 //cabecera
 $pdf->SetFont('Arial', '', 11);
-$pdf->Ln(20);
+$pdf->Ln(10);
 $pdf->Cell(185, 7, mb_convert_encoding("JUSTIFICACIÓN", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 $width = $w[1];
 $line_height = 6;
@@ -69,19 +69,40 @@ $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), 
 $pdf->Cell(185, 6,'', 0, 1);
 //////Termina tabla de justificacion
 
+
+/////////empieza la tabla de cuentas
+$pdf->Ln(5);
+$pdf->SetFont('Arial', '', 11);
+// Header
+$pdf->Cell(25, 8, mb_convert_encoding("Monto", 'ISO-8859-1', 'UTF-8'), 1, 0, 'L', 1);
+$pdf->Cell(160, 8, mb_convert_encoding("Cuenta", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
+
+$pdf->SetFont('Arial', '', 9);
+
+// Column widths
+$w = array(30, 160);
+
+// Data
+foreach ($cuentas as $cuenta) {
+        $width = 100;
+        $line_height = 6;
+
+        $pdf->Cell(25, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->monto, 'windows-1252', 'UTF-8'), 1, 0, 'L', 0);
+        $pdf->MultiCell($w[1], (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'J', 0);
+        
+}
+////////Termina tabla de cuentas
+
+
 //cabecera
 $pdf->SetFont('Arial', '', 8);
 $pdf->Ln(10);
 $pdf->Cell(92, 7, mb_convert_encoding(($obj[0]->direccion), 'windows-1252', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Cell(92, 7, mb_convert_encoding("Jefe de unidad de apoyo administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-
-$pdf->SetFont('Arial', '', 9);
-$pdf->Ln(50);
-$pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding("Unidad de apoyo administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 6);
-$pdf->Ln(5);
+$pdf->Ln(40);
 $pdf->Cell(92, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 $pdf->Ln(5);
 $pdf->Cell(92, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);

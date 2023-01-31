@@ -29,7 +29,7 @@ function cargar_datos(){
         success : function(obj){
             tabla.clear().draw();
             $.each(obj, function(i, elemento){
-                if(elemento.estatus == 'RECIBIDO' && elemento.idArea != 4){
+                if(elemento.estatus == 'RECIBIDO'){
                     tabla.row.add([
                         elemento.idExterno,
                         elemento.solicitante,
@@ -41,7 +41,7 @@ function cargar_datos(){
                     .draw()
                     .node();
                 }
-                else if(elemento.estatus == 'REVISADO' || elemento.idArea == 4 && elemento.estatus == 'RECIBIDO'){
+                else if(elemento.estatus == 'REVISADO' ){
                     tabla.row.add([
                         elemento.idExterno,
                         elemento.solicitante,
