@@ -35,7 +35,7 @@
                         <th>Fecha de recibido</th>
                         <th>Estatus</th>
                         <th>Ver detalles</th>
-                        <th>Editar</th>
+                        <th>Editar y reenviar</th>
                     </tr>
                 </thead>
             </table>
@@ -80,12 +80,12 @@
     <!-- fin modal de detalle -->
 
     <!-- modal para editar -->
-    <div id="editar_modal" class="modal fade" role="dialog">
+    <div id="editar_modal_geq" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
-            <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>" method="post" role="form">
+            <form id="form_editar_geq" name="form_editar_geq" action="<?= base_url(); ?>consulta_externo/reenviar" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4>Guardar requerimiento</h4>
+                        <h4>Editar requerimiento</h4>
                     </div>
 
                     <div class="modal-body">
@@ -97,19 +97,63 @@
                                 </strong>
                             </div>
                         </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-4">
+                                <label>Area responsable:</label>
+                                <select id="area" name="area" class="form-control" required>
+                                    <option value="" disabled selected>--Seleccione una opción--</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col-sm-12">
+                                <table id="tabla_editar">
+                                    <thead>
+                                        <tr>
+                                            <th>Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-4">
+                                <label>Presupuesto:</label>
+                                <div class="input-group">
+                                    <div class="input-group-addon">
+                                        $
+                                    </div>
+                                    <input id="pres_editar" name="pres_editar" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="row inputs">
                             <div class="col col-md-12">
-                                <h4>Solicita:</h4>
-                                <strong>
-                                    <h4 id="solicita_rechazo"></h4>
-                                </strong>
+                            <label>Justificación:</label>
+                            <textarea class="form-control modal-text" name="jus_editar" id="jus_editar" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row inputs">
+                            <div class="col col-md-6">
+                                <label>Nombre del contacto:</label>
+                                <input id="nombreC_editar" name="nombreC_editar" class="form-control" type="text" required>
+                            </div>
+                            <div class="col col-md-6">
+                                <label>Número o correo del contacto:</label>
+                                <input id="numeroC_editar" name="numeroC_editar" class="form-control" type="text" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
-                        <button id="folio" name="folio" class="btn btn-warning" type="submit" value=""> Rechazar </button>
+                        <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+                        <button id="folio" name="folio" class="btn btn-success" type="submit" value=""> Reenviar </button>
                     </div>
                 </div>
             </form>

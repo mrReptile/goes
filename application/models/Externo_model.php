@@ -1,10 +1,12 @@
 <?php
 
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-class Externo_model extends CI_Model{
+class Externo_model extends CI_Model
+{
 
-    public function enviarGeq($data, $descripcion){
+    public function enviarGeq($data, $descripcion)
+    {
         $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
@@ -14,8 +16,8 @@ class Externo_model extends CI_Model{
             $data["area"]
         ));
 
-        if($this->db->affected_rows() > 0){
-            mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
+        if ($this->db->affected_rows() > 0) {
+            mysqli_next_result($this->db->conn_id); // checar si se puede corregir esto 
 
             $result = $query->row();
             $idExterno = $result->idExterno; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
@@ -35,9 +37,7 @@ class Externo_model extends CI_Model{
                 $obj["resultado"] = false;
                 $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 2";
             }
-            
-        }
-        else{
+        } else {
             $obj["resultado"] = true;
             $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 1";
         }
@@ -45,7 +45,8 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function enviarFiprotur($data, $descripcion){
+    public function enviarFiprotur($data, $descripcion)
+    {
         $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
@@ -57,8 +58,8 @@ class Externo_model extends CI_Model{
             $data["area"]
         ));
 
-        if($this->db->affected_rows() > 0){
-            mysqli_next_result($this->db->conn_id);// checar si se puede corregir esto 
+        if ($this->db->affected_rows() > 0) {
+            mysqli_next_result($this->db->conn_id); // checar si se puede corregir esto 
 
             $result = $query->row();
             $idExterno = $result->idExterno; // con esta linea se obtiene lo retornado que es el ultimo id que inserta en el momento
@@ -78,9 +79,7 @@ class Externo_model extends CI_Model{
                 $obj["resultado"] = false;
                 $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 2";
             }
-            
-        }
-        else{
+        } else {
             $obj["resultado"] = true;
             $obj["mensaje"] = "Ha ocurrido un error al ejecutar el query 1";
         }
@@ -88,16 +87,18 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function cargarDatos($idEmpleado){
+    public function cargarDatos($idEmpleado)
+    {
         $query = $this->db->query("CALL externo_persona(?)", $idEmpleado);
 
         return $query->result();
     }
 
-    public function cargarDetalle($folio){
+    public function cargarDetalle($folio)
+    {
         $query = $this->db->query("CALL cargar_detalle_externo(?)", $folio);
 
-        if($query->num_rows() > 0){
+        if ($query->num_rows() > 0) {
             $result = $query->row();
 
             $obj["mensaje"]         = "Consulta correcta";
@@ -110,41 +111,47 @@ class Externo_model extends CI_Model{
             $obj["fecha_aprobado"]  = $result->fecha_aprobado;
             $obj["estatus"]         = $result->estatus;
             $obj["nombre_empleado"] = $result->nombre_empleado;
-            $obj["tipo"]            = $result->tipo;  
+            $obj["tipo"]            = $result->tipo;
+            $obj["nombre_contacto"] = $result->nombre_contacto;
+            $obj["numero_contacto"] = $result->numero_contacto;
+            $obj["idArea"]          = $result->idArea;
+            $obj["descripcion"]     = $query->result();
         }
 
         return $obj;
     }
 
-    public function cargarProyectos(){
+    public function cargarProyectos()
+    {
         $query = $this->db->query("CALL ver_catalogo_fiprotur()");
 
         return $query->result();
     }
 
-    public function verDetallePdf($id_externo){
+    public function verDetallePdf($id_externo)
+    {
         $query = $this->db->query("CALL cargar_detalle_externo(?)", $id_externo);
 
-        if($query->num_rows() > 0){
+        if ($query->num_rows() > 0) {
             $obj["resultado"] = true;
             $obj["data"] = $query->result();
-        }
-        else{
+        } else {
             $obj["resultado"] = false;
-            
         }
 
         return $obj;
     }
 
-    public function cargarAreas(){
+    public function cargarAreas()
+    {
         $query = $this->db->query("CALL ver_areas()");
 
         return $query->result();
     }
 
-    public function consultaArea($idArea){
-        if($idArea == 4)
+    public function consultaArea($idArea)
+    {
+        if ($idArea == 4)
             $query = $this->db->query("CALL consulta_area_revisado()");
         else
             $query = $this->db->query("CALL consulta_area(?)", $idArea);
@@ -152,14 +159,14 @@ class Externo_model extends CI_Model{
         return $query->result();
     }
 
-    public function rechazarExterno($folio, $obs){
+    public function rechazarExterno($folio, $obs)
+    {
         $query = $this->db->query("CALL rechazar_externo(?, ?)", array($folio, $obs));
 
-        if($this->db->affected_rows() > 0){
+        if ($this->db->affected_rows() > 0) {
             $obj["resultado"] = true;
             $obj["mensaje"] = "Se ha rechazado el requerimiento";
-        }
-        else{
+        } else {
             $obj["resultado"] = false;
             $obj["mensaje"] = "No se ha rechazado el requerimiento";
         }
@@ -167,14 +174,14 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function revisarExterno($folio){
+    public function revisarExterno($folio)
+    {
         $query = $this->db->query("CALL revisar_externo(?)", $folio);
 
-        if($this->db->affected_rows() > 0){
+        if ($this->db->affected_rows() > 0) {
             $obj["mensaje"] = "Se ha revisado el requerimiento";
             $obj["resultado"] = true;
-        }
-        else{
+        } else {
             $obj["mensaje"] = "Error al revisar el requerimiento";
             $obj["resultado"] = false;
         }
@@ -182,28 +189,27 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function aprobarExterno($folio, $cuentas){
+    public function aprobarExterno($folio, $cuentas)
+    {
         $query = $this->db->query("CALL aprobar_externo(?)", $folio);
 
-        if($this->db->affected_rows() > 0){
-            foreach($cuentas as $cuenta){
+        if ($this->db->affected_rows() > 0) {
+            foreach ($cuentas as $cuenta) {
                 $this->db->query("CALL aprobar_cuentas(?, ?, ?)", array(
                     $folio,
                     $cuenta["cuenta"],
                     $cuenta["monto"]
                 ));
 
-                if($this->db->affected_rows() > 0){
+                if ($this->db->affected_rows() > 0) {
                     $obj["mensaje"] = "Se ha aprobado el requerimiento";
                     $obj["resultado"] = true;
-                }
-                else{
+                } else {
                     $obj["mensaje"] = "Error al agregar las cuentas";
                     $obj["resultado"] = false;
                 }
             }
-        }
-        else{
+        } else {
             $obj["resultado"] = false;
             $obj["mensaje"] = "Error al aprobar el requerimiento";
         }
@@ -211,10 +217,45 @@ class Externo_model extends CI_Model{
         return $obj;
     }
 
-    public function cargarRechazado($idEmpleado){
+    public function cargarRechazado($idEmpleado)
+    {
         $query = $this->db->query("CALL externo_persona_rechazado(?)", $idEmpleado);
 
         return $query->result();
     }
 
+    public function reEnviar($data, $descripcion)
+    {
+        $query = $this->db->query("CALL update_externo(?, ?, ?, ?, ?, ?)", array(
+            $data["folio"],
+            $data["area"],
+            $data["presupuesto"],
+            $data["justificacion"],
+            $data["nombreC"],
+            $data["numeroC"]
+        ));
+
+        if ($this->db->affected_rows() >= 0) {
+            foreach ($descripcion as $desc) {
+                $this->db->query("CALL update_descripcion_externo(?, ?)", array(
+                    $desc["id"],
+                    $desc["desc"]
+                ));
+            }
+
+            if ($this->db->affected_rows() >= 0) {
+                $obj["resultado"] = true;
+                $obj["mensaje"] = "Se ha reenviado el requerimiento";
+            } 
+            else {
+                $obj["result"] = false;
+                $obj["mensaje"] = "Error al ejecutar el query 2";
+            }
+        } else {
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Error al ejecutar el query 1";
+        }
+
+        return $obj;
+    }
 }
