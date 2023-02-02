@@ -38,7 +38,7 @@
                             <div class="panel-heading">
                                 Registro
                             </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>Requerimiento_externo/enviar_fiprotur" method="post" enctype="multipart/form-data">
+                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>admin/externo_admin/enviar_fiprotur" method="post" enctype="multipart/form-data">
                                 <div class="panel-body">
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Empleado: </label>

@@ -43,7 +43,7 @@ function cargar_datos() {
 								')"><i class="fa fa-check"></i></button>',
 							'<button class="btn btn-danger" data-toggle="modal" data-target="#rechazar_modal" onclick="detalle_rechazar(' +
 								elemento.idExterno +
-								')"><i class="fa fa-x"></i></button>',
+								')"><i class="fa fa-x"></i></button>'
 						])
 						.draw()
 						.node();

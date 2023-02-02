@@ -32,12 +32,13 @@
             <!-- panel de registro de inventario -->
             <div class="container form-agregar">
                 <div class="row">
+
                     <div class="col-md-12">
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 Registro
                             </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>Requerimiento_externo/enviar_geq" method="post" enctype="multipart/form-data">
+                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>admin/externo_admin/enviar_geq" method="post" enctype="multipart/form-data">
                                 <div class="panel-body">
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Dirección: </label>
@@ -79,7 +80,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    
+
                                                 </tbody>
                                             </table>
                                         </div>
@@ -122,6 +123,7 @@
                                             <input id="numeroC" name="numeroC" type="text" class="form-control" required />
                                         </div>
                                     </div>
+
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">Archivo (opcional): </label>
                                         <div class="col-sm-6">
@@ -132,6 +134,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="panel-footer">
                                     <div class="form-group">
                                         <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Enviar </button>
@@ -142,6 +145,7 @@
                     </div>
                 </div>
             </div>
+            <!-- fin de panel -->
         </div>
         <!-- fin de area de trabajo -->
         </div>

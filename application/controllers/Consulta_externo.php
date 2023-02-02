@@ -52,8 +52,8 @@ class Consulta_externo extends CI_Controller
                 $data["obj"] = $obj["data"];
                 $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_fiprotur_view", $data);
-            } else {
-                // se guarda dentro de un arreglo para que llegue igual.
+            } 
+            else {
                 redirect("errors");
             }
         } else {
@@ -66,12 +66,12 @@ class Consulta_externo extends CI_Controller
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if ($obj["resultado"]) {
+            if ($obj["resultado"]){
                 $data["obj"] = $obj["data"];
                 $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_geq_view", $data);
-            } else {
-                
+            } 
+            else {
                 redirect("errors");
             }
         } else {

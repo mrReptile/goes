@@ -26,7 +26,8 @@ class externo_admin extends CI_Controller{
         $this->load->view('admin/fiprotur_admin_view');
     }
 
-    public function enviar_geq(){
+    public function enviar_geq()
+    {
         $this->form_validation->set_rules("pres", "pres", "required");
         $this->form_validation->set_rules("jus", "jus", "required");
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
@@ -40,15 +41,43 @@ class externo_admin extends CI_Controller{
         $numeroC = $this->input->post("numeroC");
         $presupuestoInt = intval($presupuesto);
         $area = $this->input->post("area");
+        $file_name = 'NA';
+        $estatus = 'RECIBIDO';
+        $validacion_archivo = true;
 
-        if ($this->form_validation->run() && $_SESSION["geq_desc"]) {
+        if ($area == 4)
+            $estatus = 'REVISADO';
+
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
                 'justificacion' => $justificacion,
+                'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
-                'area'          => $area
+                'area'          => $area,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->enviarGeq($data, $_SESSION["geq_desc"]);
@@ -56,18 +85,19 @@ class externo_admin extends CI_Controller{
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", "Se ha enviado el requerimiento por GEQ");
                 unset($_SESSION["geq_desc"]);
-                redirect('admin/Consulta_externo_admin');
+                redirect('admin/consulta_externo_admin');
             } else {
-                $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
-                redirect('admin/Consulta_externo_admin');
+                $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error al enviar el requerimiento");
+                redirect('admin/consulta_externo_admin');
             }
         } else {
-            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos");
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos con los formatos correctos.");
             redirect('admin/externo_admin');
         }
     }
 
-    public function enviar_fiprotur(){
+    public function enviar_fiprotur()
+    {
         $this->form_validation->set_rules("pres", "pres", "required|numeric");
         $this->form_validation->set_rules("jus", "jus", "required");
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
@@ -84,17 +114,44 @@ class externo_admin extends CI_Controller{
         $reunion = $this->input->post("reunion");
         $proyecto = $this->input->post("proyecto");
         $area = $this->input->post("area");
+        $file_name = 'NA';
+        $estatus = 'RECIBIDO';
+        $validacion_archivo = true;
 
-        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
+        if ($area == 4)
+            $estatus = 'REVISADO';
+
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"] && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
-                'presupuesto'   => $presupuesto,                
+                'presupuesto'   => $presupuesto,
                 'justificacion' => $justificacion,
+                'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
                 'reunion'       => $reunion,
                 'proyecto'      => $proyecto,
-                'area'          => $area
+                'area'          => $area,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->enviarFiprotur($data, $_SESSION["fiprotur_desc"]);
@@ -102,13 +159,14 @@ class externo_admin extends CI_Controller{
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
                 unset($_SESSION["fiprotur_desc"]);
-                redirect('admin/Consulta_externo_admin');
+                redirect('admin/consulta_externo_admin');
             } else {
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
-                redirect('admin/Consulta_externo_admin');
+                redirect('admin/consulta_externo_admin');
             }
         } else {
-            redirect('admin/externo_admin');
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos con los formatos correctos.");
+            redirect('admin/externo_admin/fiprotur');
         }
     }
 

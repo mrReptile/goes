@@ -39,17 +39,17 @@ class consulta_externo_admin extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function pdf_fiprotur($id_externo = null){
+    public function pdf_fiprotur($id_externo = null)
+    {
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if ($obj["resultado"]){
-
+            if ($obj["resultado"]) {
                 $data["obj"] = $obj["data"];
+                $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_fiprotur_view", $data);
             }
-            else{
-                // se guarda dentro de un arreglo para que llegue igual.
+            else {
                 redirect("errors");
             }
         } else {
@@ -57,17 +57,17 @@ class consulta_externo_admin extends CI_Controller{
         }
     }
 
-    public function pdf_geq($id_externo = null){
+    public function pdf_geq($id_externo = null)
+    {
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
             if ($obj["resultado"]){
-
                 $data["obj"] = $obj["data"];
+                $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_geq_view", $data);
             }
-            else{
-                // se guarda dentro de un arreglo para que llegue igual.
+            else {
                 redirect("errors");
             }
         } else {
@@ -84,6 +84,25 @@ class consulta_externo_admin extends CI_Controller{
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
+    }
+
+    public function rechazar_externo()
+    {
+        $folio = $this->input->post("folio");
+        $obs = $this->input->post("obs");
+
+        if (!isset($obs) || trim($obs) == '') {
+            $this->session->set_flashdata("mensaje_error", "Error al rechazar, se debe agregar una observación");
+        } else {
+            $obj = $this->Externo_model->rechazarExterno($folio, $obs);
+
+            if ($obj["resultado"])
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            else
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        redirect('admin/consulta_externo_admin/externo_area');
     }
 
     public function revisar(){

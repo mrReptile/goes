@@ -46,13 +46,14 @@ class Requerimiento_Externo extends CI_Controller
         $area = $this->input->post("area");
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
+        $validacion_archivo = true;
 
         if ($area == 4)
             $estatus = 'REVISADO';
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
             'overwrite' => TRUE,
             'max_size' => "10240000",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -61,11 +62,9 @@ class Requerimiento_Externo extends CI_Controller
         $this->load->library('upload', $config);
 
         if ($_FILES['archivo']['error'] !== 4) {
-
             if ($this->upload->do_upload('archivo')) {
                 $upload_data = $this->upload->data();
                 $file_name = $upload_data['file_name'];
-                $validacion_archivo = true;
             } else {
                 $validacion_archivo = false;
             }
@@ -119,6 +118,7 @@ class Requerimiento_Externo extends CI_Controller
         $area = $this->input->post("area");
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
+        $validacion_archivo = true;
 
         if ($area == 4)
             $estatus = 'REVISADO';
@@ -138,12 +138,11 @@ class Requerimiento_Externo extends CI_Controller
                 $upload_data = $this->upload->data();
                 $file_name = $upload_data['file_name'];
             } else {
-                $this->session->set_flashdata("mensaje_error", "El archivo no esta en el formato correcto.");
-                $this->load->view('sistema/agregar_sistema_view');
+                $validacion_archivo = false;
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
+        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"] && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuesto,
