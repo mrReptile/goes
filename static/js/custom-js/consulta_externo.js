@@ -44,6 +44,7 @@ function cargar_detalle(folio){
         datatype : "json",
         data     : { folio : folio },
         success  : function(obj){
+            console.log(obj);
             document.getElementById("folio").innerHTML = obj.idExterno;
             document.getElementById("pres").innerHTML = obj.presupuesto;
 
@@ -52,6 +53,16 @@ function cargar_detalle(folio){
                 document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_fiprotur/" + obj.idExterno;
             else
                 document.getElementById("btn-pdf").href = base_url + "consulta_externo/pdf_geq/" + obj.idExterno;
+
+            if(obj.archivo !== 'NA'){
+                $("#btn_archivo").removeAttr("disabled", "disabled");
+                document.getElementById("btn_archivo").href = base_url + "static/documentos/" + obj.archivo;
+            }
+            else{
+                $("#btn_archivo").attr("disabled", "disabled");
+                document.getElementById("btn_archivo").href = '';
+            }
+            
         }
     });
 }

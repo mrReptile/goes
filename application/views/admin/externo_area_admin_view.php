@@ -57,6 +57,9 @@
                         <div class="col col-md-12">
                             <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
                         </div>
+                        <div class="col col-md-12">
+                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
+                        </div>
                     </div>
 
                     <div class="modal-footer">

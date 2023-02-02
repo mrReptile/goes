@@ -97,3 +97,13 @@ function llenar_areas(item, index){
       }
     });
   }
+
+  function borrar_archivo(){
+
+    if(document.getElementById("archivo").value != ""){
+      document.getElementById("archivo").value = "";
+      alertify.success("Se ha eliminado el archivo");
+    }
+    else
+      alertify.error("No hay archivo para borrar");
+  }

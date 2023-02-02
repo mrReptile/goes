@@ -85,22 +85,12 @@ $(document).ready(function(){
     });
   }
 
-  //en funcion unicamente del input de presupuesto
-  function updateTextView(_obj){
-    var num = getNumber(_obj.val());
-    if(num==0){
-      _obj.val('');
-    }else{
-      _obj.val(num.toLocaleString());
+  function borrar_archivo(){
+
+    if(document.getElementById("archivo").value != ""){
+      document.getElementById("archivo").value = "";
+      alertify.success("Se ha eliminado el archivo");
     }
-  }
-  function getNumber(_str){
-    var arr = _str.split('');
-    var out = new Array();
-    for(var cnt=0;cnt<arr.length;cnt++){
-      if(isNaN(arr[cnt])==false){
-        out.push(arr[cnt]);
-      }
-    }
-    return Number(out.join(''));
+    else
+      alertify.error("No hay archivo para borrar");
   }

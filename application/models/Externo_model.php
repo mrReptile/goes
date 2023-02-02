@@ -7,14 +7,15 @@ class Externo_model extends CI_Model
 
     public function enviarGeq($data, $descripcion)
     {
-        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_externo_geq(?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
             $data["justificacion"],
             $data["estatus"],
             $data["nombreC"],
             $data["numeroC"],
-            $data["area"]
+            $data["area"],
+            $data["archivo"]
         ));
 
         if ($this->db->affected_rows() > 0) {
@@ -48,7 +49,7 @@ class Externo_model extends CI_Model
 
     public function enviarFiprotur($data, $descripcion)
     {
-        $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["id_empleado"],
             $data["presupuesto"],
             $data["justificacion"],
@@ -57,7 +58,8 @@ class Externo_model extends CI_Model
             $data["numeroC"],
             $data["reunion"],
             $data["proyecto"],
-            $data["area"]
+            $data["area"],
+            $data["archivo"]
         ));
 
         if ($this->db->affected_rows() > 0) {
@@ -118,6 +120,7 @@ class Externo_model extends CI_Model
             $obj["numero_contacto"] = $result->numero_contacto;
             $obj["idArea"]          = $result->idArea;
             $obj["idServicio"]      = $result->idServicio;
+            $obj["archivo"]         = $result->archivo;
             $obj["descripcion"]     = $query->result();
         }
 

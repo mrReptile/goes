@@ -80,7 +80,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    
+
                                                 </tbody>
                                             </table>
                                         </div>
@@ -121,6 +121,16 @@
                                         <label class="col-sm-2 control-label">Número o correo del contacto: </label>
                                         <div class="col-sm-4">
                                             <input id="numeroC" name="numeroC" type="text" class="form-control" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Archivo (opcional): </label>
+                                        <div class="col-sm-6">
+                                            <input name="archivo" id="archivo" type="file" class="form-control"/>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" class="btn btn-danger" onclick="borrar_archivo()"><i class="fa fa-trash"></i></button>                                            
                                         </div>
                                     </div>
                                 </div>

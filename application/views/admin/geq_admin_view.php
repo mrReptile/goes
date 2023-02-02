@@ -32,7 +32,6 @@
             <!-- panel de registro de inventario -->
             <div class="container form-agregar">
                 <div class="row">
-
                     <div class="col-md-12">
                         <div class="panel panel-default">
                             <div class="panel-heading">
@@ -123,8 +122,16 @@
                                             <input id="numeroC" name="numeroC" type="text" class="form-control" required />
                                         </div>
                                     </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Archivo (opcional): </label>
+                                        <div class="col-sm-6">
+                                            <input name="archivo" id="archivo" type="file" class="form-control"/>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" class="btn btn-danger" onclick="borrar_archivo()"><i class="fa fa-trash"></i></button>                                            
+                                        </div>
+                                    </div>
                                 </div>
-
                                 <div class="panel-footer">
                                     <div class="form-group">
                                         <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Enviar </button>

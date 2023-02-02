@@ -211,3 +211,18 @@ tr:nth-child(even)
   z-index: 1;
 }
 
+/* estilos para el mensaje de succes y error de alerify */
+.alertify-notifier .ajs-message.ajs-success{
+  font-size: medium;
+  font-weight: 100;
+  background: rgba(76, 171, 51) !important;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0,5) !important;
+  border-radius: 1em;
+}
+
+.alertify-notifier .ajs-message.ajs-error{
+  font-size: medium;
+  font-weight: 100;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0,5) !important;
+  border-radius: 1em;
+}

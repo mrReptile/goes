@@ -44,12 +44,34 @@ class Requerimiento_Externo extends CI_Controller
         $numeroC = $this->input->post("numeroC");
         $presupuestoInt = intval($presupuesto);
         $area = $this->input->post("area");
+        $file_name = 'NA';
         $estatus = 'RECIBIDO';
 
-        if($area == 4)
+        if ($area == 4)
             $estatus = 'REVISADO';
 
-        if ($this->form_validation->run() && $_SESSION["geq_desc"]) {
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+                $validacion_archivo = true;
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
@@ -57,7 +79,8 @@ class Requerimiento_Externo extends CI_Controller
                 'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
-                'area'          => $area
+                'area'          => $area,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->enviarGeq($data, $_SESSION["geq_desc"]);
@@ -71,7 +94,7 @@ class Requerimiento_Externo extends CI_Controller
                 redirect('consulta_externo');
             }
         } else {
-            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos");
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos con los formatos correctos.");
             redirect('requerimiento_externo');
         }
     }
@@ -94,22 +117,44 @@ class Requerimiento_Externo extends CI_Controller
         $reunion = $this->input->post("reunion");
         $proyecto = $this->input->post("proyecto");
         $area = $this->input->post("area");
+        $file_name = 'NA';
         $estatus = 'RECIBIDO';
 
-        if($area == 4)
+        if ($area == 4)
             $estatus = 'REVISADO';
+
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $this->session->set_flashdata("mensaje_error", "El archivo no esta en el formato correcto.");
+                $this->load->view('sistema/agregar_sistema_view');
+            }
+        }
 
         if ($this->form_validation->run() && $_SESSION["fiprotur_desc"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
-                'presupuesto'   => $presupuesto,                
+                'presupuesto'   => $presupuesto,
                 'justificacion' => $justificacion,
                 'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
                 'numeroC'       => $numeroC,
                 'reunion'       => $reunion,
                 'proyecto'      => $proyecto,
-                'area'          => $area
+                'area'          => $area,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->enviarFiprotur($data, $_SESSION["fiprotur_desc"]);
@@ -177,7 +222,8 @@ class Requerimiento_Externo extends CI_Controller
         }
     }
 
-    public function eliminar_geq(){
+    public function eliminar_geq()
+    {
         unset($_SESSION["geq_desc"]);
     }
 
@@ -215,7 +261,8 @@ class Requerimiento_Externo extends CI_Controller
         }
     }
 
-    public function eliminar_fiprotur(){
+    public function eliminar_fiprotur()
+    {
         unset($_SESSION["fiprotur_desc"]);
     }
 }

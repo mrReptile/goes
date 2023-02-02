@@ -70,8 +70,11 @@
                         <div class="col col-md-12">
                             <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
                         </div>
+                        &nbsp;
+                        <div class="col col-md-12">
+                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" href="">Descargar archivo adjunto</a>
+                        </div>
                     </div>
-
                     <div class="modal-footer">
                         <button class="btn btn-danger" data-dismiss="modal">Cancelar</button>
                     </div>
