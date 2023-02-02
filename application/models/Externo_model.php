@@ -239,14 +239,15 @@ class Externo_model extends CI_Model
 
     public function reEnviar($data, $descripcion)
     {
-        $query = $this->db->query("CALL update_externo(?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL update_externo(?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["folio"],
             $data["area"],
             $data["presupuesto"],
             $data["justificacion"],
             $data["estatus"],
             $data["nombreC"],
-            $data["numeroC"]
+            $data["numeroC"],
+            $data["archivo"]
         ));
 
         if ($this->db->affected_rows() >= 0) {

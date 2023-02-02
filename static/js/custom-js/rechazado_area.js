@@ -99,6 +99,15 @@ function cargar_detalle(folio) {
 			else
 				document.getElementById("btn-pdf").href =
 					base_url + "consulta_externo/pdf_geq/" + obj.idExterno;
+
+			if (obj.archivo !== "NA") {
+				document.getElementById("btn_archivo").style.display = "";
+				document.getElementById("btn_archivo").href =
+					base_url + "static/documentos/" + obj.archivo;
+			} else {
+				document.getElementById("btn_archivo").style.display = "none";
+				document.getElementById("btn_archivo").href = "";
+			}
 		},
 	});
 }
@@ -181,11 +190,11 @@ function editar_modal_fiprotur(folio) {
 		success: function (obj) {
 			tabla_editar_fiprotur.clear().draw();
 
-            console.log(obj);
-			document.getElementById("folio_editar_fiprotur").innerHTML = obj.idExterno;
+			document.getElementById("folio_editar_fiprotur").innerHTML =
+				obj.idExterno;
 			document.form_editar_fiprotur.folio_fiprotur.value = obj.idExterno;
 			document.getElementById("area_fiprotur").value = obj.idArea;
-            document.getElementById("proyectos").value = obj.idServicio;
+			document.getElementById("proyectos").value = obj.idServicio;
 			$("#pres_editar_fiprotur").val(obj.presupuesto);
 			$("#jus_editar_fiprotur").val(obj.justificacion);
 			$("#nombreC_editar_fiprotur").val(obj.nombre_contacto);
@@ -208,3 +217,13 @@ function editar_modal_fiprotur(folio) {
 		},
 	});
 }
+
+function borrar_archivo(){
+
+    if(document.getElementById("archivo").value != ""){
+      document.getElementById("archivo").value = "";
+      alertify.success("Se ha eliminado el archivo");
+    }
+    else
+      alertify.error("No hay archivo para borrar");
+  }

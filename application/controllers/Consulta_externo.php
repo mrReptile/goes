@@ -52,8 +52,7 @@ class Consulta_externo extends CI_Controller
                 $data["obj"] = $obj["data"];
                 $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_fiprotur_view", $data);
-            } 
-            else {
+            } else {
                 redirect("errors");
             }
         } else {
@@ -66,12 +65,11 @@ class Consulta_externo extends CI_Controller
         if ($id_externo || is_numeric($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
-            if ($obj["resultado"]){
+            if ($obj["resultado"]) {
                 $data["obj"] = $obj["data"];
                 $data["cuentas"] = $obj["cuentas"];
                 $this->load->view("pdf_geq_view", $data);
-            } 
-            else {
+            } else {
                 redirect("errors");
             }
         } else {
@@ -130,11 +128,32 @@ class Consulta_externo extends CI_Controller
         $nombreC = $this->input->post("nombreC_editar");
         $numeroC = $this->input->post("numeroC_editar");
         $estatus = 'RECIBIDO';
+        $file_name = 'NA';
+        $validacion_archivo = true;
 
-        if($area == 4)
+        if ($area == 4)
             $estatus = 'REVISADO';
 
-        if ($this->form_validation->run()) {
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $validacion_archivo == true) {
 
             $data = array(
                 'folio'         => $folio,
@@ -143,7 +162,8 @@ class Consulta_externo extends CI_Controller
                 'justificacion' => $justificacion,
                 'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
-                'numeroC'       => $numeroC
+                'numeroC'       => $numeroC,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->reEnviar($data, $descripcion);
@@ -194,7 +214,7 @@ class Consulta_externo extends CI_Controller
         $numeroC = $this->input->post("numeroC_editar_fiprotur");
         $estatus = 'RECIBIDO';
 
-        if($area == 4)
+        if ($area == 4)
             $estatus = 'REVISADO';
 
         if ($this->form_validation->run()) {

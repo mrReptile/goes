@@ -44,7 +44,7 @@
         </ul>
       </li>
       
-      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='externo_admin' || basename($_SERVER['PHP_SELF'])=='fiprotur' || basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'|| basename($_SERVER['PHP_SELF'])=='externo_area'){echo 'active';}else{echo "";}?>">
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='externo_admin' || basename($_SERVER['PHP_SELF'])=='fiprotur' || basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'|| basename($_SERVER['PHP_SELF'])=='externo_area' || basename($_SERVER['PHP_SELF'])=='consulta_rechazado'){echo 'active';}else{echo "";}?>">
            <a href="#">
              <i class="fa fa-box"></i>
               <span class="nav-label">Requerimiento administrativo</span>
@@ -56,6 +56,7 @@
               if($_SESSION["idArea"] != 8){ ?>
                 <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_area'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/externo_area"><i class="fa-solid fa-hourglass"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
               <?php } ?>
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_rechazado'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>admin/consulta_externo_admin/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>        
               <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Historial</strong></span></a></li>
             </ul>
         </li>

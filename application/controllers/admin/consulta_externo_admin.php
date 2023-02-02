@@ -23,9 +23,22 @@ class consulta_externo_admin extends CI_Controller{
         $this->load->view('admin/historial_view');
     }
 
+    public function consulta_rechazado(){
+        $this->load->view('admin/rechazado_admin_view');
+    }
+
     public function cargar_datos(){
         $id_empleado = $this->session->id_empleado;
         $obj = $this->Externo_model->cargarDatos($id_empleado);
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function cargar_rechazado()
+    {
+        $id_empleado = $this->session->id_empleado;
+        $obj = $this->Externo_model->cargarRechazado($id_empleado);
 
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));

@@ -68,6 +68,10 @@
                         <div class="col col-md-12">
                             <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
                         </div>
+                        &nbsp;
+                        <div class="col col-md-12">
+                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" href="">Descargar archivo adjunto</a>
+                        </div>
                     </div>
 
                     <div class="modal-footer">
@@ -82,7 +86,7 @@
     <!-- modal para editar geq-->
     <div id="editar_modal_geq" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
-            <form id="form_editar_geq" name="form_editar_geq" action="<?= base_url(); ?>consulta_externo/reenviar" method="post" role="form">
+            <form id="form_editar_geq" name="form_editar_geq" action="<?= base_url(); ?>consulta_externo/reenviar" method="post" role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -130,6 +134,14 @@
                                     </div>
                                     <input id="pres_editar" name="pres_editar" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
                                 </div>
+                            </div>
+                            <div class="col col-md-4">
+                                <label >Archivo (opcional): </label>
+                                <input name="archivo" id="archivo" type="file" class="form-control"/>
+                            </div>
+                            <div class="col col-md-2">
+                                <label >Quitar archivo: </label>
+                                <button type="button" class="btn btn-danger" onclick="borrar_archivo()"><i class="fa fa-trash"></i></button>
                             </div>
                         </div>
 
