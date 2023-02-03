@@ -67,7 +67,7 @@ $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), 
 //cabecera
 $pdf->SetFont('Arial', '', 11);
 $pdf->Ln(5);
-$pdf->Cell(185, 7, mb_convert_encoding("JUSTIFICACIÓN", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
+$pdf->Cell(185, 7, mb_convert_encoding("Justificación", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 $width = $w[1];
 $line_height = 6;
 $pdf->SetFont('Arial', '', 10);
@@ -87,15 +87,15 @@ $pdf->Cell(160, 8, mb_convert_encoding("Cuenta", 'ISO-8859-1', 'UTF-8'), 1, 1, '
 $pdf->SetFont('Arial', '', 9);
 
 // Column widths
-$w = array(30, 160);
+$w = array(25, 160);
 
 // Data
 foreach ($cuentas as $cuenta) {
-        $width = 100;
-        $line_height = 6;
+        $width = $w[1];
+        $line_height = 5;
 
-        $pdf->Cell(25, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->monto, 'windows-1252', 'UTF-8'), 1, 0, 'L', 0);
-        $pdf->MultiCell($w[1], (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($cuenta->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'J', 0);
+        $pdf->Cell($w[0], (ceil(($pdf->GetStringWidth($cuenta->cuenta) / $width)) * $line_height), mb_convert_encoding($cuenta->monto, 'windows-1252', 'UTF-8'), 1, 0, 'L', 0);
+        $pdf->MultiCell($w[1], (ceil(($pdf->GetStringWidth($cuenta->monto) / $width)) * $line_height), mb_convert_encoding($cuenta->cuenta, 'ISO-8859-1', 'UTF-8'), 1, 'J', 0);
         
 }
 ////////Termina tabla de cuentas
