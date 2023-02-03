@@ -218,12 +218,20 @@ function editar_modal_fiprotur(folio) {
 	});
 }
 
-function borrar_archivo(){
+function borrar_archivo() {
+	if (document.getElementById("archivo").value != "") {
+		document.getElementById("archivo").value = "";
+		alertify.success("Se ha eliminado el archivo");
+	} 
+	else 
+		alertify.error("No hay archivo para borrar");
+}
 
-    if(document.getElementById("archivo").value != ""){
-      document.getElementById("archivo").value = "";
-      alertify.success("Se ha eliminado el archivo");
-    }
-    else
-      alertify.error("No hay archivo para borrar");
-  }
+function borrar_archivo_fiprotur() {
+	if (document.getElementById("archivo_fiprotur").value != "") {
+		document.getElementById("archivo_fiprotur").value = "";
+		alertify.success("Se ha eliminado el archivo");
+	} 
+	else 
+		alertify.error("No hay archivo para borrar");
+}

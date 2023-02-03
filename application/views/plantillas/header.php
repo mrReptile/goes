@@ -7,19 +7,6 @@
 <!-- Bootstrap core CSS -->
 <link rel="stylesheet" href="<?= base_url() ?>static/css/bootstrap/bootstrap.css" />
 
-<!-- Typeahead Styling  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/typeahead/typeahead.css" />
-
-
-<!-- TagsInput Styling  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" />
-
-
-<!-- Chosen Select  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-chosen/chosen.css" />
-
-<!-- DateTime Picker  -->
-<link rel="stylesheet" href="<?= base_url() ?>static/css/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.css" />
 
 <!-- Fonts  -->
 <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,300' rel='stylesheet' type='text/css'>

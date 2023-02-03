@@ -67,7 +67,7 @@
                             </strong>
                         </div>
                         <div class="col col-md-12">
-                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
+                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Previsualización</a>
                         </div>
                         &nbsp;
                         <div class="col col-md-12">

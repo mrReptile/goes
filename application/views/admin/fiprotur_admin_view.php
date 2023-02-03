@@ -78,12 +78,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
+                                    <div class="form-group" hidden>
                                         <label class="col-sm-2 control-label">Sesión:</label>
                                         <div class="col-sm-8">
                                             <select name="reunion" id="reunion" class="form-control" required>
-                                                <option disabled selected>--Seleccione una opción--</option>
-                                                <option value="PRIMERA">PRIMERA</option>
+                                                <option disabled>--Seleccione una opción--</option>
+                                                <option value="PRIMERA" selected>PRIMERA</option>
                                                 <option value="SEGUNDA">SEGUNDA</option>
                                                 <option value="TERCERA">TERCERA</option>
                                                 <option value="CUARTA">CUARTA</option>

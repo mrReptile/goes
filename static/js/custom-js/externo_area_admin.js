@@ -83,11 +83,11 @@ function cargar_detalle(folio) {
 
             //validacion de si hay archivo
 			if (obj.archivo !== "NA") {
-				$("#btn_archivo").removeAttr("disabled", "disabled");
+				document.getElementById( 'btn_archivo' ).style.display = '';
 				document.getElementById("btn_archivo").href =
 					base_url + "static/documentos/" + obj.archivo;
 			} else {
-				$("#btn_archivo").attr("disabled", "disabled");
+				document.getElementById( 'btn_archivo' ).style.display = 'none';
 				document.getElementById("btn_archivo").href = "";
 			}
 		},

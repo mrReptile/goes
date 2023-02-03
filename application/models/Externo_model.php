@@ -98,6 +98,13 @@ class Externo_model extends CI_Model
         return $query->result();
     }
 
+    public function cargarTodos()
+    {
+        $query = $this->db->query("CALL externo_todos()");
+
+        return $query->result();
+    }
+
     public function cargarDetalle($folio)
     {
         $query = $this->db->query("CALL cargar_detalle_externo(?)", $folio);
@@ -276,7 +283,7 @@ class Externo_model extends CI_Model
 
     public function reEnviarFiprotur($data, $descripcion)
     {
-        $query = $this->db->query("CALL update_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL update_externo_fiprotur(?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
             $data["folio"],
             $data["area"],
             $data["proyecto"],
@@ -284,7 +291,8 @@ class Externo_model extends CI_Model
             $data["justificacion"],
             $data["estatus"],
             $data["nombreC"],
-            $data["numeroC"]
+            $data["numeroC"],
+            $data["archivo"]
         ));
 
         if ($this->db->affected_rows() >= 0) {

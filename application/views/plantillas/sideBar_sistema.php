@@ -44,6 +44,8 @@
         </ul>
       </li>
 
+      <?php
+      if($_SESSION["idArea"] == 7){ ?>
       <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='agregar_sistema'||basename($_SERVER['PHP_SELF'])=='usuarios_sistema'){echo 'active';}else{echo "";}?>">
         <a href="#">
           <i class="fa fa-users"></i>
@@ -54,9 +56,27 @@
           <li class="<?php if(basename($_SERVER['PHP_SELF'])=='usuarios_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/usuarios_sistema"><i class="fa-solid fa-user-pen"></i><span class="submenu"><strong>Editar Usuarios</strong></span></a></li>
         </ul>
       </li>
+      <?php }?>
+
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='externo_sistema' || basename($_SERVER['PHP_SELF'])=='fiprotur' || basename($_SERVER['PHP_SELF'])=='consulta_externo_sistema'|| basename($_SERVER['PHP_SELF'])=='externo_area' || basename($_SERVER['PHP_SELF'])=='consulta_rechazado' || basename($_SERVER['PHP_SELF'])=='reporte_general'){echo 'active';}else{echo "";}?>">
+           <a href="#">
+              <i class="fa fa-box"></i>
+              <span class="nav-label">Requerimiento administrativo</span>
+            </a>
+            <ul class="list-unstyled">
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/externo_sistema"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='fiprotur'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/externo_sistema/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
+              <?php
+              if($_SESSION["idArea"] != 8){ ?>
+                <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_area'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/consulta_externo_sistema/externo_area"><i class="fa-solid fa-hourglass"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
+              <?php } ?>
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_rechazado'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>sistema/consulta_externo_sistema/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>        
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_externo_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/consulta_externo_sistema"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Historial</strong></span></a></li>
+              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='reporte_general'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/consulta_externo_sistema/reporte_general"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Reporte general</strong></span></a></li>
+            </ul>
+      </li>
 
     </ul>
-
   </nav>
 
 </aside>

@@ -68,7 +68,7 @@
                             </strong>
                         </div>
                         <div class="col col-md-12">
-                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
+                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Previsualización</a>
                         </div>
                         &nbsp;
                         <div class="col col-md-12">
@@ -86,7 +86,7 @@
     <!-- fin modal de detalle -->
 
     <?php $this->load->view("plantillas/footer"); ?>
-    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/consulta_externo_admin.js"></script>
+    <script script.async = false; type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/consulta_externo_admin.js"></script>
 </body>
 
 </html>

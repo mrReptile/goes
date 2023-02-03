@@ -128,4 +128,175 @@ class consulta_externo_admin extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
+    public function reenviar()
+    {
+
+        //esta funcion se hace para que se puedan obtener los campos de la tabla
+        //ya que son los unicos que se manejan con id numerico
+        foreach ($_POST as $key => $value) {
+            if (is_numeric($key)) {
+                if (!isset($value) || trim($value) == '') {
+                    $descripcion[$key] = "Sin descripción";
+                } else {
+                    $descripcion[$key] = array(
+                        "id" => $key,
+                        "desc" => $value
+                    );
+                }
+            }
+        }
+
+        $this->form_validation->set_rules('folio', 'folio', 'required|numeric');
+        $this->form_validation->set_rules('area', 'area', 'required|numeric');
+        $this->form_validation->set_rules('pres_editar', 'pres_editar', 'required');
+        $this->form_validation->set_rules('jus_editar', 'jus_editar', 'required');
+        $this->form_validation->set_rules('nombreC_editar', 'nombreC_editar', 'required');
+        $this->form_validation->set_rules('numeroC_editar', 'numeroC_editar', 'required');
+
+        $folio = $this->input->post("folio");
+        $area = $this->input->post("area");
+        $presupuesto = $this->input->post("pres_editar");
+        $justificacion = $this->input->post("jus_editar");
+        $nombreC = $this->input->post("nombreC_editar");
+        $numeroC = $this->input->post("numeroC_editar");
+        $estatus = 'RECIBIDO';
+        $file_name = 'NA';
+        $validacion_archivo = true;
+
+        if ($area == 4)
+            $estatus = 'REVISADO';
+
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $validacion_archivo) {
+
+            $data = array(
+                'folio'         => $folio,
+                'area'          => $area,
+                'presupuesto'   => $presupuesto,
+                'justificacion' => $justificacion,
+                'estatus'       => $estatus,
+                'nombreC'       => $nombreC,
+                'numeroC'       => $numeroC,
+                'archivo'       => $file_name
+            );
+
+            $obj = $this->Externo_model->reEnviar($data, $descripcion);
+
+            if ($obj["resultado"]) {
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            } else {
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+        } else {
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, verifique los campos");
+        }
+
+        redirect('admin/consulta_externo_admin');
+    }
+
+    public function reenviar_fiprotur()
+    {
+        //esta funcion se hace para que se puedan obtener los campos de la tabla
+        //ya que son los unicos que se manejan con id numerico
+        foreach ($_POST as $key => $value) {
+            if (is_numeric($key)) {
+                if (!isset($value) || trim($value) == '') {
+                    $descripcion[$key] = "Sin descripción";
+                } else {
+                    $descripcion[$key] = array(
+                        "id" => $key,
+                        "desc" => $value
+                    );
+                }
+            }
+        }
+
+        $this->form_validation->set_rules('folio_fiprotur', 'folio_fiprotur', 'required|numeric');
+        $this->form_validation->set_rules('area_fiprotur', 'area_fiprotur', 'required|numeric');
+        $this->form_validation->set_rules('proyectos', 'proyectos', 'required|numeric');
+        $this->form_validation->set_rules('pres_editar_fiprotur', 'pres_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('jus_editar_fiprotur', 'jus_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('nombreC_editar_fiprotur', 'nombreC_editar_fiprotur', 'required');
+        $this->form_validation->set_rules('numeroC_editar_fiprotur', 'numeroC_editar_fiprotur', 'required');
+
+        $folio = $this->input->post("folio_fiprotur");
+        $area = $this->input->post("area_fiprotur");
+        $proyecto = $this->input->post("proyectos");
+        $presupuesto = $this->input->post("pres_editar_fiprotur");
+        $justificacion = $this->input->post("jus_editar_fiprotur");
+        $nombreC = $this->input->post("nombreC_editar_fiprotur");
+        $numeroC = $this->input->post("numeroC_editar_fiprotur");
+        $estatus = 'RECIBIDO';
+        $file_name = 'NA';
+        $validacion_archivo = true;
+
+        if ($area == 4)
+            $estatus = 'REVISADO';
+
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo_fiprotur']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo_fiprotur')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $validacion_archivo) {
+
+            $data = array(
+                'folio'         => $folio,
+                'area'          => $area,
+                'proyecto'      => $proyecto,
+                'presupuesto'   => $presupuesto,
+                'justificacion' => $justificacion,
+                'estatus'       => $estatus,
+                'nombreC'       => $nombreC,
+                'numeroC'       => $numeroC,
+                'archivo'       => $file_name
+            );
+
+            $obj = $this->Externo_model->reEnviarFiprotur($data, $descripcion);
+
+            if ($obj["resultado"]) {
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            } else {
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+        } else {
+            $this->session->set_flashdata("mensaje_error", "Error en el formulario, verifique los campos");
+        }
+
+        redirect('admin/consulta_externo_admin');
+    }
+
+
 }

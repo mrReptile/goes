@@ -153,7 +153,7 @@ class Consulta_externo extends CI_Controller
             }
         }
 
-        if ($this->form_validation->run() && $validacion_archivo == true) {
+        if ($this->form_validation->run() && $validacion_archivo) {
 
             $data = array(
                 'folio'         => $folio,
@@ -213,11 +213,32 @@ class Consulta_externo extends CI_Controller
         $nombreC = $this->input->post("nombreC_editar_fiprotur");
         $numeroC = $this->input->post("numeroC_editar_fiprotur");
         $estatus = 'RECIBIDO';
+        $file_name = 'NA';
+        $validacion_archivo = true;
 
         if ($area == 4)
             $estatus = 'REVISADO';
 
-        if ($this->form_validation->run()) {
+        $config = array(
+            'upload_path' => "./static/documentos",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'overwrite' => TRUE,
+            'max_size' => "10240000",
+            'file_name' => $_SESSION["NumEmp"] . '_' . time()
+        );
+
+        $this->load->library('upload', $config);
+
+        if ($_FILES['archivo_fiprotur']['error'] !== 4) {
+            if ($this->upload->do_upload('archivo_fiprotur')) {
+                $upload_data = $this->upload->data();
+                $file_name = $upload_data['file_name'];
+            } else {
+                $validacion_archivo = false;
+            }
+        }
+
+        if ($this->form_validation->run() && $validacion_archivo) {
 
             $data = array(
                 'folio'         => $folio,
@@ -227,7 +248,8 @@ class Consulta_externo extends CI_Controller
                 'justificacion' => $justificacion,
                 'estatus'       => $estatus,
                 'nombreC'       => $nombreC,
-                'numeroC'       => $numeroC
+                'numeroC'       => $numeroC,
+                'archivo'       => $file_name
             );
 
             $obj = $this->Externo_model->reEnviarFiprotur($data, $descripcion);

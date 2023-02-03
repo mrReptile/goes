@@ -66,11 +66,11 @@
                             </strong>
                         </div>
                         <div class="col col-md-12">
-                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir requerimiento</a>
+                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Previsualización</a>
                         </div>
                         &nbsp;
                         <div class="col col-md-12">
-                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" href="">Descargar archivo adjunto</a>
+                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" target="_blank" href="">Descargar archivo adjunto</a>
                         </div>
                     </div>
 
@@ -177,7 +177,7 @@
     <!-- modal para editar fiprotur-->
     <div id="editar_modal_fiprotur" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
-            <form id="form_editar_fiprotur" name="form_editar_fiprotur" action="<?= base_url(); ?>consulta_externo/reenviar_fiprotur" method="post" role="form">
+            <form id="form_editar_fiprotur" name="form_editar_fiprotur" action="<?= base_url(); ?>consulta_externo/reenviar_fiprotur" method="post" role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button class="close" data-dismiss="modal">&times;</button>
@@ -231,6 +231,14 @@
                                     </div>
                                     <input id="pres_editar_fiprotur" name="pres_editar_fiprotur" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
                                 </div>
+                            </div>
+                            <div class="col col-md-4">
+                                <label >Archivo (opcional): </label>
+                                <input name="archivo_fiprotur" id="archivo_fiprotur" type="file" class="form-control"/>
+                            </div>
+                            <div class="col col-md-2">
+                                <label >Quitar archivo: </label>
+                                <button type="button" class="btn btn-danger" onclick="borrar_archivo_fiprotur()"><i class="fa fa-trash"></i></button>
                             </div>
                         </div>
 

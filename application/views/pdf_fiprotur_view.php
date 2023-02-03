@@ -1,6 +1,10 @@
 <?php
+////////////////// variables definidad en caso de////////////////////////////////////
 //unicamente para el año dinamico del folio
 $year = date("Y");
+$sesion_celebrada = '4ta';
+$fecha_sesion = '18 de octubre del 2022';
+////////////////////////////////////////////////////////////////////////////////////
 
 include "static/fpdf/fpdf.php";
 $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter');
@@ -19,11 +23,11 @@ $pdf->Ln(3);
 
 //////tabla de datos
 $pdf->SetFont('Arial', '', 9);
-$pdf->Cell(140, 6, "Nombre: " . mb_convert_encoding($obj[0]->nombre_empleado, 'ISO-8859-1', 'UTF-8'), 'R, L , T', 0, 'L');
+$pdf->Cell(140, 6, "Nombre: " . mb_convert_encoding($obj[0]->nombre_empleado , 'ISO-8859-1', 'UTF-8'), 'R, L , T', 0, 'L');
 $pdf->Cell(45, 6,  '  ST/FIPROTUR/' . $obj[0]->idExterno . '/' .  $year, 1, 1, 'L');
 $pdf->Cell(140, 6, mb_convert_encoding($obj[0]->direccion, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha_recibido_formato, 1, 1, 'L');
-$pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . $obj[0]->area_designada, 'ISO-8859-1', 'UTF-8'), 1, 0, 'L');
+$pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . strtolower($obj[0]->area_designada), 'ISO-8859-1', 'UTF-8'), 1, 0, 'L');
 $pdf->Cell(45, 6, "  Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos
 $pdf->Ln(5);
@@ -31,7 +35,7 @@ $pdf->Ln(5);
 $pdf->SetFont('Arial', '', 9);
 $pdf->Cell(185, 6, "A QUIEN CORRESPONDA", 0, 1);
 $pdf->Cell(185, 6, "Presente", 0, 1);
-$pdf->MultiCell(190, 6, mb_convert_encoding("Con base en la " . $obj[0]->reunion . " sesión ordinaria del Comité Técnico del Fideicomiso Promotor de Turismo en el Estado de Querétaro, celebrada el día " . $obj[0]->fecha_recibido_formato . " solicito amablemente lo siguiente:", 'ISO-8859-1', 'UTF-8'), 0, 1);
+$pdf->MultiCell(190, 6, mb_convert_encoding("Con base en la " . $sesion_celebrada . " sesión ordinaria del Comité Técnico del Fideicomiso Promotor de Turismo en el Estado de Querétaro, celebrada el día " . $fecha_sesion . ", solicito amablemente lo siguiente:", 'ISO-8859-1', 'UTF-8'), 0, 1);
 
 $pdf->Ln(5);
 
