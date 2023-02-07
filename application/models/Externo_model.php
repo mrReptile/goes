@@ -117,7 +117,7 @@ class Externo_model extends CI_Model
             $obj["idEmpleado"]      = $result->idEmpleado;
             $obj["presupuesto"]     = $result->presupuesto;
             $obj["justificacion"]   = $result->justificacion;
-            $obj["fecha_recibido"]  = $result->fecha_recibido;
+            $obj["fecha_recibido"]  = $result->fecha_recibido_formato;
             $obj["fecha_revisado"]  = $result->fecha_revisado;
             $obj["fecha_aprobado"]  = $result->fecha_aprobado;
             $obj["estatus"]         = $result->estatus;
@@ -128,6 +128,7 @@ class Externo_model extends CI_Model
             $obj["idArea"]          = $result->idArea;
             $obj["idServicio"]      = $result->idServicio;
             $obj["archivo"]         = $result->archivo;
+            $obj["obs"]             = $result->observaciones;
             $obj["descripcion"]     = $query->result();
         }
 
