@@ -32,8 +32,8 @@
                 <thead>
                     <tr>
                         <th>Folio</th>
+                        <th>Solicitante</th>
                         <Th>Fecha de solicitud</Th>
-                        <th>Justificación</th>
                         <th>Estatus</th>
                         <th>Tipo</th>
                         <th>Ver detalles</th>
@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-danger" data-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </div>

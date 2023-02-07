@@ -43,7 +43,7 @@ class login extends CI_Controller
                 redirect($this->session->url);
             }
             else if( $iniciar_sesion["tipo"] == 2 ){
-                $this->session->set_userdata('url', 'inventario');
+                $this->session->set_userdata('url', 'consulta_externo');
                 redirect($this->session->url);
             }
             else if( $iniciar_sesion["tipo"] == 3 ){

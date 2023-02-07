@@ -110,7 +110,8 @@
             <form id="form_aprobar" name="form_aprobar" action="<?= base_url(); ?>consulta_externo/aprobar" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4>Guardar requerimiento</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4>Aprobar requerimiento</h4>
                     </div>
 
                     <div class="modal-body">
@@ -130,6 +131,20 @@
                                 </strong>
                             </div>
                         </div>
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <h4>Descripciones del requerimiento:</h4>
+                                <table id="tabla_desc">
+                                    <thead>
+                                        <tr>
+                                            <th>Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <hr class="gradient">
                         <div class="row inputs">
                             <div class="col col-md-12">
                                 <div class="form-group">
@@ -166,7 +181,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                        <button class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
                         <button id="folio" name="folio" class="btn btn-success" value=""><i class="fa fa-check"></i> Aprobar </button>
                     </div>
                 </div>
@@ -181,7 +196,7 @@
             <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>consulta_externo/rechazar_externo" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4>Rechzar requerimiento</h4>
+                        <h4>Rechazar requerimiento</h4>
                     </div>
 
                     <div class="modal-body">

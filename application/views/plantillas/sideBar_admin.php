@@ -13,7 +13,7 @@
       <li class="has-sumbenu <?php if(basename($_SERVER['PHP_SELF'])=='inventario_admin'||basename($_SERVER['PHP_SELF'])=='inventario_inactivo'||basename($_SERVER['PHP_SELF'])=='agregar'){echo 'active';}else{echo "";}?>">
         <a href="#">
           <i class="fa fa-edit"></i>
-          <span class="nav-label">Inventario</span>
+          <span class="nav-label">Almacén</span>
         </a>
         <ul class="list-unstyled">
           <li class="<?php if(basename($_SERVER['PHP_SELF'])=='inventario_admin'){echo 'active';}else{echo "";}?>" ><a href="<?= base_url() ?>admin/inventario_admin"><i class="fa-solid fa-boxes-packing"></i><span class="submenu"> <strong> Activo </strong></span></a></li>

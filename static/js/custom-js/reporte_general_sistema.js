@@ -24,8 +24,8 @@ function cargar_datos() {
 				tabla.row
 					.add([
 						elemento.idExterno,
+						elemento.nombre_completo,
 						elemento.fecha_recibido,
-						elemento.justificacion,
 						elemento.estatus,
 						elemento.tipo,
 						'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +

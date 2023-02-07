@@ -1,5 +1,6 @@
 var tabla;
 var tabla_detalle;
+var tabla_desc;
 
 $(document).ready(function () {
 	tabla = $("#tabla").DataTable({
@@ -10,6 +11,16 @@ $(document).ready(function () {
 	});
 
 	tabla_detalle = $("#tabla_detalle").DataTable({
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
+		},
+		paging: false,
+		searching: false,
+		info: false,
+		order: false,
+	});
+
+	tabla_desc = $("#tabla_desc").DataTable({
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
@@ -97,11 +108,11 @@ function cargar_detalle(folio) {
 
             //validacion de si hay archivo
 			if (obj.archivo !== "NA") {
-				$("#btn_archivo").removeAttr("disabled", "disabled");
+				document.getElementById( 'btn_archivo' ).style.display = '';
 				document.getElementById("btn_archivo").href =
 					base_url + "static/documentos/" + obj.archivo;
 			} else {
-				$("#btn_archivo").attr("disabled", "disabled");
+				document.getElementById( 'btn_archivo' ).style.display = 'none';
 				document.getElementById("btn_archivo").href = "";
 			}
 		},
@@ -151,6 +162,16 @@ function agregar_cuenta(folio) {
 			document.getElementById("folio_aprobar").innerHTML = obj.idExterno;
 			document.getElementById("solicitante").innerHTML = obj.nombre_empleado;
 			document.form_aprobar.folio.value = folio;
+
+			tabla_desc.clear().draw();
+
+			$.each(obj.descripcion, function(i ,elemento){
+				tabla_desc.row.add([
+					elemento.descripcion
+				])
+				.draw()
+				.node();
+			});
 		},
 		error: function (obj) {
 			alertify.error("Error en la conexión");
