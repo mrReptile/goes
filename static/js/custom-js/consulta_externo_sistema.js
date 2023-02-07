@@ -48,6 +48,9 @@ function cargar_detalle(folio) {
 		success: function (obj) {
 			document.getElementById("folio").innerHTML = obj.idExterno;
 			document.getElementById("pres").innerHTML = obj.presupuesto;
+			document.getElementById("jus").innerHTML = obj.justificacion;
+			document.getElementById("fecha_enviado").innerHTML = obj.fecha_recibido;
+			document.getElementById("obs").innerHTML = obj.obs;
 
 			//esto ayuda a redirigir a un pdf si es de geq o fiprotur
 			if (obj.tipo == "FIPROTUR")

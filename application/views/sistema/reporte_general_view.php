@@ -55,30 +55,50 @@
 
                 <div class="modal-body">
                     <div class="row inputs">
-                        <div class="col col-md-12">
+                        <div class="col col-md-4">
                             <h4>Folio:</h4>
                             <strong>
                                 <h4 id="folio"></h4>
                             </strong>
                         </div>
-                        <div class="col col-md-12">
+                        <div class="col col-md-4">
                             <h4>Presupuesto:</h4>
                             <strong>
                                 <h4 id="pres"></h4>
                             </strong>
                         </div>
+                        <div class="col col-md-4">
+                            <h4>Fecha enviado:</h4>
+                            <strong>
+                                <h4 id="fecha_enviado"></h4>
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <h4>Observaciones:</h4>
+                            <h4 id="obs"></h4>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <h4>Justificación:</h4>
+                            <h4 id="jus"></h4>
+                        </div>
+                    </div>
+                    <div class="row inputs">
                         <div class="col col-md-12">
                             <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Previsualización</a>
                         </div>
-                        &nbsp;
+                    </div>
+                    <div class="row inputs">
                         <div class="col col-md-12">
-                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" target="_blank" href="">Descargar archivo arjunto</a>
+                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" target="_blank" href="">Descargar archivo adjunto</a>
                         </div>
                     </div>
-
-                    <div class="modal-footer">
-                        <button class="btn btn-danger" data-dismiss="modal">Cancelar</button>
-                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal">Cancelar</button>
                 </div>
             </div>
         </div>

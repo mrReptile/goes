@@ -93,7 +93,6 @@ foreach ($cuentas as $cuenta) {
 }
 ////////Termina tabla de cuentas
 
-
 //cabecera
 $pdf->SetFont('Arial', '', 8);
 $pdf->Ln(10);
