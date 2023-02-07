@@ -82,6 +82,12 @@
                     <div class="col-sm-4">
                       <select name="direccion" id="direccion" class="form-control"></select>
                     </div>
+                    <label class="col-sm-3 control-label">Jefe de área: </label>
+                    <div class="col-sm-2">
+                      <select name="area_usuario" id="area_usuario" class="form-control">
+                        <option value="8" selected>empleado</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div class="form-group">

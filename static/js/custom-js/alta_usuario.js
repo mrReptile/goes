@@ -1,6 +1,7 @@
 $(document).ready(function () {
 	cargar_imagen();
 	cargar_direcciones();
+	cargar_areas();
 	cambio_select();
 });
 
@@ -82,4 +83,20 @@ function cambio_select(){
 		cargar_dptos(idDireccion);
 
 	});
+}
+
+function cargar_areas() {
+	$.ajax({
+		url: base_url + "sistema/externo_sistema/cargar_areas",
+		method: "get",
+		success: function (result) {
+			result.forEach(llenar_areas);
+		},
+	});
+}
+
+function llenar_areas(item, index) {
+	$("#area_usuario").append(
+		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+	);
 }

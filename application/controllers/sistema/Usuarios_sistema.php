@@ -55,6 +55,7 @@ class Usuarios_sistema extends CI_Controller
         $plaza = $this->input->post("plaza_modal");
         $nivel_usuario = $this->input->post("nivel_usuario");
         $correo = $this->input->post("correo_modal");
+        $area = $this->input->post("area_usuario");
 
         if($imagen == "" || $imagen == null){
 
@@ -85,17 +86,18 @@ class Usuarios_sistema extends CI_Controller
 
         $data = array(
             'id_empleado' => $id_empleado,
-            'numEmp' => $numEmp,
+            'numEmp'      => $numEmp,
             'idDireccion' => $idDireccion,
-            'nombre' => $nombre,
-            'apaterno' => $apaterno,
-            'amaterno' => $amaterno,
-            'idDepto' => $idDpto,
-            'puesto' => $puesto,
-            'foto' => $nombre_imagen,
-            'plaza' => $plaza,
-            'usuario' => $nivel_usuario,
-            'correo' => $correo
+            'nombre'      => $nombre,
+            'apaterno'    => $apaterno,
+            'amaterno'    => $amaterno,
+            'idDepto'     => $idDpto,
+            'puesto'      => $puesto,
+            'foto'        => $nombre_imagen,
+            'plaza'       => $plaza,
+            'usuario'     => $nivel_usuario,
+            'correo'      => $correo,
+            'area'        => $area
         );
 
         $update = $this->Usuarios_model->modificarUsuario($data);

@@ -35,6 +35,7 @@ class Agregar_sistema extends CI_Controller{
         $plaza = $this->input->post("plaza");
         $nivel_usuario = $this->input->post("nivel_usuario");
         $correo = $this->input->post("correo");
+        $area = $this->input->post("area_usuario");
 
         if($imagen == "" || $imagen == null){
 
@@ -75,7 +76,8 @@ class Agregar_sistema extends CI_Controller{
             "imagen" => $nombre_imagen, 
             "plaza" => $plaza,
             "usuario" => $nivel_usuario,
-            "correo" => $correo  
+            "correo" => $correo,
+            "area" => $area   
         );
 
         $alta_usuario = $this->Agregar_model->alta_usuario($data);

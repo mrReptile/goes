@@ -98,6 +98,12 @@
                                 <select id="direccion_modal" name="direccion_modal" class="form-control" required>
                                 </select>
                             </div>
+                            <div class="col col-md-6">
+                                <label>Jefe de área: </label>
+                                <select name="area_usuario" id="area_usuario" class="form-control">
+                                    <option value="8" selected>empleado</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="row inputs">

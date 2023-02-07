@@ -3,7 +3,7 @@
 class Agregar_model extends CI_Model{
 
     public function alta_usuario($data){
-        $query = $this->db->query("CALL alta_usuario(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
+        $query = $this->db->query("CALL alta_usuario(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
                 $data["numEmp"],
                 $data["direccion"],
                 $data["nombre"],
@@ -14,7 +14,8 @@ class Agregar_model extends CI_Model{
                 $data["imagen"],
                 $data["plaza"],
                 $data["usuario"],
-                $data["correo"]
+                $data["correo"],
+                $data["area"]
         ));
 
         if($this->db->affected_rows() > 0){

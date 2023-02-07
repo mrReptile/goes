@@ -10,6 +10,8 @@ $(document).ready(function () {
 	cargar_usuarios();
     cambio_select();
 	cargar_imagen();
+
+	cargar_areas();
 });
 
 function cargar_usuarios() {
@@ -82,6 +84,7 @@ function cargar_detalles(id_usuario) {
 			//de esta forma en el select se resalta el valor que tiene el usuario
 			document.getElementById("direccion_modal").value = obj.idDireccion;
 			document.getElementById("nivel_usuario").value = obj.id_usuario;
+			document.getElementById("area_usuario").value = obj.idArea;
 			
 			//Con este comando se le otorga el valor del id del empleado al boton
 			document.form_alta.btn_alta.value = id_usuario;
@@ -180,4 +183,20 @@ function cargar_imagen() {
 
 function nueva_img(foto){
 	$("#pfp").attr("src", base_url + "static/images/empleados/" + foto);	
+}
+
+function cargar_areas() {
+	$.ajax({
+		url: base_url + "sistema/externo_sistema/cargar_areas",
+		method: "get",
+		success: function (result) {
+			result.forEach(llenar_areas);
+		},
+	});
+}
+
+function llenar_areas(item, index) {
+	$("#area_usuario").append(
+		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+	);
 }
