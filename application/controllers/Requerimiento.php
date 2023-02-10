@@ -48,7 +48,7 @@ class Requerimiento extends CI_Controller{
 
     public function ver_detalle()
     {
-        $id_req = $this->input->post('id_req');
+        $id_req = $this->input->post('id_req', true);
 
         $obj = $this->requerimiento_model->verDetalle($id_req);
         
@@ -58,10 +58,10 @@ class Requerimiento extends CI_Controller{
 
     public function agregar_producto()
     {
-        $id_producto = $this->input->post("id_producto");
-        $clave = $this->input->post("clave");
-        $desc = $this->input->post("desc");
-        $cantidad = $this->input->post("cantidad");
+        $id_producto = $this->input->post("id_producto", true);
+        $clave = $this->input->post("clave", true);
+        $desc = $this->input->post("desc", true);
+        $cantidad = $this->input->post("cantidad", true);
 
         $this->form_validation->set_rules("cantidad", "cantidad", "required|numeric|greater_than[0]");
 
@@ -101,7 +101,7 @@ class Requerimiento extends CI_Controller{
 
     public function guardar()
     {
-        $obs = $this->input->post('obs');
+        $obs = $this->input->post('obs', true);
         
         if(isset($_SESSION["cart_products"])){
 
@@ -127,7 +127,7 @@ class Requerimiento extends CI_Controller{
 
     public function eliminar_producto()
     {
-        $id_producto = $this->input->post("id_producto");
+        $id_producto = $this->input->post("id_producto", true);
 
         unset($_SESSION['cart_products'][$id_producto]);
     }

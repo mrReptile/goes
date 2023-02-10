@@ -38,12 +38,12 @@ class Requerimiento_Externo extends CI_Controller
         $this->form_validation->set_rules("area", "area", "required|numeric");
 
         $id_empleado = $this->session->id_empleado;
-        $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
-        $nombreC = $this->input->post("nombreC");
-        $numeroC = $this->input->post("numeroC");
+        $presupuesto = $this->input->post("pres", true);
+        $justificacion = $this->input->post("jus", true);
+        $nombreC = $this->input->post("nombreC", true);
+        $numeroC = $this->input->post("numeroC", true);
         $presupuestoInt = intval($presupuesto);
-        $area = $this->input->post("area");
+        $area = $this->input->post("area", true);
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
         $validacion_archivo = true;
@@ -53,7 +53,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
             'overwrite' => TRUE,
             'max_size' => "10240000",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -109,13 +109,13 @@ class Requerimiento_Externo extends CI_Controller
         $this->form_validation->set_rules("area", "area", "required|numeric");
 
         $id_empleado = $this->session->id_empleado;
-        $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
-        $nombreC = $this->input->post("nombreC");
-        $numeroC = $this->input->post("numeroC");
-        $reunion = $this->input->post("reunion");
-        $proyecto = $this->input->post("proyecto");
-        $area = $this->input->post("area");
+        $presupuesto = $this->input->post("pres", true);
+        $justificacion = $this->input->post("jus", true);
+        $nombreC = $this->input->post("nombreC", true);
+        $numeroC = $this->input->post("numeroC", true);
+        $reunion = $this->input->post("reunion", true);
+        $proyecto = $this->input->post("proyecto", true);
+        $area = $this->input->post("area", true);
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
         $validacion_archivo = true;
@@ -125,7 +125,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
             'overwrite' => TRUE,
             'max_size' => "10240000",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -189,7 +189,7 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_geq()
     {
-        $descripcion = $this->input->post("desc");
+        $descripcion = $this->input->post("desc", true);
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar
@@ -228,7 +228,8 @@ class Requerimiento_Externo extends CI_Controller
 
     public function agregar_descripcion_fiprotur()
     {
-        $descripcion = $this->input->post("desc");
+        $descripcion = $this->input->post("desc", true);
+
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar

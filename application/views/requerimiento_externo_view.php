@@ -118,7 +118,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-2 control-label">Número o correo del contacto: </label>
+                                        <label class="col-sm-2 control-label">Teléfono y correo del contacto: </label>
                                         <div class="col-sm-4">
                                             <input id="numeroC" name="numeroC" type="text" class="form-control" required />
                                         </div>

@@ -20,8 +20,8 @@ class login extends CI_Controller
 
     public function iniciar_sesion()
     {
-        $correo = $this->input->post("correo");
-        $contrasenia = $this->input->post("contrasenia");
+        $correo = $this->input->post("correo", true);
+        $contrasenia = $this->input->post("contrasenia", true);
 
         $iniciar_sesion = $this->Login_model->iniciarSesion($correo, $contrasenia);
 

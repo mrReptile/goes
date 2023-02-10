@@ -36,7 +36,7 @@ class Consulta_externo extends CI_Controller
 
     public function cargar_detalle()
     {
-        $folio = $this->input->post("folio");
+        $folio = $this->input->post("folio", true);
         $obj = $this->Externo_model->CargarDetalle($folio);
 
         $this->output->set_content_type('application/json');
@@ -121,12 +121,12 @@ class Consulta_externo extends CI_Controller
         $this->form_validation->set_rules('nombreC_editar', 'nombreC_editar', 'required');
         $this->form_validation->set_rules('numeroC_editar', 'numeroC_editar', 'required');
 
-        $folio = $this->input->post("folio");
-        $area = $this->input->post("area");
-        $presupuesto = $this->input->post("pres_editar");
-        $justificacion = $this->input->post("jus_editar");
-        $nombreC = $this->input->post("nombreC_editar");
-        $numeroC = $this->input->post("numeroC_editar");
+        $folio = $this->input->post("folio", true);
+        $area = $this->input->post("area", true);
+        $presupuesto = $this->input->post("pres_editar", true);
+        $justificacion = $this->input->post("jus_editar", true);
+        $nombreC = $this->input->post("nombreC_editar", true);
+        $numeroC = $this->input->post("numeroC_editar", true);
         $estatus = 'RECIBIDO';
         $file_name = 'NA';
         $validacion_archivo = true;
@@ -136,7 +136,7 @@ class Consulta_externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
             'overwrite' => TRUE,
             'max_size' => "10240000",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -205,13 +205,13 @@ class Consulta_externo extends CI_Controller
         $this->form_validation->set_rules('nombreC_editar_fiprotur', 'nombreC_editar_fiprotur', 'required');
         $this->form_validation->set_rules('numeroC_editar_fiprotur', 'numeroC_editar_fiprotur', 'required');
 
-        $folio = $this->input->post("folio_fiprotur");
-        $area = $this->input->post("area_fiprotur");
-        $proyecto = $this->input->post("proyectos");
-        $presupuesto = $this->input->post("pres_editar_fiprotur");
-        $justificacion = $this->input->post("jus_editar_fiprotur");
-        $nombreC = $this->input->post("nombreC_editar_fiprotur");
-        $numeroC = $this->input->post("numeroC_editar_fiprotur");
+        $folio = $this->input->post("folio_fiprotur", true);
+        $area = $this->input->post("area_fiprotur", true);
+        $proyecto = $this->input->post("proyectos", true);
+        $presupuesto = $this->input->post("pres_editar_fiprotur", true);
+        $justificacion = $this->input->post("jus_editar_fiprotur", true);
+        $nombreC = $this->input->post("nombreC_editar_fiprotur", true);
+        $numeroC = $this->input->post("numeroC_editar_fiprotur", true);
         $estatus = 'RECIBIDO';
         $file_name = 'NA';
         $validacion_archivo = true;
@@ -221,7 +221,7 @@ class Consulta_externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
             'overwrite' => TRUE,
             'max_size' => "10240000",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -276,7 +276,7 @@ class Consulta_externo extends CI_Controller
 
     public function rechazar_externo()
     {
-        $folio = $this->input->post("folio");
+        $folio = $this->input->post("folio", true);
         $obs = $this->input->post("obs");
 
         if (!isset($obs) || trim($obs) == '') {
@@ -296,7 +296,7 @@ class Consulta_externo extends CI_Controller
     public function revisar()
     {
 
-        $folio = $this->input->post("folio");
+        $folio = $this->input->post("folio", true);
 
         $obj = $this->Externo_model->revisarExterno($folio);
 
@@ -309,7 +309,7 @@ class Consulta_externo extends CI_Controller
 
         $this->form_validation->set_rules('folio', 'folio', 'required|numeric');
 
-        $folio = $this->input->post("folio");
+        $folio = $this->input->post("folio", true);
 
         if ($this->form_validation->run() && $_SESSION["cuenta_monto"]) {
             $obj = $this->Externo_model->aprobarExterno($folio, $_SESSION["cuenta_monto"]);
@@ -328,8 +328,8 @@ class Consulta_externo extends CI_Controller
 
     public function agregar_monto()
     {
-        $cuenta = $this->input->post("cuenta");
-        $monto = $this->input->post("monto");
+        $cuenta = $this->input->post("cuenta", true);
+        $monto = $this->input->post("monto", true);
 
         if (!isset($cuenta) || trim($cuenta) == '') {
             $cuenta = "sin cuenta";

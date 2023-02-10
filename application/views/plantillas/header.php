@@ -9,7 +9,7 @@
 
 
 <!-- Fonts  -->
-<link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Raleway:400,500,600,700,300' rel='stylesheet' type='text/css'>
 <link href='<?= base_url() ?>static/css/fontawesome/css/all.min.css' rel='stylesheet'>
 
 <!-- Base Styling  -->

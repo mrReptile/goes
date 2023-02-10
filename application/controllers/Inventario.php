@@ -31,7 +31,7 @@ class Inventario extends CI_Controller {
 
     public function detalle_producto()
     {
-        $id_producto = $this->input->post("id_producto");
+        $id_producto = $this->input->post("id_producto", true);
 
         $obj = $this->Inventario_model->detalleProducto($id_producto);
       

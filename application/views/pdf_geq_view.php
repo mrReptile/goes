@@ -26,7 +26,7 @@ $pdf->Cell(140, 6, mb_convert_encoding($obj[0]->direccion, 'ISO-8859-1', 'UTF-8'
 $pdf->Cell(45, 6, "  Fecha: " . $obj[0]->fecha_recibido_formato, 1, 1, 'L');
 $pdf->Cell(140, 6, mb_convert_encoding('Asignado a: ' . $obj[0]->area_designada, 'ISO-8859-1', 'UTF-8'), 'R, L, B', 0, 'L');
 
-$pdf->Cell(45, 6, "Presup. req: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
+$pdf->Cell(45, 6, " Presupuesto: " . $obj[0]->presupuesto_formato, 1, 1, 'L');
 //////fin tabla de datos
 $pdf->Ln(10);
 
@@ -97,7 +97,7 @@ foreach ($cuentas as $cuenta) {
 $pdf->SetFont('Arial', '', 8);
 $pdf->Ln(10);
 $pdf->Cell(92, 7, mb_convert_encoding(($obj[0]->direccion), 'windows-1252', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Cell(92, 7, mb_convert_encoding("Unidad de apoyo administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding("Unidad de Apoyo Administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 6);
