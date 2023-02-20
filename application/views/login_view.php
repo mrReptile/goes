@@ -38,6 +38,7 @@
     </div>
 
     <?php $this->load->view('plantillas/footer'); ?>
+    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/login.js"></script>
 
 </body>
 

@@ -66,8 +66,50 @@
   </section>
   <!-- Content Block Ends Here (right box)-->
 
+  <!-- modal de pendientes -->
+  <div id="pendientes" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4>Pendientes</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <strong>
+                                <h3 id="cantidad"></h3>
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <h4>Productos: </h4>
+                        <table id="tabla_pendientes">
+                            <thead>
+                                <th>Folio</th>
+                                <th>Solicitante</th>
+                                <th>Fecha de recibido</th>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <a id="btn_archivo" class="btn btn-warning btn-lg btn-block" href="<?= base_url(); ?>/admin/consulta_externo_admin/externo_area">Ir a pendientes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- fin modal de pendientes -->
+
   <?php $this->load->view('plantillas/footer'); ?>
   <script src="<?= base_url(); ?>static/js/custom-js/inicio_admin.js"></script>
+  <script src="<?= base_url(); ?>static/js/custom-js/alerta_admin.js"></script>
 
 </body>
 
