@@ -43,7 +43,7 @@ class Requerimiento extends CI_Controller{
     }
 
     public function ver_detalle(){
-        $id_req = $this->input->post('id_req');
+        $id_req = $this->input->post('id_req', true);
 
         $obj = $this->Requerimiento_model->verDetalle($id_req);
         
@@ -54,9 +54,9 @@ class Requerimiento extends CI_Controller{
     }
 
     public function actualizar_cantidad(){
-        $id_req   = $this->input->post("id_req");
-        $id_prod  = $this->input->post("id_prod");
-        $cantidad = $this->input->post("cantidad");
+        $id_req   = $this->input->post("id_req", true);
+        $id_prod  = $this->input->post("id_prod", true);
+        $cantidad = $this->input->post("cantidad", true);
 
         $obj = $this->Requerimiento_model->actualizarCantidad($id_req, $id_prod, $cantidad);
         
@@ -65,7 +65,7 @@ class Requerimiento extends CI_Controller{
     }
 
     public function aceptar_requerimiento(){
-        $id_req = $this->input->post("id_req");
+        $id_req = $this->input->post("id_req", true);
 
         $obj = $this->Requerimiento_model->aceptarRequerimiento($id_req);
 

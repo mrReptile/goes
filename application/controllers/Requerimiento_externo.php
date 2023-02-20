@@ -196,7 +196,12 @@ class Requerimiento_Externo extends CI_Controller
         $geq_desc = $this->session->userdata('geq_desc');
 
         // Se agrega el nuevo item de acuerdo al item
-        $geq_desc[] = $descripcion;
+        //$geq_desc[] = $descripcion;
+        $id = time();
+        $geq_desc[$id] = array(
+            'id' => $id,
+            'contenido' => $descripcion
+        );
 
         // se regresan los valores a la sesion
         $this->session->set_userdata('geq_desc', $geq_desc);
@@ -221,6 +226,17 @@ class Requerimiento_Externo extends CI_Controller
         }
     }
 
+    public function quitar_geq(){
+        $id = $this->input->post("id", true);
+
+        unset($_SESSION['geq_desc'][$id]);
+
+        $obj["resultado"] = true;
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
     public function eliminar_geq()
     {
         unset($_SESSION["geq_desc"]);
@@ -236,7 +252,13 @@ class Requerimiento_Externo extends CI_Controller
         $fiprotur_desc = $this->session->userdata('fiprotur_desc');
 
         // Se agrega el nuevo item de acuerdo al item
-        $fiprotur_desc[] = $descripcion;
+        // $fiprotur_desc[] = $descripcion;
+
+        $id = time();
+        $fiprotur_desc[$id] = array(
+            "id" => $id,
+            "contenido" => $descripcion
+        );
 
         // se regresan los valores a la sesion
         $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
@@ -259,6 +281,18 @@ class Requerimiento_Externo extends CI_Controller
             $this->output->set_content_type("application/json");
             $this->output->set_output(json_encode($obj));
         }
+    }
+
+    public function quitar_fiprotur()
+    {
+        $id = $this->input->post("id", true);
+
+        unset($_SESSION['fiprotur_desc'][$id]);
+
+        $obj["resultado"] = true;
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function eliminar_fiprotur()

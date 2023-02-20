@@ -36,12 +36,12 @@ class Agregar_inventario extends CI_Controller{
         $this->form_validation->set_rules('tipo_unidad', 'tipo_unidad', 'required');
         $this->form_validation->set_rules('cantidad', 'cantidad', 'required|numeric');
 
-        $num_orden = $this->input->post("num_orden");
-        $clave = $this->input->post("clave");
-        $desc = $this->input->post("desc");
-        $categoria = $this->input->post("categoria");
-        $tipo_unidad = $this->input->post("tipo_unidad");
-        $cantidad = $this->input->post("cantidad");
+        $num_orden = $this->input->post("num_orden", true);
+        $clave = $this->input->post("clave", true);
+        $desc = $this->input->post("desc", true);
+        $categoria = $this->input->post("categoria", true);
+        $tipo_unidad = $this->input->post("tipo_unidad", true);
+        $cantidad = $this->input->post("cantidad", true);
 
         //ahora se valida las reglas que se han escrito arriba se ejercen
         //de lo contrario mostra el mensaje de que hay un error en el formulario

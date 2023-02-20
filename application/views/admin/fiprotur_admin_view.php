@@ -97,9 +97,8 @@
                                         <div class="col-sm-8">
                                             <table id="tabla">
                                                 <thead>
-                                                    <tr>
                                                         <th>Descripción</th>
-                                                    </tr>
+                                                        <th>Borrar</th>
                                                 </thead>
                                                 <tbody>
 

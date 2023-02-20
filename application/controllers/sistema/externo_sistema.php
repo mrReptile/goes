@@ -35,12 +35,12 @@ class externo_sistema extends CI_Controller{
         $this->form_validation->set_rules("area", "area", "required|numeric");
 
         $id_empleado = $this->session->id_empleado;
-        $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
-        $nombreC = $this->input->post("nombreC");
-        $numeroC = $this->input->post("numeroC");
+        $presupuesto = $this->input->post("pres", true);
+        $justificacion = $this->input->post("jus", true);
+        $nombreC = $this->input->post("nombreC", true);
+        $numeroC = $this->input->post("numeroC", true);
         $presupuestoInt = intval($presupuesto);
-        $area = $this->input->post("area");
+        $area = $this->input->post("area", true);
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
         $validacion_archivo = true;
@@ -107,13 +107,13 @@ class externo_sistema extends CI_Controller{
         $this->form_validation->set_rules("area", "area", "required|numeric");
 
         $id_empleado = $this->session->id_empleado;
-        $presupuesto = $this->input->post("pres");
-        $justificacion = $this->input->post("jus");
-        $nombreC = $this->input->post("nombreC");
-        $numeroC = $this->input->post("numeroC");
-        $reunion = $this->input->post("reunion");
-        $proyecto = $this->input->post("proyecto");
-        $area = $this->input->post("area");
+        $presupuesto = $this->input->post("pres", true);
+        $justificacion = $this->input->post("jus", true);
+        $nombreC = $this->input->post("nombreC", true);
+        $numeroC = $this->input->post("numeroC", true);
+        $reunion = $this->input->post("reunion", true);
+        $proyecto = $this->input->post("proyecto", true);
+        $area = $this->input->post("area", true);
         $file_name = 'NA';
         $estatus = 'RECIBIDO';
         $validacion_archivo = true;
@@ -185,15 +185,21 @@ class externo_sistema extends CI_Controller{
     }
 
     public function agregar_descripcion_geq(){
-        $descripcion = $this->input->post("desc");
+        $descripcion = $this->input->post("desc", true);
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar
         $geq_desc = $this->session->userdata('geq_desc');
 
         // Se agrega el nuevo item de acuerdo al item
-        $geq_desc[] = $descripcion;
+        // $geq_desc[] = $descripcion;
 
+        $id = time();
+        $geq_desc[$id] = array(
+            'id' => $id,
+            'contenido' => $descripcion
+        );
+        
         // se regresan los valores a la sesion
         $this->session->set_userdata('geq_desc', $geq_desc);
 
@@ -216,20 +222,37 @@ class externo_sistema extends CI_Controller{
         }
     }
 
+    public function quitar_geq(){
+        $id = $this->input->post("id", true);
+
+        unset($_SESSION['geq_desc'][$id]);
+
+        $obj["resultado"] = true;
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
     public function eliminar_geq(){
         unset($_SESSION["geq_desc"]);
     }
 
     public function agregar_descripcion_fiprotur(){
 
-        $descripcion = $this->input->post("desc");
+        $descripcion = $this->input->post("desc", true);
 
         // Con la siguiente linea se guarda todo los que ya se hayan 
         // - guardado en el mismo, y la variable a la cual se le va a guardar
         $fiprotur_desc = $this->session->userdata('fiprotur_desc');
 
         // Se agrega el nuevo item de acuerdo al item
-        $fiprotur_desc[] = $descripcion;
+        // $fiprotur_desc[] = $descripcion;
+
+        $id = time();
+        $fiprotur_desc[$id] = array(
+            "id" => $id,
+            "contenido" => $descripcion
+        );
 
         // se regresan los valores a la sesion
         $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
@@ -251,6 +274,18 @@ class externo_sistema extends CI_Controller{
             $this->output->set_content_type("application/json");
             $this->output->set_output(json_encode($obj));
         }
+    }
+
+    public function quitar_fiprotur()
+    {
+        $id = $this->input->post("id", true);
+
+        unset($_SESSION['fiprotur_desc'][$id]);
+
+        $obj["resultado"] = true;
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function eliminar_fiprotur(){

@@ -96,10 +96,9 @@
                                         <label for=""><small>(Para agregar una descripción, presione el botón de más)</small></label>
                                         <div class="col-sm-8">
                                             <table id="tabla">
-                                                <thead>
-                                                    <tr>
+                                                <thead>                                                    
                                                         <th>Descripción</th>
-                                                    </tr>
+                                                        <th>Borrar</th>                                                    
                                                 </thead>
                                                 <tbody>
 

@@ -24,18 +24,18 @@ class Agregar_sistema extends CI_Controller{
 
     public function alta_usuario()
     {
-        $imagen = $this->input->post("image_name");
-        $noEmpleado = $this->input->post("no_empleado");
-        $direccion = $this->input->post("direccion");
-        $depto = $this->input->post("depto");
-        $nombre = $this->input->post("nombre");
-        $apaterno = $this->input->post("apaterno");
-        $amaterno = $this->input->post("amaterno");
-        $puesto = $this->input->post("puesto");
-        $plaza = $this->input->post("plaza");
-        $nivel_usuario = $this->input->post("nivel_usuario");
-        $correo = $this->input->post("correo");
-        $area = $this->input->post("area_usuario");
+        $imagen = $this->input->post("image_name", true);
+        $noEmpleado = $this->input->post("no_empleado", true);
+        $direccion = $this->input->post("direccion", true);
+        $depto = $this->input->post("depto", true);
+        $nombre = $this->input->post("nombre", true);
+        $apaterno = $this->input->post("apaterno", true);
+        $amaterno = $this->input->post("amaterno", true);
+        $puesto = $this->input->post("puesto", true);
+        $plaza = $this->input->post("plaza", true);
+        $nivel_usuario = $this->input->post("nivel_usuario", true);
+        $correo = $this->input->post("correo", true);
+        $area = $this->input->post("area_usuario", true);
 
         if($imagen == "" || $imagen == null){
 

@@ -39,10 +39,10 @@ class Orden_compra extends CI_Controller
 
     public function agregar_producto()
     {
-        $id_producto = $this->input->post("id_producto");
-        $clave = $this->input->post("clave");
-        $desc = $this->input->post("desc");
-        $cantidad = $this->input->post("cantidad");
+        $id_producto = $this->input->post("id_producto", true);
+        $clave = $this->input->post("clave", true);
+        $desc = $this->input->post("desc", true);
+        $cantidad = $this->input->post("cantidad", true);
 
         $this->form_validation->set_rules("cantidad", "cantidad", "required|numeric");
 
@@ -74,7 +74,7 @@ class Orden_compra extends CI_Controller
 
     public function eliminar_producto()
     {
-        $id_producto = $this->input->post("id_producto");
+        $id_producto = $this->input->post("id_producto", true);
 
         unset($_SESSION['cart_products'][$id_producto]);
     }
@@ -94,7 +94,7 @@ class Orden_compra extends CI_Controller
 
         $this->form_validation->set_rules('num_orden', 'Num_orden', 'required|numeric');
 
-        $num_orden = $this->input->post("num_orden");
+        $num_orden = $this->input->post("num_orden", true);
 
         if($this->form_validation->run()){
 
@@ -117,7 +117,7 @@ class Orden_compra extends CI_Controller
     }
 
     public function ver_detalle(){
-        $num_orden = $this->input->post("num_orden");
+        $num_orden = $this->input->post("num_orden", true);
 
         $obj = $this->orden_compra_model->verDetalle($num_orden);
 

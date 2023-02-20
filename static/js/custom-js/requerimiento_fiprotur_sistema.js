@@ -26,12 +26,30 @@ function cargar_datos(){
       $.each(obj, function(i, elemento){
         tabla.row
           .add([
-            elemento
+            elemento.contenido,
+            '<button class="btn btn-danger" type="button" onclick="quitar('+ elemento.id +')"><i class="fa fa-trash"></i></button>'
           ])
           .draw()
           .node();
       });
     }
+  });
+}
+
+function quitar(id){
+  $.ajax({ 
+    url      : base_url + 'sistema/externo_sistema/quitar_fiprotur',
+    method   : 'post',
+    dataType : 'json',
+    data     : { id : id },
+    success  : function(obj){
+      alertify.success('Se ha eliminado una descripción');
+      cargar_datos();
+    },
+    error    : function(){
+      alertify.error('Ha ocurrido un error');
+      cargar_datos();
+    } 
   });
 }
 

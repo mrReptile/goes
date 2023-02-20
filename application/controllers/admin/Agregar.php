@@ -31,12 +31,12 @@ class Agregar extends CI_Controller{
         $this->form_validation->set_rules('tipo_unidad', 'Unidad', 'required');
         $this->form_validation->set_rules('cantidad', 'Cantidad', 'required|numeric');
 
-        $num_orden = $this->input->post('num_orden');
-        $clave = $this->input->post('clave');
-        $desc = $this->input->post('desc');
-        $categoria = $this->input->post('categoria');
-        $tipo_unidad = $this->input->post('tipo_unidad');
-        $cantidad = $this->input->post('cantidad');
+        $num_orden = $this->input->post('num_orden', true);
+        $clave = $this->input->post('clave', true);
+        $desc = $this->input->post('desc', true);
+        $categoria = $this->input->post('categoria', true);
+        $tipo_unidad = $this->input->post('tipo_unidad', true);
+        $cantidad = $this->input->post('cantidad', true);
 
         if($this->form_validation->run()){
 

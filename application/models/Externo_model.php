@@ -28,7 +28,7 @@ class Externo_model extends CI_Model
 
                 $this->db->query("CALL guardar_desc(?, ?)", array(
                     $idExterno,
-                    $desc
+                    $desc["contenido"]
                 ));
             }
 
@@ -72,7 +72,7 @@ class Externo_model extends CI_Model
 
                 $this->db->query("CALL guardar_desc(?, ?)", array(
                     $idExterno,
-                    $desc
+                    $desc["contenido"]
                 ));
             }
 

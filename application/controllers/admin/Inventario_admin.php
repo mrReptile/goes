@@ -31,7 +31,7 @@ class Inventario_admin extends CI_Controller {
     }
 
     public function detalle_producto(){
-        $id_producto = $this->input->post("id_producto");
+        $id_producto = $this->input->post("id_producto", true);
 
         $obj = $this->Inventario_model->detalleProducto($id_producto);
       
@@ -57,12 +57,12 @@ class Inventario_admin extends CI_Controller {
         $this->form_validation->set_rules("unidad_modal", "Unidad", "required");
         $this->form_validation->set_rules("saldo_modal", "saldo_modal", "required|numeric");
 
-        $id_producto = $this->input->post("btn");
-        $clave = $this->input->post("clave_modal");
-        $categoria = $this->input->post("categoria_modal");
-        $descripcion = $this->input->post("desc_modal");
-        $unidad = $this->input->post("unidad_modal");
-        $saldo = $this->input->post("saldo_modal");
+        $id_producto = $this->input->post("btn", true);
+        $clave = $this->input->post("clave_modal", true);
+        $categoria = $this->input->post("categoria_modal", true);
+        $descripcion = $this->input->post("desc_modal", true);
+        $unidad = $this->input->post("unidad_modal", true);
+        $saldo = $this->input->post("saldo_modal", true);
 
         if( $this->form_validation->run() ){
 
@@ -93,7 +93,7 @@ class Inventario_admin extends CI_Controller {
     }
 
     public function baja_producto(){
-        $id_prod = $this->input->post("btn_baja");
+        $id_prod = $this->input->post("btn_baja", true);
 
         $obj = $this->Inventario_model->bajaProducto($id_prod);
         

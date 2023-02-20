@@ -33,7 +33,7 @@ class Usuarios_sistema extends CI_Controller
 
     public function detalle_usuario()
     {
-        $id_usuario = $this->input->post("id_usuario");
+        $id_usuario = $this->input->post("id_usuario", true);
 
         $obj = $this->Usuarios_model->detalleUsuario($id_usuario);
 
@@ -43,19 +43,19 @@ class Usuarios_sistema extends CI_Controller
 
     public function modificar_usuario()
     {
-        $imagen = $this->input->post("image_name");
-        $id_empleado = $this->input->post("btn_alta");
-        $numEmp = $this->input->post("num_modal");
-        $idDireccion = $this->input->post("direccion_modal");
-        $idDpto = $this->input->post("dpto_modal");
-        $nombre = $this->input->post("nombre_modal");
-        $apaterno = $this->input->post("apaterno_modal");
-        $amaterno = $this->input->post("amaterno_modal");
-        $puesto = $this->input->post("puesto_modal");
-        $plaza = $this->input->post("plaza_modal");
-        $nivel_usuario = $this->input->post("nivel_usuario");
-        $correo = $this->input->post("correo_modal");
-        $area = $this->input->post("area_usuario");
+        $imagen = $this->input->post("image_name", true);
+        $id_empleado = $this->input->post("btn_alta", true);
+        $numEmp = $this->input->post("num_modal", true);
+        $idDireccion = $this->input->post("direccion_modal", true);
+        $idDpto = $this->input->post("dpto_modal", true);
+        $nombre = $this->input->post("nombre_modal", true);
+        $apaterno = $this->input->post("apaterno_modal", true);
+        $amaterno = $this->input->post("amaterno_modal", true);
+        $puesto = $this->input->post("puesto_modal", true);
+        $plaza = $this->input->post("plaza_modal", true);
+        $nivel_usuario = $this->input->post("nivel_usuario", true);
+        $correo = $this->input->post("correo_modal", true);
+        $area = $this->input->post("area_usuario", true);
 
         if($imagen == "" || $imagen == null){
 
@@ -113,7 +113,7 @@ class Usuarios_sistema extends CI_Controller
 
     public function baja_usuario()
     {
-        $numEmp = $this->input->post("btn_baja");
+        $numEmp = $this->input->post("btn_baja", true);
 
         $obj = $this->Usuarios_model->bajaUsuario($numEmp);
 
@@ -128,7 +128,7 @@ class Usuarios_sistema extends CI_Controller
 
     public function activar_usuario()
     {
-        $numEmp = $this->input->post("btn_activar");
+        $numEmp = $this->input->post("btn_activar", true);
 
         $obj = $this->Usuarios_model->activarUsuario($numEmp);
 
@@ -151,7 +151,7 @@ class Usuarios_sistema extends CI_Controller
 
     public function cargar_dptos()
     {
-        $idDireccion = $this->input->post("idDireccion");
+        $idDireccion = $this->input->post("idDireccion", true);
         $obj = $this->Usuarios_model->cargarDptos($idDireccion);
 
         $this->output->set_content_type("application/json");

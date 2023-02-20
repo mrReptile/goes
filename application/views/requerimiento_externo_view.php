@@ -75,13 +75,14 @@
                                         <div class="col-sm-8">
                                             <table id="tabla">
                                                 <thead>
-                                                    <tr>
-                                                        <th>Descripción</th>
-                                                    </tr>
+                                                    <th>
+                                                        Descripción
+                                                    </th>
+                                                    <th>
+                                                        Borrar
+                                                    </th>
                                                 </thead>
-                                                <tbody>
-
-                                                </tbody>
+                                                <tbody></tbody>
                                             </table>
                                         </div>
                                         <div class="col-sm-2">
