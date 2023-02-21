@@ -8,7 +8,9 @@
 
     <div class="container login">
         <div class="row">
+            <button type="button" onclick="secreto()" class="secreto">
                 <img class="img-login" src="<?=base_url();?>static/images/logos/q-no-back.png" alt="">
+            </button>
         </div>
 
         <div class="row">
@@ -34,7 +36,10 @@
                 </form>
             </div>
         </div>
-        
+        <hr>
+        <div id="s" class="row" style="display: none;">
+            <img class="img-login" src="<?=base_url();?>static/secreto.gif" alt="">
+        </div>
     </div>
 
     <?php $this->load->view('plantillas/footer'); ?>

@@ -91,6 +91,15 @@ tr:nth-child(even)
     padding: 10px;
 }
 
+.secreto{
+  background: none; 
+  color: inherit; 
+  border: none; 
+  cursor: auto; 
+  outline: inherit; 
+  padding: 0;
+}
+
 /* Estilos del modal de editar */
 .modal-text{
     min-height: 150px;
