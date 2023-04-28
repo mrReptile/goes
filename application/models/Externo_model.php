@@ -319,4 +319,50 @@ class Externo_model extends CI_Model
 
         return $obj;
     }
+
+    public function aprobacionFinal($folio){
+        $query = $this->db->query("CALL aprobacion_final(?)", $folio);
+
+        if($this->db->affected_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha aporbado el requerimiento";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "No se ha aprobado el requerimiento";
+        }
+
+        return $obj;
+    }
+
+    public function graficaAdmvos(){
+        $query = $this->db->query("CALL grafica_admvos()");
+
+        return $query->result();
+    }
+
+    public function admvosTotal(){
+        $query = $this->db->query("CALL grafica_2()");
+
+        return $query->result();
+    }
+
+    public function cargarHistorialArea($id_area){
+        $query = $this->db->query("CALL cargar_historial_area(?)", $id_area);
+
+        return $query->result();
+    }
+
+    public function eliminarExterno($folio){
+        $query = $this->db->query("call eliminar_externo(?)", $folio);
+
+        if($this->db->affected_rows() > 0){
+            $obj["mensaje"] = "Se ha eliminado el requerimiento";
+        }
+        else{
+            $obj["mensaje"] = "Ha ocurrido un error al eliminar el requerimiento";
+        }
+
+        return $obj;
+    }
 }

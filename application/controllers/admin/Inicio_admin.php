@@ -20,5 +20,9 @@ class Inicio_admin extends CI_Controller {
     public function index(){
         $this->load->view('admin/admin_inicio_view');
     }
+	
+	public function ayuda(){
+		$this->load->view('admin/ayuda_admin');
+	}
 
 }

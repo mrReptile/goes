@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <?php $this->load->view('plantillas/sidebar'); ?>
+    <?php $this->load->view('plantillas/sideBar'); ?>
 
     <section class="content">
         <?php $this->load->view('plantillas/headerBar'); ?>
@@ -18,13 +18,13 @@
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
                 <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
-                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
                 <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
-                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
@@ -105,9 +105,10 @@
     <!-- fin modal de detalle -->
 
     <!-- modal para aprobar(solo financiero) -->
-    <div id="aprobar-modal" class="modal fade" role="dialog">
+    <div id="aprobar-modal" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-size">
             <form id="form_aprobar" name="form_aprobar" action="<?= base_url(); ?>consulta_externo/aprobar" method="post" role="form">
+				<!-- <input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" > -->
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -191,9 +192,10 @@
     <!-- fin modal aprobar -->
 
     <!-- modal para rechazar -->
-    <div id="rechazar_modal" class="modal fade" role="dialog">
+    <div id="rechazar_modal" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-size">
             <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>consulta_externo/rechazar_externo" method="post" role="form">
+				<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4>Rechazar requerimiento</h4>

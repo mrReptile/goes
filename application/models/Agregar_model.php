@@ -3,7 +3,9 @@
 class Agregar_model extends CI_Model{
 
     public function alta_usuario($data){
-        $query = $this->db->query("CALL alta_usuario(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
+
+        $contrasenia = password_hash("turismo", PASSWORD_DEFAULT); 
+        $query = $this->db->query("CALL alta_usuario(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
                 $data["numEmp"],
                 $data["direccion"],
                 $data["nombre"],
@@ -14,6 +16,7 @@ class Agregar_model extends CI_Model{
                 $data["imagen"],
                 $data["plaza"],
                 $data["usuario"],
+                $contrasenia,
                 $data["correo"],
                 $data["area"]
         ));

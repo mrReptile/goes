@@ -30,7 +30,9 @@ class Agregar extends CI_Controller{
         $this->form_validation->set_rules('categoria', 'Categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'Unidad', 'required');
         $this->form_validation->set_rules('cantidad', 'Cantidad', 'required|numeric');
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token");
         $num_orden = $this->input->post('num_orden', true);
         $clave = $this->input->post('clave', true);
         $desc = $this->input->post('desc', true);
@@ -38,7 +40,7 @@ class Agregar extends CI_Controller{
         $tipo_unidad = $this->input->post('tipo_unidad', true);
         $cantidad = $this->input->post('cantidad', true);
 
-        if($this->form_validation->run()){
+        if($this->form_validation->run() && $token === $_SESSION["token"]){
 
             $data = array(
                 'num_orden' => $num_orden, 

@@ -24,7 +24,7 @@ function cargar_datos() {
 				tabla.row
 					.add([
 						elemento.idExterno,
-						elemento.fecha_recibido,
+						elemento.fecha_formato,
 						elemento.justificacion,
 						elemento.estatus,
 						elemento.tipo,

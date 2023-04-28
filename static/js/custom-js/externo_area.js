@@ -45,7 +45,7 @@ function cargar_datos() {
 						.add([
 							elemento.idExterno,
 							elemento.solicitante,
-							elemento.fecha_recibido,
+							elemento.fecha_formato,
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
 								elemento.idExterno +
 								')"><i class="fa fa-eye"></i></button>',
@@ -63,7 +63,7 @@ function cargar_datos() {
 						.add([
 							elemento.idExterno,
 							elemento.solicitante,
-							elemento.fecha_recibido,
+							elemento.fecha_formato,
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
 								elemento.idExterno +
 								')"><i class="fa fa-eye"></i></button>',

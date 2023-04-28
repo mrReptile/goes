@@ -31,7 +31,7 @@ $(document).ready(function(){
 						.add([
 							elemento.idExterno,
 							elemento.solicitante,
-							elemento.fecha_recibido
+							elemento.fecha_formato
 						])
 						.draw()
 						.node();
@@ -40,7 +40,7 @@ $(document).ready(function(){
 						.add([
 							elemento.idExterno,
 							elemento.solicitante,
-							elemento.fecha_recibido
+							elemento.fecha_formato
 						])
 						.draw()
 						.node();

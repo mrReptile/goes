@@ -8,7 +8,7 @@ class Orden_compra extends CI_Controller
     {
         parent::__construct();
 
-        $this->load->model("orden_compra_model");
+        $this->load->model("Orden_compra_model");
         $this->load->library("form_validation");
 
         if (!$this->session->userdata('sesion_activa')) {
@@ -29,7 +29,7 @@ class Orden_compra extends CI_Controller
     }
 
     public function cargar_ordenes(){
-        $obj = $this->orden_compra_model->cargarOrdenes();
+        $obj = $this->Orden_compra_model->cargarOrdenes();
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -93,12 +93,14 @@ class Orden_compra extends CI_Controller
     public function guardar_orden(){
 
         $this->form_validation->set_rules('num_orden', 'Num_orden', 'required|numeric');
+		$this->form_validation->set_rules("token", "token", "required");
 
         $num_orden = $this->input->post("num_orden", true);
+		$token = $this->input->post("token", true);
 
-        if($this->form_validation->run()){
+        if($this->form_validation->run() && $token === $_SESSION["token"]){
 
-            $obj = $this->orden_compra_model->guardarOrden($num_orden, $_SESSION["cart_products"]);
+            $obj = $this->Orden_compra_model->guardarOrden($num_orden, $_SESSION["cart_products"]);
 
             if( $obj["resultado"] ){
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
@@ -119,7 +121,7 @@ class Orden_compra extends CI_Controller
     public function ver_detalle(){
         $num_orden = $this->input->post("num_orden", true);
 
-        $obj = $this->orden_compra_model->verDetalle($num_orden);
+        $obj = $this->Orden_compra_model->verDetalle($num_orden);
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));

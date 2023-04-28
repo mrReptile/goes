@@ -1,5 +1,5 @@
     <!-- JQuery v1.9.1 -->
-    <script src="<?= base_url(); ?>static/js/jquery/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="<?= base_url(); ?>static/js/jquery/jquery-3.6.3.min.js" type="text/javascript"></script>
     <script src="<?= base_url(); ?>static/js/plugins/underscore/underscore-min.js"></script>
 
     <!-- Bootstrap -->

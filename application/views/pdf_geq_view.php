@@ -97,15 +97,13 @@ foreach ($cuentas as $cuenta) {
 $pdf->SetFont('Arial', '', 8);
 $pdf->Ln(10);
 $pdf->Cell(92, 7, mb_convert_encoding(($obj[0]->direccion), 'windows-1252', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Cell(92, 7, mb_convert_encoding("Unidad de Apoyo Administrativo", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding("Mtro. Cristofer Merlos Montes", 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 6);
 $pdf->Ln(40);
-$pdf->Cell(92, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Ln(5);
-$pdf->Cell(92, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Ln(5);
-$pdf->Cell(92, 7, mb_convert_encoding("AUTORIZADO: " . $obj[0]->fecha_aprobado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("AUTORIZADO: " . $obj[0]->fecha_aprobado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 $pdf->output();

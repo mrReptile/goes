@@ -25,13 +25,13 @@
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
-          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
         <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
-          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
@@ -60,6 +60,7 @@
   <div id="editar" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
       <form id="form" name="form" role="form" action="<?= base_url(); ?>sistema/inventario_inactivo/modificar_producto" method="post">
+	  <input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>

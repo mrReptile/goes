@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <?php $this->load->view('plantillas/sidebar'); ?>
+    <?php $this->load->view('plantillas/sideBar'); ?>
 
     <section class="content">
         <?php $this->load->view('plantillas/headerBar'); ?>
@@ -18,13 +18,13 @@
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
                 <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
-                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
                 <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
-                    <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
@@ -104,9 +104,10 @@
     <!-- fin modal de detalle -->
 
     <!-- modal para editar geq-->
-    <div id="editar_modal_geq" class="modal fade" role="dialog">
+    <div id="editar_modal_geq" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-size">
             <form id="form_editar_geq" name="form_editar_geq" action="<?= base_url(); ?>consulta_externo/reenviar" method="post" role="form" enctype="multipart/form-data">
+				<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -195,9 +196,10 @@
     <!-- fin modal editar geq -->
 
     <!-- modal para editar fiprotur-->
-    <div id="editar_modal_fiprotur" class="modal fade" role="dialog">
+    <div id="editar_modal_fiprotur" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-size">
             <form id="form_editar_fiprotur" name="form_editar_fiprotur" action="<?= base_url(); ?>consulta_externo/reenviar_fiprotur" method="post" role="form" enctype="multipart/form-data">
+				<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button class="close" data-dismiss="modal">&times;</button>

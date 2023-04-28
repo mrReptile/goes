@@ -35,7 +35,9 @@ class Agregar_inventario extends CI_Controller{
         $this->form_validation->set_rules('categoria', 'categoria', 'required');
         $this->form_validation->set_rules('tipo_unidad', 'tipo_unidad', 'required');
         $this->form_validation->set_rules('cantidad', 'cantidad', 'required|numeric');
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token", true);
         $num_orden = $this->input->post("num_orden", true);
         $clave = $this->input->post("clave", true);
         $desc = $this->input->post("desc", true);
@@ -45,7 +47,7 @@ class Agregar_inventario extends CI_Controller{
 
         //ahora se valida las reglas que se han escrito arriba se ejercen
         //de lo contrario mostra el mensaje de que hay un error en el formulario
-        if($this->form_validation->run()){
+        if($this->form_validation->run() && $token === $_SESSION["token"]){
          
             $data = array(
                 'num_orden' => $num_orden,

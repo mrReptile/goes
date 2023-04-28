@@ -56,7 +56,9 @@ class Inventario_inactivo extends CI_Controller {
         $this->form_validation->set_rules("desc_modal", "desc_modal", "required");
         $this->form_validation->set_rules("unidad_modal", "Unidad", "required");
         $this->form_validation->set_rules("saldo_modal", "saldo_modal", "required|numeric");
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token");
         $id_producto = $this->input->post("btn", true);
         $clave = $this->input->post("clave_modal", true);
         $categoria = $this->input->post("categoria_modal", true);
@@ -64,7 +66,7 @@ class Inventario_inactivo extends CI_Controller {
         $unidad = $this->input->post("unidad_modal", true);
         $saldo = $this->input->post("saldo_modal", true);
 
-        if( $this->form_validation->run() ){
+        if($this->form_validation->run() && $token === $_SESSION["token"]){
 
             $data = array(
                 'id_prod'     => $id_producto,

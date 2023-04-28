@@ -102,8 +102,9 @@ class Requerimiento extends CI_Controller{
     public function guardar()
     {
         $obs = $this->input->post('obs', true);
+		$token = $this->input->post("token");
         
-        if(isset($_SESSION["cart_products"])){
+        if(isset($_SESSION["cart_products"]) && $token === $_SESSION["token"]){
 
          
             ( empty(trim($obs)) ) ? $obs = "Ninguna" : $obs = $this->input->post('obs');

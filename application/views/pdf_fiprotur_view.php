@@ -2,8 +2,8 @@
 ////////////////// variables definidad en caso de////////////////////////////////////
 //unicamente para el año dinamico del folio
 $year = date("Y");
-$sesion_celebrada = '4ta';
-$fecha_sesion = '18 de octubre del 2022';
+$sesion_celebrada = '1a';
+$fecha_sesion = '31 de enero del 2023';
 ////////////////////////////////////////////////////////////////////////////////////
 
 include "static/fpdf/fpdf.php";
@@ -70,7 +70,7 @@ $pdf->Ln(5);
 $pdf->Cell(185, 7, mb_convert_encoding("Justificación", 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
 $width = $w[1];
 $line_height = 6;
-$pdf->SetFont('Arial', '', 10);
+$pdf->SetFont('Arial', '', 9);
 $pdf->MultiCell(185, (ceil(($pdf->GetStringWidth(1) / $width)) * $line_height), mb_convert_encoding($obj[0]->justificacion, 'ISO-8859-1', 'UTF-8'), 1, 'L', 0);
 //cuerpo
 $pdf->Cell(185, 6,);
@@ -114,17 +114,16 @@ $pdf->Ln(5);
 $pdf->Cell(92, 7, mb_convert_encoding("A T E N T A M E N T E", 'ISO-8859-1', 'UTF-8'), 0, 1, 'L', 0);
 $pdf->Cell(92, 7, mb_convert_encoding('"Querétaro juntos adelante"', 'ISO-8859-1', 'UTF-8'), 0, 1, 'L', 0);
 $pdf->Ln(10);
-$pdf->MultiCell(65, 7, mb_convert_encoding("C. Gerardo Vázquez Mellado Solezzi", 'ISO-8859-1','UTF-8'));
-$pdf->MultiCell(70, 7, mb_convert_encoding("SECRETARIO SUPLENTE DEL COMITÉ TÉCNICO", 'ISO-8859-1','UTF-8'));
-$pdf->Cell(92, 7, mb_convert_encoding('c.c.p. Lic. Adriana Vega Vazquez Mellado  / Minutario', 'ISO-8859-1', 'UTF-8'), 0, 1, 'L', 0);
+$pdf->MultiCell(65, 7, mb_convert_encoding("C. Adriana Vega Vazquez Mellado", 'ISO-8859-1','UTF-8'));
+$pdf->MultiCell(70, 7, mb_convert_encoding("Secretario Suplente del Comité Técnico", 'ISO-8859-1','UTF-8'));
+//$pdf->Cell(92, 7, mb_convert_encoding('c.c.p. Lic. Adriana Vega Vazquez Mellado  / Minutario', 'ISO-8859-1', 'UTF-8'), 0, 1, 'L', 0);
+$pdf->Cell(92, 7, mb_convert_encoding('c.c.p. Minutario', 'ISO-8859-1', 'UTF-8'), 0, 1, 'L', 0);
 
 //cabecera
 $pdf->SetFont('Arial', '', 6);
 $pdf->Ln(10);
-$pdf->Cell(20, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Ln(5);
-$pdf->Cell(30, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
-$pdf->Ln(5);
-$pdf->Cell(30, 7, mb_convert_encoding("AUTORIZADO: " . $obj[0]->fecha_aprobado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("RECIBIDO: " . $obj[0]->fecha_recibido, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("PREAUTORIZACIÓN: " . $obj[0]->fecha_revisado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
+$pdf->Cell(50, 7, mb_convert_encoding("AUTORIZADO: " . $obj[0]->fecha_aprobado, 'ISO-8859-1', 'UTF-8'), 0, 0, 'L', 0);
 
 $pdf->output();

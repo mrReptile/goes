@@ -5,8 +5,8 @@
 /********************************
 Preloader
 ********************************/
-$(window).load(function() {
-  $('.loading-container').fadeOut(1000, function() {
+$(window).on(function() {
+  $('.loading-container').fadeOut("slow", function() {
 	$(this).remove();
   });
 });	

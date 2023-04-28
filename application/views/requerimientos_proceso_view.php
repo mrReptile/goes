@@ -21,13 +21,13 @@
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
-          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
         <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
-          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 

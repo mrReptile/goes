@@ -179,9 +179,9 @@ class consulta_externo_sistema extends CI_Controller{
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "*",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -264,9 +264,9 @@ class consulta_externo_sistema extends CI_Controller{
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "*",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -309,5 +309,38 @@ class consulta_externo_sistema extends CI_Controller{
         redirect('sistema/consulta_externo_sistema');
     }
 
+    public function grafica_admvos(){
+        $obj = $this->Externo_model->graficaAdmvos();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function admvos_total(){
+        $obj = $this->Externo_model->admvosTotal();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function historial_area(){
+        $this->load->view('sistema/completo_sistema_view');
+    }
+
+    public function cargar_historial_area(){
+        $obj = $this->Externo_model->cargarHistorialArea($_SESSION["idArea"]);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function eliminar_externo(){
+        $folio = $this->input->post("folio");
+
+        $obj = $this->Externo_model->eliminarExterno($folio);
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
 
 }

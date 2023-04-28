@@ -27,18 +27,19 @@
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
         <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
-          <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
         <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
-          <a href="#" class="close" data-dismiss="alert" class="close">&times;</a>
+          <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
 
       <div class="col col-md-12" >
         <form action="<?= base_url(); ?>admin/Orden_compra/guardar_orden" method="post" role="form">
+		<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
           <div class="col col-md-2" style="width: 100%; width: auto;">
             <input id="num_orden" name="num_orden" type="text" class="form-control" placeholder="NO. de orden" required>
           </div>

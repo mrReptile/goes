@@ -93,10 +93,12 @@ class Orden_compra extends CI_Controller
     public function guardar_orden(){
 
         $this->form_validation->set_rules('num_orden', 'Num_orden', 'required|numeric');
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token", true);
         $num_orden = $this->input->post("num_orden", true);
 
-        if($this->form_validation->run()){
+        if($this->form_validation->run() && $token === $_SESSION["token"]){
 
             $obj = $this->orden_compra_model->guardarOrden($num_orden, $_SESSION["cart_products"]);
 

@@ -46,7 +46,7 @@ function cargar_datos() {
 					tabla.row
 						.add([
 							elemento.idExterno,
-							elemento.fecha_recibido,
+							elemento.fecha_formato,
 							elemento.estatus,
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
 								elemento.idExterno +
@@ -62,7 +62,7 @@ function cargar_datos() {
 					tabla.row
 						.add([
 							elemento.idExterno,
-							elemento.fecha_recibido,
+							elemento.fecha_formato,
 							elemento.estatus,
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
 								elemento.idExterno +
@@ -129,10 +129,10 @@ function cargar_areas() {
 
 function llenar_areas(item, index) {
 	$("#area").append(
-		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+		"<option value='" + item.idArea + "'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
 	);
 	$("#area_fiprotur").append(
-		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+		"<option value='" + item.idArea + "'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
 	);
 }
 

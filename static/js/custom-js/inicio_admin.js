@@ -1,4 +1,6 @@
 var tabla;
+google.charts.load("current", { packages: ["corechart", "table"] });
+google.charts.setOnLoadCallback(drawChart);
 
 $(document).ready(function () {
 	tabla = $("#tabla").DataTable({
@@ -13,8 +15,6 @@ $(document).ready(function () {
 	});
 
 	cargar_datos();
-	cargar_grafica();
-	//setInterval(cargar_grafica, 60000);
 });
 
 function cargar_datos() {
@@ -36,71 +36,37 @@ function cargar_datos() {
 	});
 }
 
-function cargar_grafica() {
+function drawChart() {
 
-    $.ajax({
-        "url"      : base_url + "admin/requerimiento/cargar_grafica",
-        "datatype" : "json",
-        "success"  : function(obj){
+	$.ajax({
+		url: base_url + "admin/requerimiento/cargar_grafica",
+		datatype: "json",
+		success: function (obj) {
+			var completo = parseFloat(obj[0].completo);
+			var proceso = parseFloat(obj[0].proceso);
 
-            mostrar(obj[0].completo, obj[0].proceso);
+			// Define the chart to be drawn.
+			var data = new google.visualization.DataTable();
+			data.addColumn("string", "Element");
+			data.addColumn("number", "Value");
+			data.addRows([
+				["Completos", completo],
+				["Pendientes", proceso]
+			]);
 
-        }
-    });
-
-}
-
-function mostrar(completo, proceso){
-    	// Create the chart
-	Highcharts.chart("container", {
-		chart: {
-			type: "pie",
-		},
-		title: {
-			text: "Requerimientos",
-		},
-		subtitle: {
-			text: "Visualiza los que se han autorizado y los que estan pendientes",
-		},
-
-		accessibility: {
-			announceNewData: {
-				enabled: true,
-			},
-		},
-
-		plotOptions: {
-			series: {
-				dataLabels: {
-					enabled: true,
-					format: "{point.name}: {point.y}",
-				},
-			},
-		},
-
-		tooltip: {
-			headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
-			pointFormat:
-				'<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b> en total <br/>',
-		},
-
-		series: [
-			{
-				name: "Requerimientos",
-				colorByPoint: true,
-				data: [
-					{
-						name: "Completos",
-						y: parseInt(completo),
-						drilldown: "Chrome",
-					},
-                    {
-						name: "Pendientes",
-						y: parseInt(proceso),
-						drilldown: "Chrome",
-					},
-				],
-			},
-		],
+			var options = {
+				title: "Requerimientos de Almacen",
+				width: 930,
+				height: 500,
+				is3D: true,
+				colors: ["#00FF00", "#e74c3c"]
+			};
+			// Instantiate and draw the chart.
+			var chart = new google.visualization.PieChart(
+				document.getElementById("myPieChart")
+			);
+			chart.draw(data, options);
+		}
 	});
+
 }

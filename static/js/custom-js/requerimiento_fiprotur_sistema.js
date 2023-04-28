@@ -65,7 +65,7 @@ function cargar_areas(){
 
 function llenar_areas(item, index){
   $("#area").append(
-    "<option value='"+ item.idArea +"'>" + item.area + "</option>"
+    "<option value='"+ item.idArea +"'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
   );
 }
 

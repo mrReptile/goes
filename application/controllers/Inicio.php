@@ -17,4 +17,9 @@ class Inicio extends CI_Controller {
 	{
 			$this->load->view('inicio_view.php');
 	}
+	
+	public function ayuda(){
+			$this->load->view('ayuda_view');
+	}
+	
 }

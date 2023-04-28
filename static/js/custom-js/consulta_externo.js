@@ -20,11 +20,11 @@ function cargar_datos(){
         success  : function(obj){
 
             tabla.clear().draw();
-
             $.each(obj, function(i, elemento){
+                
                 tabla.row.add([
                     elemento.idExterno,
-                    elemento.fecha_recibido,
+                    elemento.fecha_formato,
                     elemento.justificacion,
                     elemento.estatus,
                     elemento.tipo,

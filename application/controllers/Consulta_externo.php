@@ -120,7 +120,9 @@ class Consulta_externo extends CI_Controller
         $this->form_validation->set_rules('jus_editar', 'jus_editar', 'required');
         $this->form_validation->set_rules('nombreC_editar', 'nombreC_editar', 'required');
         $this->form_validation->set_rules('numeroC_editar', 'numeroC_editar', 'required');
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token");
         $folio = $this->input->post("folio", true);
         $area = $this->input->post("area", true);
         $presupuesto = $this->input->post("pres_editar", true);
@@ -136,9 +138,9 @@ class Consulta_externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
+            'allowed_types' => "*",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -153,7 +155,7 @@ class Consulta_externo extends CI_Controller
             }
         }
 
-        if ($this->form_validation->run() && $validacion_archivo) {
+        if ($this->form_validation->run() && $validacion_archivo && $token === $_SESSION["token"]) {
 
             $data = array(
                 'folio'         => $folio,
@@ -204,7 +206,9 @@ class Consulta_externo extends CI_Controller
         $this->form_validation->set_rules('jus_editar_fiprotur', 'jus_editar_fiprotur', 'required');
         $this->form_validation->set_rules('nombreC_editar_fiprotur', 'nombreC_editar_fiprotur', 'required');
         $this->form_validation->set_rules('numeroC_editar_fiprotur', 'numeroC_editar_fiprotur', 'required');
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token");
         $folio = $this->input->post("folio_fiprotur", true);
         $area = $this->input->post("area_fiprotur", true);
         $proyecto = $this->input->post("proyectos", true);
@@ -221,9 +225,9 @@ class Consulta_externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|dot|dotx|docm|dotm",
+            'allowed_types' => "*",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -238,7 +242,7 @@ class Consulta_externo extends CI_Controller
             }
         }
 
-        if ($this->form_validation->run() && $validacion_archivo) {
+        if ($this->form_validation->run() && $validacion_archivo && $token === $_SESSION["token"]) {
 
             $data = array(
                 'folio'         => $folio,
@@ -278,16 +282,23 @@ class Consulta_externo extends CI_Controller
     {
         $folio = $this->input->post("folio", true);
         $obs = $this->input->post("obs");
+		$token = $this->input->post("token");
 
         if (!isset($obs) || trim($obs) == '') {
             $this->session->set_flashdata("mensaje_error", "Error al rechazar, se debe agregar una observación");
         } else {
-            $obj = $this->Externo_model->rechazarExterno($folio, $obs);
-
-            if ($obj["resultado"])
-                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-            else
-                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+			
+			if($token === $_SESSION["token"]){
+				$obj = $this->Externo_model->rechazarExterno($folio, $obs);
+				
+				if ($obj["resultado"])
+					$this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+				else
+					$this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+			}
+			else{
+				$this->session->set_flashdata("mensaje_error", 'Error en el formulario de rechazar');
+			}
         }
 
         redirect('consulta_externo/externo_area');
@@ -295,7 +306,6 @@ class Consulta_externo extends CI_Controller
 
     public function revisar()
     {
-
         $folio = $this->input->post("folio", true);
 
         $obj = $this->Externo_model->revisarExterno($folio);
@@ -377,4 +387,36 @@ class Consulta_externo extends CI_Controller
     {
         unset($_SESSION["cuenta_monto"]);
     }
+
+    public function finalizar(){
+        $this->load->view('finalizar_view');
+    }
+
+    public function cargar_todos(){
+        $obj = $this->Externo_model->cargarTodos();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function aprobacion_final(){
+        $folio = $this->input->post("folio", true);
+
+        $obj = $this->Externo_model->aprobacionFinal($folio);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function historial_area(){
+        $this->load->view('completo_view');
+    }
+
+    public function cargar_historial_area(){
+        $obj = $this->Externo_model->cargarHistorialArea($_SESSION["idArea"]);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
 }

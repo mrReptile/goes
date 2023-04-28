@@ -27,10 +27,14 @@ function cargar_datos() {
 						elemento.nombre_completo,
 						elemento.fecha_recibido,
 						elemento.estatus,
+						elemento.area,
 						elemento.tipo,
 						'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
 							elemento.idExterno +
-							')"><i class="fa fa-eye"></i></button>',
+						')"><i class="fa fa-eye"></i></button>',
+						'<button class="btn btn-danger" onclick="eliminar('+ 
+							elemento.idExterno +
+						')"><i class="fa fa-x"></i></button>'
 					])
 					.draw()
 					.node();
@@ -71,5 +75,21 @@ function cargar_detalle(folio) {
 				document.getElementById("btn_archivo").href = "";
 			}
 		},
+	});
+}
+
+function eliminar(folio){
+	$.ajax({
+		url      : base_url + "sistema/consulta_externo_sistema/eliminar_externo",
+		type     : "post",
+		datatype : "json",
+		data     : { folio : folio },
+		success  : function(obj){
+			alertify.success(obj.mensaje);
+			cargar_datos();
+		},
+		error : function(){
+			alertify.error("Error en la red");
+		}
 	});
 }

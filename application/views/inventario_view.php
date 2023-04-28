@@ -20,7 +20,8 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Almacén (Papelería, café, limpieza, consumibles)</h1>
+        <h1>Requerimiento de almacén (Papelería, café, limpieza, consumibles)</h1>
+        <p>Busca el artículo que deseas agregar a tu requerimiento de almacen, puede ser con el buscador de la aplicación o puedes filtrar por categoría para ver las opciones disponibles, da clic en el símbolo "+" para agregar la cantidad de artículos, una vez que hayas agregado todo lo que necesitas, da clic en "Enviar requerimiento" para revisar lo que has agregado, cuando hayas terminado solo da clic en Enviar.</p>
       </div>
 
       <table id="tabla" class="display dt-responsive">

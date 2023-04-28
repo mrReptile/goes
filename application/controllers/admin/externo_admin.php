@@ -33,7 +33,9 @@ class externo_admin extends CI_Controller{
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
         $this->form_validation->set_rules("numeroC", "numeroC", "required");
         $this->form_validation->set_rules("area", "area", "required|numeric");
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token", true);
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres", true);
         $justificacion = $this->input->post("jus", true);
@@ -52,7 +54,7 @@ class externo_admin extends CI_Controller{
             'upload_path' => "./static/documentos",
             'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -68,7 +70,7 @@ class externo_admin extends CI_Controller{
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo) {
+        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo && $token === $_SESSION["token"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
@@ -105,7 +107,9 @@ class externo_admin extends CI_Controller{
         $this->form_validation->set_rules("reunion", "reunion", "required");
         $this->form_validation->set_rules("proyecto", "proyecto", "required");
         $this->form_validation->set_rules("area", "area", "required|numeric");
+		$this->form_validation->set_rules("token", "token", "required");
 
+		$token = $this->input->post("token", true);
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres", true);
         $justificacion = $this->input->post("jus", true);
@@ -125,7 +129,7 @@ class externo_admin extends CI_Controller{
             'upload_path' => "./static/documentos",
             'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
-            'max_size' => "10240000",
+            'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
         );
 
@@ -140,7 +144,7 @@ class externo_admin extends CI_Controller{
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"] && $validacion_archivo) {
+        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"] && $validacion_archivo && $token === $_SESSION["token"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuesto,

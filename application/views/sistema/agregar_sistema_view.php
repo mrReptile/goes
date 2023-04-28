@@ -40,7 +40,7 @@
                 Registro
               </div>
               <form class="form-horizontal" role="form" action="<?= base_url(); ?>sistema/Agregar_sistema/alta_usuario" method="post" enctype="multipart/form-data">
-
+				        <input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
                 <div class="panel-body">
 
                   <!-- div para mostrar la imagen de perfil que se sube -->

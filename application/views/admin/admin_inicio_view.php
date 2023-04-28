@@ -3,11 +3,8 @@
 <head>
   <?php $this->load->view("plantillas/header"); ?>
 
-  <!-- highcharts -->
-  <script src="<?= base_url(); ?>static/charts/code/highcharts.js"></script>
-  <script src="<?= base_url(); ?>static/charts/code/modules/data.js"></script>
-  <script src="<?= base_url(); ?>static/charts/code/modules/accessibility.js"></script>
-
+  <!-- google charts -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 
 <body>
@@ -19,8 +16,6 @@
   <!---- HeaderBar ------>
   <section class="content">
     <?php $this->load->view("plantillas/headerBar"); ?>
-
-
 
     <div class="warper container-fluid">
 
@@ -43,7 +38,6 @@
             </thead>
             <tbody></tbody>
           </table>
-
         </div>
       </div>
 
@@ -56,11 +50,11 @@
             <div id="container"></div>
           </figure>
 
+          <div id="myPieChart">
+
+          </div>
         </div>
       </div>
-      <!-- Work Here -->
-
-    </div>
     <!-- Warper Ends Here (working area) -->
 
   </section>
@@ -109,7 +103,10 @@
 
   <?php $this->load->view('plantillas/footer'); ?>
   <script src="<?= base_url(); ?>static/js/custom-js/inicio_admin.js"></script>
+
+  <?php if($_SESSION["idArea"] != 8) { ?>	
   <script src="<?= base_url(); ?>static/js/custom-js/alerta_admin.js"></script>
+  <?php } ?>
 
 </body>
 

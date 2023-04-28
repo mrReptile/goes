@@ -38,7 +38,7 @@
                                 Registro
                             </div>
                             <form class="form-horizontal" role="form" action="<?= base_url(); ?>sistema/Agregar_inventario/alta_producto" method="post" enctype="multipart/form-data">
-
+							<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
                                 <div class="panel-body">
 
                                     <div class="form-group">
