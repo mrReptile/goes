@@ -55,6 +55,16 @@
           <li class="<?php if(basename($_SERVER['PHP_SELF'])=='usuarios_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/usuarios_sistema"><i class="fa-solid fa-user-pen"></i><span class="submenu"><strong>Editar Usuarios</strong></span></a></li>
         </ul>
       </li>
+
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active';}else{echo "";}?>">
+        <a href="">
+          <i class="fa fa-chair"></i>
+          <span class="nav-label">Bienes</span>
+        </a>
+        <ul class="list-unstyled">
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema"><i class="fa fa-list-ol"></i><span class="submenu">Lista de bienes</span></a></li>
+        </ul>
+      </li>
 	  
 	  <li class="<?php if(basename($_SERVER['PHP_SELF'])=='ayuda'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>sistema/inicio_sistema/ayuda"><i class="fa-solid fa-question-circle"></i><span class="nav-label">Asistencia</span></a></li>
       

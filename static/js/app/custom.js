@@ -57,7 +57,7 @@ $(function(){
 		{
 			
 			$(this).next().slideToggle(300,function(){ $("aside.left-panel:not(.collapsed)").getNiceScroll().resize(); });
-			$(this).closest('li').addClass('active');
+			//$(this).closest('li').addClass('active');
 		}
 		
 		return false;

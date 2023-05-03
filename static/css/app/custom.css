@@ -235,3 +235,10 @@ tr:nth-child(even)
   text-shadow: -1px -1px 0 rgba(0, 0, 0, 0,5) !important;
   border-radius: 1em;
 }
+
+/*estilo plantilla de ayuda */
+.bloque-ayuda{
+  display:inline-block; 
+  width:321px; 
+  vertical-align:top;
+}
