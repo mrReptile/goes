@@ -24,9 +24,17 @@ class Bienes_sistema extends CI_Controller{
     }
 
     public function cargar_datos(){
-        $obj = $this->Bienes_model->cargarDatos();
+        $fecth = $this->Bienes_model->crearDatatable();
 
-        $this->output->set_content_type('application/json');
-        $this->output->set_output(json_encode($obj));
+        $data = array();
+        foreach($fetch as $row){
+            $sub_array = array();
+            $sub_array[] = $row->etiqueta;
+            $sub_array[] = $row->descripcion;
+            $sub_array[] = $row->serie;
+            $sub_array[] = $row->fabricante;
+            $sub_array[] = $row->modelo;
+            $sub_array[] = $row->comentarios;
+        }
     }
 }
