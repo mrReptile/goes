@@ -18,17 +18,11 @@
 
     <div class="bloque-ayuda">
         <h4>Servicios Generales / Adela González - 4422385000 ext. 5856 </h4>
-        <ul>
-            <li><a href="https://docs.google.com/document/d/18gOPtSGpqUUjMWdzZY8qDjm-wKxGA-rf/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Oficio de solicitud (adquisiciones)</a></li>
-            <li><a href="https://drive.google.com/file/d/1snfNxbt3G0VzCsV0HJQgL1FcB-dqY6zi/view?usp=share_link" target="_blank">Lista de tramites a solicitar</a></li>
-            <li><a href="https://docs.google.com/spreadsheets/d/1gyvI-65eT-VzNl1Rg4KWq8ptRLKNpm6Y/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Ejemplo 1: anexo técnico</a></li>
-            <li><a href="https://docs.google.com/spreadsheets/d/1A_imKrdUt_7Q662mrreMMznk8prGi2Tn/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Ejemplo 2: anexo técnico</a></li>
-            <li><a href="https://docs.google.com/document/d/1EzIeDRhnrX1uUBj8-79IhjnbHZUU_cal/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Boxlunch</a></li>
-        </ul>
+        <li><a href="https://drive.google.com/file/d/1ISCOXqo_g5rpW5BPIxhBjgq8-5OoCRCr/view?usp=share_link" target="_blank">Acordeón</a></li>
     </div>
 
     <div class="bloque-ayuda">
-        <h4>Dirección de adquisiciones</h4>
+        <h4>Dir. de Adquisiciones</h4>
         <ul>
             <li><a href="https://drive.google.com/file/d/1gQnKVyw85B_o55kUm_rUclDsAvIbJsZv/view?usp=share_link" target="_blank">Calendario de adquisiciones</a></li>
             <li><a href="https://docs.google.com/document/d/1W2lkhECfhXAsCdFX3zgC1Bc_FAXQf2O9/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Adquisiciones</a></li>
@@ -39,13 +33,13 @@
     </div>
 
     <div class="bloque-ayuda">
-        <h4>Dir. de control patrimonial</h4>
+        <h4>Dir. de Control Patrimonial</h4>
         <li><a href="https://docs.google.com/document/d/1yCZnmU2-41rak-XE3SviORzvMx7bco0U/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Control patrimonial</a></li>
         <li><a href="https://docs.google.com/spreadsheets/d/19j1CPBmIKJhlO6YCxak3THbu65_MGbSp/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Ejemplo 3: anexo técnico</a></li>
     </div>
 
     <div class="bloque-ayuda">
-        <h4>Dir. de eventos</h4>
+        <h4>Dir. de Eventos</h4>
         <li><a href="https://docs.google.com/document/d/1n1_VSZUQPt3iM_h7S-m-5J5i2Nz8PDGt/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Eventos varios</a></li>
         <li><a href="https://docs.google.com/document/d/1NFybLS4gUeq1gsUXYJO_4xMXCLGnjtKz/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Eventos con anexo</a></li>
         <li><a href="https://docs.google.com/document/d/1ZB2WGmgrmO54qvpNmhEP-AW-6O3nB1B1/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Eventos apoyos</a></li>
@@ -53,10 +47,9 @@
     </div>
 
     <div class="bloque-ayuda">
-        <h4>Dir. de Transportes y radiocomunicaciones</h4>
+        <h4>Dir. de Transportes y radiocomunicación</h4>
         <li><a href="https://docs.google.com/document/d/1HU8rnp2rzPcLYaGCSomIx_za0hgTbQLJ/edit?usp=share_link&ouid=114052445786325196830&rtpof=true&sd=true" target="_blank">Transportes</a></li>
         <li><a href="https://drive.google.com/file/d/1ZD0wrVNdFkzksdKhnug80b4-u7A_J1Hv/view?usp=share_link" target="_blank">Mtto vehicular</a></li>
-        <li><a href="https://drive.google.com/file/d/1ISCOXqo_g5rpW5BPIxhBjgq8-5OoCRCr/view?usp=share_link" target="_blank">Acordeón</a></li>
     </div>
     <hr>
 

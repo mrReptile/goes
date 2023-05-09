@@ -58,11 +58,12 @@
 
       <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active';}else{echo "";}?>">
         <a href="">
-          <i class="fa fa-chair"></i>
+          <i class="fa fa-clipboard-list"></i>
           <span class="nav-label">Bienes</span>
         </a>
         <ul class="list-unstyled">
-          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active';}else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema"><i class="fa fa-list-ol"></i><span class="submenu">Lista de bienes</span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active'; }else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema"><i class="fa-solid fa-list"></i><span class="submenu"><strong>Todos</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema/cambio_resguardo'){echo 'active';}else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/cambio_resguardo"><i class="fa-solid fa-couch"></i><span class="submenu"><strong>Resguardos</strong></span></a></li>
         </ul>
       </li>
 	  

@@ -2,23 +2,80 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Bienes_model extends CI_Model{
+class Bienes_model extends CI_Model
+{
+    var $table = 'bienes';
+    var $columns = array("id_bien", "etiqueta", "descripcion", "serie", "fabricante", "modelo", "comentarios");
+    var $order = array(null, "etiqueta", "descripcion", "serie", "fabricante", "modelo", null, null);
 
-    public function crearQuery(){
-        $query = $this->db->query("CALL cargar_bienes()");
-    } 
+    public function makeQuery()
+    {
+        $this->db->select($this->columns);
+        $this->db->from($this->table);
 
-    public function crearDatatable(){
-        $this->crearQuery();
+        //las siguientes lineas hacen que se pueda filtrar dependiendo del valor entrecomillado
+        if (isset($_POST["search"]["value"])) {
+            $this->db->like("etiqueta", $_POST["search"]["value"]);
+            $this->db->or_like("descripcion", $_POST["search"]["value"]);
+            $this->db->or_like("fabricante", $_POST["search"]["value"]);
+        }
+        if (isset($_POST["order"])) {
+            $this->db->orer_by($this->columns[$_POST['order']['0']['etiqueta']], $_POST['order']['0']['dir']);
+        } else {
+            $this->db->order_by("id_bien", "ASC");
+        }
+    }
 
+    public function makeDatatable()
+    {
+        $this->makeQuery();
+        if($_POST["length"] != -1){
+            $this->db->limit($_POST["length"], $_POST["start"]);
+        }
         $query = $this->db->get();
+
         return $query->result();
     }
 
-    public function getFilteredData(){
-        $this->crearQuery();
+    public function getFilteredData()
+    {
+        $this->makeQuery();
         $query = $this->db->get();
         return $query->num_rows();
     }
 
+    public function getAllData(){
+        $this->db->select("*");
+        $this->db->from($this->table);
+
+        return $this->db->count_all_results();
+    }
+
+    public function verDetalles($id_bien){
+        $query = $this->db->query("CALL detalle_bien(?)", $id_bien);
+
+        if($query->num_rows() > 0){
+
+            $result = $query->row();
+            
+            $obj["id_bien"]       = $result->id_bien;
+            $obj["id_categoria"]  = $result->id_cat;
+            $obj["etiqueta"]      = $result->etiqueta;
+            $obj["descripcion"]   = $result->descripcion;
+            $obj["comentarios"]   = $result->comentarios;
+            $obj["serie"]         = $result->serie;
+            $obj["fabricante"]    = $result->fabricante;
+            $obj["modelo"]        = $result->modelo;
+            $obj["fecha_factura"] = $result->fecha_factura;
+            $obj["factura"]       = $result->factura;
+            $obj["proveedor"]     = $result->proveedor;
+            $obj["orden_compra"]  = $result->orden_compra;
+            $obj["idEmpleado"]    = $result->idEmpleado;
+            $obj["ubicacion"]     = $result->ubicacion;
+            $obj["observaciones"] = $result->observaciones;
+            $obj["resguardante"]  = $result->resguardante;
+        }
+
+        return $obj;
+    }
 }
