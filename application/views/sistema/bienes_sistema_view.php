@@ -108,7 +108,7 @@
     </div>
     <!-- fin modal de detalle -->
 
-    <!-- modal de detalle -->
+    <!-- modal de cambio -->
     <div id="mover" class="modal fade" role="dialog">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -126,6 +126,14 @@
                         <div class="col col-md-9">
                             <h4>Resguardante actual:</h4>
                             <h4 id="resguardante_2"></h4>
+                            <input type="text" id="resguardante_actual" value="" hidden>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <label for="obs">Observaciones (opcional): </label>
+                            <textarea id="observaciones" name="desc" class="form-control modal-text" maxlength="500"></textarea>
                         </div>
                     </div>
                     <hr>
@@ -150,7 +158,7 @@
             </div>
         </div>
     </div>
-    <!-- fin modal de detalle -->
+    <!-- fin modal de cambio -->
 </body>
 
 <?php $this->load->view('plantillas/footer'); ?>

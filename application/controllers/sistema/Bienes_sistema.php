@@ -59,4 +59,20 @@ class Bienes_sistema extends CI_Controller{
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }
+
+    public function cambio_bien(){
+        $id_bien = $this->input->post('id_bien');
+        $idEmpleado = $this->input->post('idEmpleado');
+        $idEmpleado_old = $this->input->post('idEmpleado_old');
+        $observaciones = $this->input->post('observaciones');
+        
+        if(!isset($obs) || trim($obs) == '' ){
+            $observaciones = "Sin observaciones";
+        }
+
+        $obj = $this->Bienes_model->cambioBien($id_bien, $idEmpleado, $idEmpleado_old, $observaciones);
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
 }
