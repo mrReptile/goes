@@ -75,4 +75,28 @@ class Bienes_sistema extends CI_Controller{
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }
+
+    public function cambio_resguardo(){
+        $this->load->view('sistema/cambio_sistema_view');
+    }
+
+    public function bienes_empleado(){
+        $idEmpleado = $this->input->post('idEmpleado');
+
+        $obj = $this->Bienes_model->bienesEmpleado($idEmpleado);
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function historial_resguardo(){
+        $this->load->view('sistema/historial_resguardo_view');
+    }
+
+    public function cargar_historial(){
+        $obj = $this->Bienes_model->cargarHistorial();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
 }

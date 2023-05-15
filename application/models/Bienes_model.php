@@ -97,4 +97,16 @@ class Bienes_model extends CI_Model
 
         return $obj;
     }
+
+    public function bienesEmpleado($idEmpleado){
+        $query = $this->db->query("CALL bienes_empleado(?)", $idEmpleado);
+
+        return $query->result();
+    }
+
+    public function cargarHistorial(){
+        $query = $this->db->query("CALL historial_cambios()");
+
+        return $query->result();
+    }
 }
