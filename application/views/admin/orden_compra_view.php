@@ -45,7 +45,7 @@
           </div>
 
           <div class="col col-md-4">
-            <button class="btn btn-danger">Cancelar</button>
+            <button type="button" class="btn btn-danger">Cancelar</button>
             <button type="submit" class="btn btn-success">Guardar</button>
           </div>
         </form>
