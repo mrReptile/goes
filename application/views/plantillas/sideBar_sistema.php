@@ -56,14 +56,15 @@
         </ul>
       </li>
 
-      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'||basename($_SERVER['PHP_SELF'])=='cambio_resguardo'||basename($_SERVER['PHP_SELF'])=='historial_resguardo'){echo 'active';}else{echo "";}?>">
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'||basename($_SERVER['PHP_SELF'])=='cambio_resguardo'||basename($_SERVER['PHP_SELF'])=='historial_resguardo'||basename($_SERVER['PHP_SELF'])=='carrito_bienes'){echo 'active';}else{echo "";}?>">
         <a href="">
           <i class="fa fa-clipboard-list"></i>
           <span class="nav-label">Bienes</span>
         </a>
         <ul class="list-unstyled">
-         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active'; }else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema"><i class="fa-solid fa-list"></i><span class="submenu"><strong>Todos</strong></span></a></li>
-         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='cambio_resguardo'){echo 'active';}else{echo "";}?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/cambio_resguardo"><i class="fa-solid fa-couch"></i><span class="submenu"><strong>Resguardos</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'){echo 'active'; }else{echo "";} ?>"><a href="<?= base_url(); ?>sistema/bienes_sistema"><i class="fa-solid fa-list"></i><span class="submenu"><strong>Todos</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='carrito_bienes' ){echo 'active'; }else{echo "";} ?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/carrito_bienes"><i class="fa-solid fa-right-left"></i><span class="submenu"><strong>Transferir</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='cambio_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/cambio_resguardo"><i class="fa-solid fa-couch"></i><span class="submenu"><strong>Resguardos</strong></span></a></li>
          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='historial_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/historial_resguardo"><i class="fa fa-receipt"></i><span class="submenu"><strong>Historial</strong></span></a></li>
          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='agregar_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>sistema/bienes_sistema/agregar_resguardo"><i class="fa fa-floppy-disk"></i><span class="submenu"><strong>Agregar</strong></span></a></li>
         </ul>

@@ -27,6 +27,7 @@
                     <th>Detalles</th>
                     <th>Editar</th>
                     <th>Transferir</th>
+                    <th>Agregar</th>
                 </thead>
                 <tbody></tbody>
             </table>

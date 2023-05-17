@@ -1,8 +1,9 @@
 <?php
 
-defined('BASEPATH') OR exit ('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-class Bienes_sistema extends CI_Controller{
+class Bienes_sistema extends CI_Controller
+{
 
     function __construct()
     {
@@ -11,23 +12,25 @@ class Bienes_sistema extends CI_Controller{
         $this->load->model('Bienes_model');
         $this->load->library('form_validation');
 
-        if(!$this->session->userdata('sesion_activa')){
+        if (!$this->session->userdata('sesion_activa')) {
             redirect('login');
         }
-        if($this->session->tipo != 3){
-			redirect($this->session->url);
-		}
+        if ($this->session->tipo != 3) {
+            redirect($this->session->url);
+        }
     }
 
-    public function index(){
+    public function index()
+    {
         $this->load->view('sistema/bienes_sistema_view');
     }
 
-    public function cargar_datos(){
+    public function cargar_datos()
+    {
         $fetch = $this->Bienes_model->makeDatatable();
 
         $data = array();
-        foreach($fetch as $row){
+        foreach ($fetch as $row) {
             $sub_array = array();
             $sub_array[] = $row->etiqueta;
             $sub_array[] = $row->descripcion;
@@ -35,9 +38,10 @@ class Bienes_sistema extends CI_Controller{
             $sub_array[] = $row->fabricante;
             $sub_array[] = $row->modelo;
             $sub_array[] = $row->comentarios;
-            $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles('. $row->id_bien .')"><i class="fa fa-eye"></i></button>';
-            $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar('. $row->id_bien .')"><i class="fa fa-edit"></i></button>';
-            $sub_array[] = '<button class="btn btn-primary" data-toggle="modal" data-target="#mover" onclick="resguardo('. $row->id_bien .')"><i class="fa fa-right-left"></i></button>';
+            $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $row->id_bien . ')"><i class="fa fa-eye"></i></button>';
+            $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $row->id_bien . ')"><i class="fa fa-edit"></i></button>';
+            $sub_array[] = '<button class="btn btn-primary" data-toggle="modal" data-target="#mover" onclick="resguardo(' . $row->id_bien . ')"><i class="fa fa-right-left"></i></button>';
+            $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . '\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
 
             $data[] = $sub_array;
         }
@@ -48,11 +52,12 @@ class Bienes_sistema extends CI_Controller{
             "recordsFiltered" => $this->Bienes_model->getFilteredData(),
             "data" => $data
         );
-        
+
         echo json_encode($output);
     }
 
-    public function ver_detalles(){
+    public function ver_detalles()
+    {
         $id_bien = $this->input->post('id_bien');
         $obj = $this->Bienes_model->verDetalles($id_bien);
 
@@ -60,13 +65,14 @@ class Bienes_sistema extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function cambio_bien(){
+    public function cambio_bien()
+    {
         $id_bien = $this->input->post('id_bien');
         $idEmpleado = $this->input->post('idEmpleado');
         $idEmpleado_old = $this->input->post('idEmpleado_old');
         $observaciones = $this->input->post('observaciones');
-        
-        if(!isset($obs) || trim($obs) == '' ){
+
+        if (!isset($obs) || trim($obs) == '') {
             $observaciones = "Sin observaciones";
         }
 
@@ -76,11 +82,13 @@ class Bienes_sistema extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function cambio_resguardo(){
+    public function cambio_resguardo()
+    {
         $this->load->view('sistema/cambio_sistema_view');
     }
 
-    public function bienes_empleado(){
+    public function bienes_empleado()
+    {
         $idEmpleado = $this->input->post('idEmpleado');
 
         $obj = $this->Bienes_model->bienesEmpleado($idEmpleado);
@@ -89,14 +97,73 @@ class Bienes_sistema extends CI_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
-    public function historial_resguardo(){
+    public function historial_resguardo()
+    {
         $this->load->view('sistema/historial_resguardo_view');
     }
 
-    public function cargar_historial(){
+    public function cargar_historial()
+    {
         $obj = $this->Bienes_model->cargarHistorial();
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
+    }
+
+    public function carrito_bienes()
+    {
+        $this->load->view('sistema/transferir_sistema_view.php');
+    }
+
+    public function agregar_carrito()
+    {
+        $id_bien = $this->input->post("id_bien", true);
+        $etiqueta = $this->input->post("etiqueta", true);
+        $descripcion = $this->input->post("descripcion", true);
+
+        $this->form_validation->set_rules("id_bien", "id_bien", "required|numeric");
+
+        if ($this->form_validation->run()) {
+            $carrito_bienes = $this->session->userdata('carrito_bienes');
+
+            $carrito_bienes[$id_bien] = array(
+                'id_bien'    => $id_bien,
+                'etiqueta'   => $etiqueta,
+                'descripcion' => $descripcion
+            );
+
+            $this->session->set_userdata('carrito_bienes', $carrito_bienes);
+
+            $obj["datos"] = $carrito_bienes;
+            $obj["resultado"] = true;
+            $obj["mensaje"] = "Se ha agregado el bien";
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Error al agregar el bien";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function cargar_carrito()
+    {
+        if ($this->session->carrito_bienes) {
+            $obj = $this->session->carrito_bienes;
+
+            $this->output->set_content_type('application/json');
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_bien(){
+        $id_bien = $this->input->post("id_bien", true);
+
+        unset($_SESSION['carrito_bienes'][$id_bien]);
+    }
+
+    public function eliminar_carrito(){
+        unset($_SESSION['carrito_bienes']);
     }
 }

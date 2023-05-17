@@ -108,3 +108,25 @@ function cambio_resguardo(idEmpleado){
         }
     });
 }
+
+function agregar_carrito(id_bien, etiqueta, descripcion){
+    $.ajax({
+        url      : base_url + 'sistema/bienes_sistema/agregar_carrito',
+        method   : 'post',
+        datatype : 'json',
+        data     : {
+            id_bien     : id_bien,
+            etiqueta    : etiqueta,
+            descripcion : descripcion
+        },
+        success  : function(obj){
+            if(obj.resultado)
+                alertify.success(obj.mensaje);
+            else
+                alertify.error(obj.mensaje);
+        },
+        error    : function() {
+            alertify.error("Error en la conexión");
+        }
+    });    
+}
