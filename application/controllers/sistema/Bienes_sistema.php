@@ -166,4 +166,47 @@ class Bienes_sistema extends CI_Controller
     public function eliminar_carrito(){
         unset($_SESSION['carrito_bienes']);
     }
+
+    public function agregar_empleado(){
+        $idEmpleado = $this->input->post('idEmpleado', true);
+        $numEmp = $this->input->post('numEmp', true);
+        $nombre = $this->input->post('nombre', true);
+
+        $this->form_validation->set_rules('idEmpleado', 'idEmpleado', 'required|numeric');
+
+        if($this->form_validation->run()){
+
+            $nuevo_resguardo[$idEmpleado] = array(
+                'idEmpleado' => $idEmpleado,
+                'numEmp'     => $numEmp,
+                'nombre'     => $nombre
+            );
+
+            $this->session->set_userdata('nuevo_resguardo', $nuevo_resguardo);
+            $obj["mensaje"] = "Se ha agregado un empleado";
+            $obj["resultado"] = true;
+        }
+        else{
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Ha ocurrido un error";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function cargar_empleado(){
+        if($this->session->nuevo_resguardo){
+            $obj = $this->session->nuevo_resguardo;
+
+            $this->output->set_content_type('application/json');
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_empleado(){
+        if($this->session->nuevo_resguardo){
+            unset($_SESSION["nuevo_resguardo"]);
+        }
+    }
 }
