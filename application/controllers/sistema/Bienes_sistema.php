@@ -41,7 +41,7 @@ class Bienes_sistema extends CI_Controller
             $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $row->id_bien . ')"><i class="fa fa-eye"></i></button>';
             $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $row->id_bien . ')"><i class="fa fa-edit"></i></button>';
             $sub_array[] = '<button class="btn btn-primary" data-toggle="modal" data-target="#mover" onclick="resguardo(' . $row->id_bien . ')"><i class="fa fa-right-left"></i></button>';
-            $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . '\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
+            $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . $row->idEmpleado . ", " .'\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
 
             $data[] = $sub_array;
         }
@@ -67,10 +67,10 @@ class Bienes_sistema extends CI_Controller
 
     public function cambio_bien()
     {
-        $id_bien = $this->input->post('id_bien');
-        $idEmpleado = $this->input->post('idEmpleado');
-        $idEmpleado_old = $this->input->post('idEmpleado_old');
-        $observaciones = $this->input->post('observaciones');
+        $id_bien = $this->input->post('id_bien', true);
+        $idEmpleado = $this->input->post('idEmpleado', true);
+        $idEmpleado_old = $this->input->post('idEmpleado_old', true);
+        $observaciones = $this->input->post('observaciones', true);
 
         if (!isset($obs) || trim($obs) == '') {
             $observaciones = "Sin observaciones";
@@ -119,6 +119,7 @@ class Bienes_sistema extends CI_Controller
     {
         $id_bien = $this->input->post("id_bien", true);
         $etiqueta = $this->input->post("etiqueta", true);
+        $idEmpleado = $this->input->post("idEmpleado", true);
         $descripcion = $this->input->post("descripcion", true);
 
         $this->form_validation->set_rules("id_bien", "id_bien", "required|numeric");
@@ -127,8 +128,9 @@ class Bienes_sistema extends CI_Controller
             $carrito_bienes = $this->session->userdata('carrito_bienes');
 
             $carrito_bienes[$id_bien] = array(
-                'id_bien'    => $id_bien,
-                'etiqueta'   => $etiqueta,
+                'id_bien'     => $id_bien,
+                'etiqueta'    => $etiqueta,
+                'idEmpleado'  => $idEmpleado,
                 'descripcion' => $descripcion
             );
 
@@ -208,5 +210,28 @@ class Bienes_sistema extends CI_Controller
         if($this->session->nuevo_resguardo){
             unset($_SESSION["nuevo_resguardo"]);
         }
+    }
+
+    public function transferir_bienes(){
+        $obs = $this->input->post('observaciones', true);
+        
+        if(isset($_SESSION["carrito_bienes"]) && isset($_SESSION["nuevo_resguardo"])){
+            if (!isset($obs) || trim($obs) == ''){
+                $obs = "Sin observaciones";
+            }
+
+            $obj = $this->Bienes_model->transferirBienes($obs, $_SESSION["nuevo_resguardo"], $_SESSION["carrito_bienes"]);
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "Error en el formulario";
+        }
+
+        if($obj["result"])
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        else
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+
+        redirect('sistema/bienes_sistema');
     }
 }

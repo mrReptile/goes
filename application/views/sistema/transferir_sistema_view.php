@@ -11,6 +11,19 @@
         <?php $this->load->view('plantillas/headerBar'); ?>
 
         <div class="warper container-fluid">
+            <?php if ($this->session->flashdata('mensaje_success')) { ?>
+                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                    <a href="" class="close" data-dismiss="success" aria-label="close">&times;</a>
+                </div>
+            <?php } ?>
+
+
+            <?php if ($this->session->flashdata('mensaje')) { ?>
+                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje') ?>
+                    <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                </div>
+            <?php } ?>
+
             <div class="page-header">
                 <h1>Transferir bienes</h1>
             </div>
@@ -40,7 +53,7 @@
     </section>
 
     <!-- modal de cambio -->
-    <div id="guardar" class="modal fade" role="dialog">
+    <div id="guardar" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header border-0">
@@ -62,12 +75,19 @@
                             </table>
                         </div>
                     </div>
-                    <div class="row inputs">
-                        <div class="col col-md-12">
-                            <label for="obs">Observaciones (opcional): </label>
-                            <textarea id="observaciones" name="desc" class="form-control modal-text" maxlength="500"></textarea>
+                    <form role="form" action="<?= base_url(); ?>sistema/bienes_sistema/transferir_bienes" method="post">
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <label for="obs">Observaciones (opcional): </label>
+                                <textarea id="observaciones" name="observaciones" class="form-control modal-text" maxlength="500"></textarea>
+                            </div>
                         </div>
-                    </div>
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                            </div>
+                        </div>
+                    </form>
                     <hr>
                     <div class="row inputs">
                         <div class="col col-md-12">

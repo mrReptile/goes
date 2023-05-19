@@ -109,7 +109,7 @@ function cambio_resguardo(idEmpleado){
     });
 }
 
-function agregar_carrito(id_bien, etiqueta, descripcion){
+function agregar_carrito(id_bien, etiqueta, idEmpleado, descripcion){
     $.ajax({
         url      : base_url + 'sistema/bienes_sistema/agregar_carrito',
         method   : 'post',
@@ -117,6 +117,7 @@ function agregar_carrito(id_bien, etiqueta, descripcion){
         data     : {
             id_bien     : id_bien,
             etiqueta    : etiqueta,
+            idEmpleado  : idEmpleado,
             descripcion : descripcion
         },
         success  : function(obj){

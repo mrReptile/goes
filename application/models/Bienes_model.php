@@ -5,7 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Bienes_model extends CI_Model
 {
     var $table = 'bienes';
-    var $columns = array("id_bien", "etiqueta", "descripcion", "serie", "fabricante", "modelo", "comentarios");
+    var $columns = array("id_bien", "etiqueta", "descripcion", "serie", "fabricante", "modelo", "comentarios", "idEmpleado");
     var $order = array(null, "etiqueta", "descripcion", "serie", "fabricante", "modelo", null, null);
 
     public function makeQuery()
@@ -108,5 +108,48 @@ class Bienes_model extends CI_Model
         $query = $this->db->query("CALL historial_cambios()");
 
         return $query->result();
+    }
+
+    public function transferirBienes($obs, $nuevo_resguardo, $carrito_bienes){
+
+        $query = $this->db->query("CALL guardar_historial_completo(?)", $obs);
+
+        if($this->db->affected_rows() > 0){
+            mysqli_next_result($this->db->conn_id); //cierre de conexión
+            
+            $result = $query->result();
+            $id_historial = $result->id_historial;
+
+            foreach($carrito_bienes as $carrito){
+                $this->db->query("CALL guardar_mov_bienes(?, ?, ?, ?)", array(
+                    $carrito["id_bien"],
+                    $id_historial
+                ));
+            }
+
+            if($this->db->affected_rows() > 0){
+                mysqli_next_result($this->db->conn_id); //cierre de conexión
+
+                foreach($carrito_bienes as $carrito){
+                    $this->db->query("CALL cambiar_bienes(?, ?)", array(
+                        $carrito["id_bien"],
+                        $nuevo_resguardo
+                    ));
+                }
+
+                $obj["result"] = true;
+                $obj["mensaje"] = "Se han cambiado movido los bienes";
+            }
+            else{
+                $obj["result"] = false;
+                $obj["mensaje"] = "Error al gurdar los bienes";
+            }
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "Error al guardar historial";
+        }
+
+        return $obj;
     }
 }
