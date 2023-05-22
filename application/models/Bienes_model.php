@@ -117,13 +117,15 @@ class Bienes_model extends CI_Model
         if($this->db->affected_rows() > 0){
             mysqli_next_result($this->db->conn_id); //cierre de conexión
             
-            $result = $query->result();
+            $result = $query->row();
             $id_historial = $result->id_historial;
 
             foreach($carrito_bienes as $carrito){
                 $this->db->query("CALL guardar_mov_bienes(?, ?, ?, ?)", array(
                     $carrito["id_bien"],
-                    $id_historial
+                    $id_historial,
+                    $carrito["idEmpleado"],
+                    $nuevo_resguardo[0]["idEmpleado"]
                 ));
             }
 
@@ -132,17 +134,17 @@ class Bienes_model extends CI_Model
 
                 foreach($carrito_bienes as $carrito){
                     $this->db->query("CALL cambiar_bienes(?, ?)", array(
-                        $carrito["id_bien"],
-                        $nuevo_resguardo
+                        $nuevo_resguardo[0]["idEmpleado"],
+                        $carrito["id_bien"]
                     ));
                 }
 
                 $obj["result"] = true;
-                $obj["mensaje"] = "Se han cambiado movido los bienes";
+                $obj["mensaje"] = "Se han cambiado los bienes";
             }
             else{
                 $obj["result"] = false;
-                $obj["mensaje"] = "Error al gurdar los bienes";
+                $obj["mensaje"] = "Error al guardar los bienes";
             }
         }
         else{

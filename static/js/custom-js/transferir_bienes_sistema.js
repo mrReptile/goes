@@ -131,7 +131,7 @@ function agregar_empleado(idEmpleado, numEmp, nombre){
         url      : base_url + 'sistema/bienes_sistema/agregar_empleado',
         method   : 'post',
         datatype : 'json',
-        data     : { 
+        data     : {
             idEmpleado : idEmpleado,
             numEmp     : numEmp,
             nombre     : nombre       
@@ -158,7 +158,6 @@ function cargar_empleado(){
             nuevo_empleado.clear().draw();
 
             $.each(obj, function(i, elemento){
-                console.log(elemento);
                 nuevo_empleado.row
                 .add([
                     elemento.numEmp,
