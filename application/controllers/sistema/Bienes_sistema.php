@@ -40,7 +40,6 @@ class Bienes_sistema extends CI_Controller
             $sub_array[] = $row->comentarios;
             $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $row->id_bien . ')"><i class="fa fa-eye"></i></button>';
             $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $row->id_bien . ')"><i class="fa fa-edit"></i></button>';
-            $sub_array[] = '<button class="btn btn-primary" data-toggle="modal" data-target="#mover" onclick="resguardo(' . $row->id_bien . ')"><i class="fa fa-right-left"></i></button>';
             $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . $row->idEmpleado . ", " . '\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
 
             $data[] = $sub_array;
@@ -63,28 +62,6 @@ class Bienes_sistema extends CI_Controller
 
         $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
-    }
-
-    public function cambio_bien()
-    {
-        $id_bien = $this->input->post('id_bien', true);
-        $idEmpleado = $this->input->post('idEmpleado', true);
-        $idEmpleado_old = $this->input->post('idEmpleado_old', true);
-        $observaciones = $this->input->post('observaciones', true);
-
-        if (!isset($obs) || trim($obs) == '') {
-            $observaciones = "Sin observaciones";
-        }
-
-        $obj = $this->Bienes_model->cambioBien($id_bien, $idEmpleado, $idEmpleado_old, $observaciones);
-
-        $this->output->set_content_type('application/json');
-        $this->output->set_output(json_encode($obj));
-    }
-
-    public function cambio_resguardo()
-    {
-        $this->load->view('sistema/cambio_sistema_view');
     }
 
     public function bienes_empleado()
@@ -250,4 +227,81 @@ class Bienes_sistema extends CI_Controller
 
         redirect('sistema/bienes_sistema/carrito_bienes');
     }
+
+    public function cambio_resguardo()
+    {
+        $this->load->view('sistema/cambio_sistema_view');
+    }
+
+    public function agregar_empleado_completo()
+    {
+        $idEmpleado = $this->input->post('idEmpleado', true);
+        $numEmp = $this->input->post('numEmp', true);
+        $nombre = $this->input->post('nombre', true);
+
+        $this->form_validation->set_rules('idEmpleado', 'idEmpleado', 'required|numeric');
+
+        if ($this->form_validation->run()) {
+
+            //se guarda en un index de 0, para que se pueda remplazar 
+            //de esta forma solo se selecciona un empleado
+            $nuevo_resguardo_completo[0] = array(
+                'idEmpleado' => $idEmpleado,
+                'numEmp'     => $numEmp,
+                'nombre'     => $nombre
+            );
+
+            $this->session->set_userdata('nuevo_resguardo_completo', $nuevo_resguardo_completo);
+            $obj["mensaje"] = "Se ha agregado un empleado";
+            $obj["resultado"] = true;
+        } else {
+            $obj["resultado"] = false;
+            $obj["mensaje"] = "Ha ocurrido un error";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+    
+    public function cargar_empleado_completo()
+    {
+        if ($this->session->nuevo_resguardo_completo){
+            $obj = $this->session->nuevo_resguardo_completo;
+
+            $this->output->set_content_type('application/json');
+            $this->output->set_output(json_encode($obj));
+        }
+    }
+
+    public function eliminar_empleado_completo()
+    {
+        if ($this->session->nuevo_resguardo_completo) {
+            unset($_SESSION["nuevo_resguardo_completo"]);
+        }
+    }
+
+    public function detalle_historial(){
+        $id_historial = $this->input->post("id_historial");
+        $obj = $this->Bienes_model->detalleHistorial($id_historial);
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function detalle_pdf($id_historial = null){
+        if($id_historial || is_numeric($id_historial)){
+            $obj = $this->Bienes_model->detallePdf($id_historial);
+
+            if($obj["resultado"]){
+
+            }
+            else{
+                redirect("errors");
+            }
+        }
+        else{
+            redirect("errors");
+        }
+    }
+    
 }

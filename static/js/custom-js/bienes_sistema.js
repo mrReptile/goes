@@ -73,6 +73,7 @@ function ver_detalles(id_bien){
 }
 
 function resguardo(id_bien){
+    
     $.ajax({
         url      : base_url + 'sistema/bienes_sistema/ver_detalles',
         method   : 'post',

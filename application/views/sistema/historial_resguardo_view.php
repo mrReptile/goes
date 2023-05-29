@@ -12,21 +12,77 @@
         <div class="warper container-fluid">
             
             <div class="page-header">
-                <h1>Historial de cambios de reguardo</h1>
+                <h1>Historial de cambios de resguardo</h1>
             </div>
 
             <table id="tabla">
                 <thead>
                     <th>No.</th>
-                    <th>Etiqueta</th>
-                    <th>Descripción</th>
-                    <th>Resguardante anterior</th>
-                    <th>Resguardante nuevo</th>
+                    <th>Fecha</th>
+                    <th>Observaciones</th>
                     <th>Ver detalles</th>
                 </thead>
             </table>
         </div>
     </section>
+
+    <!-- modal de detalle -->
+    <div id="detalle" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4>Detalles de requerimiento externo</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row inputs">
+                        <div class="col col-md-4">
+                            <h4>No:</h4>
+                            <strong>
+                                <h4 id="numero"></h4>
+                            </strong>
+                        </div>
+                        <div class="col col-md-4">
+                            <h4>Fecha:</h4>
+                            <strong>
+                                <h4 id="fecha"></h4>
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <h4>Observaciones:</h4>
+                            <strong>
+                                <h4 id="observaciones"></h4>
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <table id="tabla_detalle">
+                                <thead>
+                                    <th>Etiqueta</th>
+                                    <th>Descripción</th>
+                                    <th>Empleado anterior</th>
+                                    <th>Empleado nuevo</th>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <a id="btn-pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Previsualización</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- fin modal de detalle -->
 </body>
 
 <?php $this->load->view('plantillas/footer'); ?>

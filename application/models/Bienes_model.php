@@ -79,25 +79,6 @@ class Bienes_model extends CI_Model
         return $obj;
     }
 
-    public function cambioBien($id_bien, $idEmpleado, $idEmpleado_old, $observaciones){
-        $query = $this->db->query("CALL cambio_bien(?, ?)", array($id_bien, $idEmpleado));
-
-        if($this->db->affected_rows() > 0){
-            $this->db->query("CALL guardar_historial(?, ?, ?, ?)", array($id_bien, $idEmpleado, $idEmpleado_old, $observaciones));
-
-            if($this->db->affected_rows() > 0 ){
-                $obj["mensaje"] = "Se ha cambiado el resguardo";
-            }
-            else{
-                $obj["mensaje"] = "Error al guardar en el historial";
-            }
-        }
-        else
-            $obj["mensaje"] = "El empleado es el mismo que el actual de resguardo";
-
-        return $obj;
-    }
-
     public function bienesEmpleado($idEmpleado){
         $query = $this->db->query("CALL bienes_empleado(?)", $idEmpleado);
 
@@ -105,7 +86,7 @@ class Bienes_model extends CI_Model
     }
 
     public function cargarHistorial(){
-        $query = $this->db->query("CALL historial_cambios()");
+        $query = $this->db->query("CALL cargar_historial_bienes()");
 
         return $query->result();
     }
@@ -153,5 +134,30 @@ class Bienes_model extends CI_Model
         }
 
         return $obj;
+    }
+
+    public function detalleHistorial($id_historial){
+        $query = $this->db->query('CALL cargar_detalle_historial(?)', $id_historial);
+
+        if($query->num_rows() > 0){
+            $result = $query->row();
+
+            $obj["result"]            = true;
+            $obj["mensaje"]           = "Consulta correcta";
+            $obj["id_historial"]      = $result->id_historial;
+            $obj["fecha"]             = $result->fecha;
+            $obj["observaciones"]     = $result->observaciones;
+            $obj["datos_bienes"]      = $query->result();
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "Error al consultar la información";
+        }
+
+        return $obj;
+    }
+
+    public function detallePdf($id_historial){
+        $query = $this->db->query("CALL detalle_historial()");
     }
 }

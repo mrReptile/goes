@@ -26,6 +26,7 @@ function cargar_datos() {
 						elemento.idExterno,
 						elemento.nombre_completo,
 						elemento.fecha_recibido,
+						elemento.resumen,
 						elemento.estatus,
 						elemento.area,
 						elemento.tipo,
