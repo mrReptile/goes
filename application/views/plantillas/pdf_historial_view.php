@@ -45,6 +45,12 @@ $pdf->Cell(75, 6, mb_convert_encoding($obj[0]->dir_nuevo, 'ISO-8859-1', 'UTF-8')
 
 $pdf->Ln(5);
 
+$pdf->SetFont('Arial', '', 8);
+$pdf->Cell(190, 6, mb_convert_encoding('Observaciones', 'ISO-8859-1', 'UTF-8'), 1, 1, 'L', 1);
+$pdf->MultiCell(190, (ceil(($pdf->GetStringWidth($obj[0]->obs_historial) / 190)) * 1.25),  mb_convert_encoding($obj[0]->obs_historial, 'ISO-8859-1', 'UTF-8'), 1, 'J', 0);
+
+$pdf->Ln(5);
+
 ////// Inicio de bienes /////////////
 $pdf->SetFont('Arial', '', 8);
 $pdf->Cell(20, 7, mb_convert_encoding("Nº Inventario", 'ISO-8859-1', 'UTF-8'), 1, 0, 'C', 1);
