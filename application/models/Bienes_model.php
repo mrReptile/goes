@@ -158,6 +158,16 @@ class Bienes_model extends CI_Model
     }
 
     public function detallePdf($id_historial){
-        $query = $this->db->query("CALL detalle_historial()");
+        $query = $this->db->query("CALL cargar_detalle_historial(?)", $id_historial);
+
+        if($query->num_rows() > 0){
+            $obj["resultado"] = true;
+            $obj["datos"] = $query->result();
+        }
+        else{
+            $obj["resultado"] = false;
+        }
+        
+        return $obj;
     }
 }

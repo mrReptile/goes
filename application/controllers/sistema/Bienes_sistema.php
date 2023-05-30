@@ -104,19 +104,32 @@ class Bienes_sistema extends CI_Controller
         if ($this->form_validation->run()) {
             $carrito_bienes = $this->session->userdata('carrito_bienes');
 
-            $carrito_bienes[$id_bien] = array(
-                'id_bien'     => $id_bien,
-                'etiqueta'    => $etiqueta,
-                'idEmpleado'  => $idEmpleado,
-                'descripcion' => $descripcion
-            );
+            if(empty($_SESSION["empleado_select"])){
+                $this->session->set_userdata("empleado_select", $idEmpleado);
+            }
 
-            $this->session->set_userdata('carrito_bienes', $carrito_bienes);
+            if($_SESSION["empleado_select"] === $idEmpleado){
 
-            $obj["datos"] = $carrito_bienes;
-            $obj["resultado"] = true;
-            $obj["mensaje"] = "Se ha agregado el bien";
-        } 
+                $carrito_bienes[$id_bien] = array(
+                    'id_bien'     => $id_bien,
+                    'etiqueta'    => $etiqueta,
+                    'idEmpleado'  => $idEmpleado,
+                    'descripcion' => $descripcion
+                );
+    
+                $this->session->set_userdata('carrito_bienes', $carrito_bienes);
+    
+                $obj["datos"] = $carrito_bienes;
+                $obj["resultado"] = true;
+                $obj["mensaje"] = "Se ha agregado el bien";
+
+            }
+            else{
+                $obj["resultado"] = false;
+                $obj["mensaje"] = "Los bienes deben corresponder al mismo resguardante";
+            }
+
+        }
         else {
             $obj["resultado"] = false;
             $obj["mensaje"] = "Error al agregar el bien";
@@ -142,16 +155,22 @@ class Bienes_sistema extends CI_Controller
 
         unset($_SESSION['carrito_bienes'][$id_bien]);
         
-        if(isset($_SESSION["nuevo_resguardo"]))
+        if(empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["nuevo_resguardo"]))
             unset($_SESSION['nuevo_resguardo']);
+
+        if(empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["empleado_select"])){
+            unset($_SESSION["empleado_select"]);
+        }
     }
 
     public function eliminar_carrito()
     {
         unset($_SESSION['carrito_bienes']);
+        unset($_SESSION['empleado_select']);
 
-        if(isset($_SESSION["nuevo_resguardo"]))
+        if(!empty($_SESSION["nuevo_resguardo"])){
             unset($_SESSION['nuevo_resguardo']);
+        }
     }
 
     public function agregar_empleado()
@@ -217,6 +236,7 @@ class Bienes_sistema extends CI_Controller
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
                 unset($_SESSION["carrito_bienes"]);
                 unset($_SESSION["nuevo_resguardo"]);
+                unset($_SESSION["empleado_select"]);
             }
             else
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
@@ -293,14 +313,15 @@ class Bienes_sistema extends CI_Controller
             $obj = $this->Bienes_model->detallePdf($id_historial);
 
             if($obj["resultado"]){
-
+                $data["obj"] = $obj["datos"];
+                $this->load->view("plantillas/pdf_historial_view", $data);
             }
             else{
-                redirect("errors");
+                redirect("Errors");
             }
         }
         else{
-            redirect("errors");
+            redirect("Errors");
         }
     }
     

@@ -6,6 +6,7 @@ $(document).ready(function () {
 		language: {
 			url: "https://cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json",
 		},
+		order : [0, 'desc'],
 		ajax: {
 			url: base_url + "sistema/bienes_sistema/cargar_historial",
 			method: "get",
@@ -56,6 +57,7 @@ function detalle_historial(id_historial) {
                 document.getElementById("numero").innerHTML = obj.id_historial;
                 document.getElementById("fecha").innerHTML = obj.fecha;
                 document.getElementById("observaciones").innerHTML = obj.observaciones;
+				document.getElementById("btn-pdf").href = base_url + "sistema/bienes_sistema/detalle_pdf/" + id_historial;
 
 				$.each(obj.datos_bienes, function (i, elemento) {
                     tabla_detalle.row
