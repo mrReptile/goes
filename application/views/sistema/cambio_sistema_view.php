@@ -69,8 +69,14 @@
 
                 <div class="modal-body">
                     <div class="row inputs">
+                        <div class="col col-md-12">
+                            <h4>Resguardante actual:</h4>
+                            <h4 id="empleado_actual"></h4>
+                        </div>
+                    </div>
+                    <div class="row inputs">
                         <div class=" col col-md-12">
-                            <h4>Nuevo resguardante: </h4>
+                            <h4>Resguardante nuevo: </h4>
                             <table id="nuevo_empleado" class="display">
                                 <thead>
                                     <th>Num.</th>
@@ -83,6 +89,7 @@
                     </div>
                     <form role="form" action="<?= base_url(); ?>sistema/bienes_sistema/transferir_bienes_completo" method="post">
                         <div class="row inputs">
+                            <input id="empleado_anterior" name="empleado_anterior" type="text" value="" hidden>
                             <div class="col col-md-12">
                                 <label for="obs">Observaciones (opcional): </label>
                                 <textarea id="observaciones" name="observaciones" class="form-control modal-text" maxlength="500"></textarea>

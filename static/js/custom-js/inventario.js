@@ -15,6 +15,7 @@ $(document).ready(function () {
 						.add([
 							elemento.descripcion,
 							elemento.nombre_cat,
+							elemento.tipo_unidad,
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
 								elemento.id_prod +
 								')"><i class="fa fa-plus"></i></button>',
@@ -47,6 +48,7 @@ function cargar_datos_filtro(id_cat) {
 							.add([
 								elemento.descripcion,
 								elemento.nombre_cat,
+								elemento.tipo_unidad,
 								'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
 									elemento.id_prod +
 									')"><i class="fa fa-plus"></i></button>',
@@ -62,6 +64,7 @@ function cargar_datos_filtro(id_cat) {
 						.add([
 							elemento.descripcion,
 							elemento.nombre_cat,
+							elemento.tipo_unidad,
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
 								elemento.id_prod +
 								')"><i class="fa fa-plus"></i></button>',

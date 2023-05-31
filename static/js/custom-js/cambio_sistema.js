@@ -24,7 +24,13 @@ $(document).ready(function(){
                         '<button class="btn btn-info" data-toggle="modal" data-target="#detalles" onclick="bienes_empleado(' 
                             + elemento.idEmpleado + 
                         ')"><i class="fa fa-eye"></i></button>',
-                        '<button class="btn btn-warning" data-toggle="modal" data-target="#cambio"><i class="fa fa-right-left"></i></button>'
+                        '<button class="btn btn-warning" data-toggle="modal" data-target="#cambio" onclick="empleado_anterior('
+                            + elemento.idEmpleado + ', '
+                            + '\''
+                            + elemento.Nombre + ' ' 
+                            + elemento.Apaterno + ' ' 
+                            + elemento.Amaterno +
+                        '\')"><i class="fa fa-right-left"></i></button>'
                     ])
                     .draw()
                     .node();
@@ -170,4 +176,9 @@ function eliminar_empleado(){
             alertify.success("Error en la conexión");
         } 
     });
+}
+
+function empleado_anterior(idEmpleado, nombre){
+    $("#empleado_anterior").val(idEmpleado);
+    document.getElementById("empleado_actual").innerHTML = (nombre);
 }

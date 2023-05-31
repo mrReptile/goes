@@ -29,7 +29,7 @@ class Bienes_model extends CI_Model
     public function makeDatatable()
     {
         $this->makeQuery();
-        if($_POST["length"] != -1){
+        if ($_POST["length"] != -1) {
             $this->db->limit($_POST["length"], $_POST["start"]);
         }
         $query = $this->db->get();
@@ -44,20 +44,22 @@ class Bienes_model extends CI_Model
         return $query->num_rows();
     }
 
-    public function getAllData(){
+    public function getAllData()
+    {
         $this->db->select("*");
         $this->db->from($this->table);
 
         return $this->db->count_all_results();
     }
 
-    public function verDetalles($id_bien){
+    public function verDetalles($id_bien)
+    {
         $query = $this->db->query("CALL detalle_bien(?)", $id_bien);
 
-        if($query->num_rows() > 0){
+        if ($query->num_rows() > 0) {
 
             $result = $query->row();
-            
+
             $obj["id_bien"]       = $result->id_bien;
             $obj["id_categoria"]  = $result->id_cat;
             $obj["etiqueta"]      = $result->etiqueta;
@@ -79,29 +81,32 @@ class Bienes_model extends CI_Model
         return $obj;
     }
 
-    public function bienesEmpleado($idEmpleado){
+    public function bienesEmpleado($idEmpleado)
+    {
         $query = $this->db->query("CALL bienes_empleado(?)", $idEmpleado);
 
         return $query->result();
     }
 
-    public function cargarHistorial(){
+    public function cargarHistorial()
+    {
         $query = $this->db->query("CALL cargar_historial_bienes()");
 
         return $query->result();
     }
 
-    public function transferirBienes($obs, $nuevo_resguardo, $carrito_bienes){
+    public function transferirBienes($obs, $nuevo_resguardo, $carrito_bienes)
+    {
 
         $query = $this->db->query("CALL guardar_historial_completo(?)", $obs);
 
-        if($this->db->affected_rows() > 0){
+        if ($this->db->affected_rows() > 0) {
             mysqli_next_result($this->db->conn_id); //cierre de conexión
-            
+
             $result = $query->row();
             $id_historial = $result->id_historial;
 
-            foreach($carrito_bienes as $carrito){
+            foreach ($carrito_bienes as $carrito) {
                 $this->db->query("CALL guardar_mov_bienes(?, ?, ?, ?)", array(
                     $carrito["id_bien"],
                     $id_historial,
@@ -110,10 +115,10 @@ class Bienes_model extends CI_Model
                 ));
             }
 
-            if($this->db->affected_rows() > 0){
+            if ($this->db->affected_rows() > 0) {
                 mysqli_next_result($this->db->conn_id); //cierre de conexión
 
-                foreach($carrito_bienes as $carrito){
+                foreach ($carrito_bienes as $carrito) {
                     $this->db->query("CALL cambiar_bienes(?, ?)", array(
                         $nuevo_resguardo[0]["idEmpleado"],
                         $carrito["id_bien"]
@@ -122,13 +127,11 @@ class Bienes_model extends CI_Model
 
                 $obj["result"] = true;
                 $obj["mensaje"] = "Se han cambiado los bienes";
-            }
-            else{
+            } else {
                 $obj["result"] = false;
                 $obj["mensaje"] = "Error al guardar los bienes";
             }
-        }
-        else{
+        } else {
             $obj["result"] = false;
             $obj["mensaje"] = "Error al guardar historial";
         }
@@ -136,10 +139,11 @@ class Bienes_model extends CI_Model
         return $obj;
     }
 
-    public function detalleHistorial($id_historial){
+    public function detalleHistorial($id_historial)
+    {
         $query = $this->db->query('CALL cargar_detalle_historial(?)', $id_historial);
 
-        if($query->num_rows() > 0){
+        if ($query->num_rows() > 0) {
             $result = $query->row();
 
             $obj["result"]            = true;
@@ -148,8 +152,7 @@ class Bienes_model extends CI_Model
             $obj["fecha"]             = $result->fecha;
             $obj["observaciones"]     = $result->observaciones;
             $obj["datos_bienes"]      = $query->result();
-        }
-        else{
+        } else {
             $obj["result"] = false;
             $obj["mensaje"] = "Error al consultar la información";
         }
@@ -157,17 +160,70 @@ class Bienes_model extends CI_Model
         return $obj;
     }
 
-    public function detallePdf($id_historial){
+    public function detallePdf($id_historial)
+    {
         $query = $this->db->query("CALL cargar_detalle_historial(?)", $id_historial);
 
-        if($query->num_rows() > 0){
+        if ($query->num_rows() > 0) {
             $obj["resultado"] = true;
             $obj["datos"] = $query->result();
-        }
-        else{
+        } else {
             $obj["resultado"] = false;
         }
-        
+
+        return $obj;
+    }
+
+    public function transferirBienesCompletos($nuevo_resguardo, $empleado_anterior, $obs)
+    {
+
+        $obj["result"] = false;
+        $obj["mensaje"] = "Error al transferir los bienes";
+        $bienes = array();
+
+        $query = $this->db->query("CALL bienes_empleado(?)", $empleado_anterior);
+
+        if ($query->num_rows() > 0) {
+
+            foreach ($query->result_array() as $row) {
+                $bienes[] = $row['id_bien'];
+            }
+
+            mysqli_next_result($this->db->conn_id); //cierre de conexión
+
+            $query = $this->db->query("CALL guardar_historial_completo(?)", $obs);
+            $result = $query->row();
+            $id_historial = $result->id_historial;
+
+            mysqli_next_result($this->db->conn_id);
+
+            foreach ($bienes as $bien) {
+                $query = $this->db->query("CALL guardar_mov_bienes(?, ?, ?, ?)", array(
+                    $bien,
+                    $id_historial,
+                    $empleado_anterior,
+                    $nuevo_resguardo[0]["idEmpleado"]
+                ));
+            }
+
+            mysqli_next_result($this->db->conn_id);
+
+            foreach ($bienes as $bien) {
+                $query = $this->db->query("CALL cambiar_bienes(?, ?)", array(
+                    $nuevo_resguardo[0]["idEmpleado"],
+                    $bien
+                ));
+            }
+
+            if ($this->db->affected_rows() > 0) {
+                $obj["result"] = True;
+                $obj["mensaje"] = "Se han transferido los bienes";
+            }
+        } else {
+            $obj["result"] = false;
+            $obj["mensaje"] = "El usuario no tiene ningún resguardo";
+        }
+
         return $obj;
     }
 }

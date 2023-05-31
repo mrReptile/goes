@@ -33,6 +33,7 @@
                 <option value="" default>Categoría (Todos)</option>
               </select>
             </th>
+            <th>Tipo de unidad</th>
             <th>Agregar</th>
           </tr>
         </thead>

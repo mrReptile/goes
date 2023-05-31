@@ -324,5 +324,35 @@ class Bienes_sistema extends CI_Controller
             redirect("Errors");
         }
     }
+
+    public function transferir_bienes_completo(){
+        $obs = $this->input->post("observaciones", true);
+        $empleado_anterior = $this->input->post("empleado_anterior", true);
+        
+        $this->form_validation->set_rules("empleado_anterior", "empleado_anterior", "required|numeric");
+
+        if($this->form_validation->run() && isset($_SESSION["nuevo_resguardo_completo"])){
+
+            if(!isset($obs) || trim($obs) == '')
+                $obs = "Sin observaciones";
+
+            $obj = $this->Bienes_model->transferirBienesCompletos($_SESSION["nuevo_resguardo_completo"], $empleado_anterior, $obs);
+            
+            if($obj["result"]){
+                $this->session->set_flashdata("mensaje_success", "Se ha cambiado el resguardo");
+                unset($_SESSION["nuevo_resguardo_completo"]);
+            }
+            else{
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+                unset($_SESSION["nuevo_resguardo_completo"]);
+            }
+        }
+        else{
+            $this->session->set_flashdata("mensaje_error", "Error, no se ha seleccionado un nuevo resguardo");
+            unset($_SESSION["nuevo_resguardo_completo"]);
+        }
+
+        redirect('sistema/bienes_sistema/historial_resguardo');
+    }
     
 }
