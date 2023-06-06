@@ -34,7 +34,6 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4>Resguardos del empleado</h4>
                 </div>
-
                 <div class="modal-body">
                     <div class="row inputs">
                         <div class="col col-md-12">
@@ -47,6 +46,11 @@
                                 </thead>
                                 <tbody></tbody>
                             </table>
+                        </div>
+                    </div>
+                    <div class="row inputs">
+                        <div class="col col-md-12">
+                            <a id="btn_pdf" class="btn btn-info btn-lg btn-block" target="_blank" href="">Imprimir bienes</a>
                         </div>
                     </div>
                 </div>

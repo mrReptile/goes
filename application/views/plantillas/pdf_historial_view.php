@@ -1,7 +1,5 @@
 <?php
 
-//var_dump($obj[0]->id_historial);
-
 include "static/fpdf/fpdf.php";
 $pdf = new FPDF($orientation = 'Portrait', $unit = 'mm', $size = 'letter');
 $pdf->addPage();

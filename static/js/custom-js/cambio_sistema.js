@@ -109,6 +109,8 @@ function bienes_empleado(idEmpleado){
                 .draw()
                 .node();
             });
+
+            document.getElementById("btn_pdf").href = base_url + 'sistema/bienes_sistema/pdf_bienes/' + idEmpleado;
         },
         error    : function(obj){
             alertify.error('Error en la conexión');           

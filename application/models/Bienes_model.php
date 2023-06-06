@@ -88,6 +88,20 @@ class Bienes_model extends CI_Model
         return $query->result();
     }
 
+    public function bienesPdf($idEmpleado){
+        $query = $this->db->query("CALL bienes_empleado_pdf(?)", $idEmpleado);
+
+        if($query->num_rows() > 0){
+            $obj["result"] = true;
+            $obj["data"] = $query->result();
+        }
+        else{
+            $obj["result"] = false;
+        }
+
+        return $obj;
+    }
+
     public function cargarHistorial()
     {
         $query = $this->db->query("CALL cargar_historial_bienes()");

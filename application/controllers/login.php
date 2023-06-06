@@ -37,6 +37,8 @@ class Login extends CI_Controller
             $this->session->set_userdata('foto', $iniciar_sesion["foto"]);
             $this->session->set_userdata('dir_nombre', $iniciar_sesion["dir_nombre"]);
             $this->session->set_userdata('dir_clave', $iniciar_sesion["dir_clave"]);
+            $this->session->set_userdata('de_nombre', $iniciar_sesion["de_nombre"]);
+            $this->session->set_userdata('de_clave', $iniciar_sesion["de_clave"]);
             $this->session->set_userdata('idArea', $iniciar_sesion["idArea"]);
 			$this->session->set_userdata('Nuevo', $iniciar_sesion["Nuevo"]);
             $this->session->set_userdata('sesion_activa', true);

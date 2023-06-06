@@ -354,5 +354,23 @@ class Bienes_sistema extends CI_Controller
 
         redirect('sistema/bienes_sistema/historial_resguardo');
     }
+
+    public function pdf_bienes($idEmpleado = null){
+        if($idEmpleado || is_numeric($idEmpleado)){
+            $obj = $this->Bienes_model->bienesPdf($idEmpleado);
+
+            if($obj["result"]){
+                $data["obj"] = $obj["data"];
+                
+                $this->load->view("plantillas/pdf_bienes", $data);
+            }
+            else{
+                redirect('Errors');
+            }
+        }
+        else{
+            redirect('Errors');
+        }
+    }
     
 }
