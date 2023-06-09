@@ -197,7 +197,10 @@ class Externo_model extends CI_Model
 
     public function revisarExterno($folio)
     {
-        $query = $this->db->query("CALL revisar_externo(?)", $folio);
+        if($_SESSION["idArea"] == 5)
+            $query = $this->db->query("CALL aprobar_externo(?)", $folio);
+        else
+            $query = $this->db->query("CALL revisar_externo(?)", $folio);
 
         if ($this->db->affected_rows() > 0) {
             $obj["mensaje"] = "Se ha revisado el requerimiento";

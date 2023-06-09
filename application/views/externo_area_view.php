@@ -189,7 +189,7 @@
             </form>
         </div>
     </div>
-    <!-- fin modal aprobar -->
+    <!-- fin modal aprobar(solo financiero) -->
 
     <!-- modal para rechazar -->
     <div id="rechazar_modal" class="modal fade" role="dialog" data-backdrop="static">
