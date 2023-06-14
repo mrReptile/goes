@@ -132,3 +132,8 @@ function agregar_carrito(id_bien, etiqueta, idEmpleado, descripcion){
         }
     });    
 }
+
+function eliminar(id_bien, etiqueta){
+    document.getElementById("id_bien").value = id_bien;
+    document.getElementById("etiqueta_baja").innerHTML = etiqueta;
+}

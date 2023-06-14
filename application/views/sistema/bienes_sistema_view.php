@@ -16,6 +16,18 @@
                 <h1>Lista de bienes</h1>
             </div>
 
+            <?php if ($this->session->flashdata('mensaje_success')) { ?>
+                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
+                </div>
+            <?php } ?>
+
+            <?php if ($this->session->flashdata('mensaje_error')) { ?>
+                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                    <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
+                </div>
+            <?php } ?>
+
             <table id="tabla" class="display" style="width:100%">
                 <thead>
                     <th>Etiqueta</th>
@@ -27,6 +39,7 @@
                     <th>Detalles</th>
                     <th>Editar</th>
                     <th>Agregar</th>
+                    <th>Dar de baja</th>
                 </thead>
                 <tbody></tbody>
             </table>
@@ -159,6 +172,46 @@
         </div>
     </div>
     <!-- fin modal de cambio -->
+
+    <!-- modal para eliminar -->
+    <div id="eliminar_modal" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-size">
+            <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>sistema/bienes_sistema/baja_bien" method="post" role="form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4>Dar de baja</h4>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row inputs">
+                            <div class="col col-md-12">
+                                <h4>Etiqueta del bien:</h4>
+                                <strong>
+                                    <h4 id="etiqueta_baja"></h4>
+                                    <input id="id_bien" name="id_bien" type="text" value="" hidden>
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="row inputs">
+                            <div class="col col-md-8">
+                                <h4>Comentarios: (Opcional)</h4>
+                                <textarea id="comentarios" name="comentarios" class="form-control modal-text" maxlength="500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                        <button class="btn btn-warning" type="submit" value=""> Eliminar </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- fin modal eliminar -->
+
+
 </body>
 
 <?php $this->load->view('plantillas/footer'); ?>

@@ -242,3 +242,13 @@ tr:nth-child(even)
   width:321px; 
   vertical-align:top;
 }
+
+.upload{
+  height: 100%; 
+  width: 50%; 
+  background-color: rgba(220, 220, 220, 0.8); 
+  text-align: center; 
+  border-radius: 2em; 
+  padding: 1em; 
+  border-style: dashed;
+}

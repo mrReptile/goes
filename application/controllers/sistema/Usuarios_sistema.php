@@ -58,9 +58,7 @@ class Usuarios_sistema extends CI_Controller
         $area = $this->input->post("area_usuario", true);
 
         if($imagen == "" || $imagen == null){
-
             $nombre_imagen = "no-foto";
-
         }
         else{
             $nombre_imagen = $numEmp;

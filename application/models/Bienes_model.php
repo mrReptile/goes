@@ -8,23 +8,39 @@ class Bienes_model extends CI_Model
     var $columns = array("id_bien", "etiqueta", "descripcion", "serie", "fabricante", "modelo", "comentarios", "idEmpleado");
     var $order = array(null, "etiqueta", "descripcion", "serie", "fabricante", "modelo", null, null);
 
+    //modificado
     public function makeQuery()
     {
-        $this->db->select($this->columns);
-        $this->db->from($this->table);
-
         //las siguientes lineas hacen que se pueda filtrar dependiendo del valor entrecomillado
         if (isset($_POST["search"]["value"])) {
-            $this->db->like("etiqueta", $_POST["search"]["value"]);
-            $this->db->or_like("descripcion", $_POST["search"]["value"]);
-            $this->db->or_like("fabricante", $_POST["search"]["value"]);
-        }
-        if (isset($_POST["order"])) {
-            $this->db->orer_by($this->columns[$_POST['order']['0']['etiqueta']], $_POST['order']['0']['dir']);
-        } else {
-            $this->db->order_by("id_bien", "ASC");
+            
+            $this->db->select('*');
+            $this->db->from("(select * from bienes where activo = 1) as filter");
+            $this->db->like('filter.descripcion', strtoupper($_POST["search"]["value"]));
+            $this->db->or_like('filter.etiqueta', strtoupper($_POST["search"]["value"]));
+            $this->db->or_like('filter.fabricante', strtoupper($_POST["search"]["value"]));
         }
     }
+
+    //original 
+    // public function makeQuery()
+    // {
+    //     $this->db->select($this->columns);
+    //     $this->db->from($this->table);
+
+    //     //las siguientes lineas hacen que se pueda filtrar dependiendo del valor entrecomillado
+    //     if (isset($_POST["search"]["value"])) {
+    //         $this->db->like("descripcion", strtoupper($_POST["search"]["value"]));
+    //         $this->db->or_like("etiqueta", strtoupper($_POST["search"]["value"]));
+    //         $this->db->or_like("fabricante", strtoupper($_POST["search"]["value"]));
+    //         $this->db->where("activo", 0);
+    //     }
+    //     if (isset($_POST["order"])) {
+    //         $this->db->orer_by($this->columns[$_POST['order']['0']['etiqueta']], $_POST['order']['0']['dir']);
+    //     } else {
+    //         $this->db->order_by("id_bien", "ASC");
+    //     }
+    // }
 
     public function makeDatatable()
     {
@@ -236,6 +252,56 @@ class Bienes_model extends CI_Model
         } else {
             $obj["result"] = false;
             $obj["mensaje"] = "El usuario no tiene ningún resguardo";
+        }
+
+        return $obj;
+    }
+
+    public function bajaBien($id_bien, $comentarios){
+        $this->db->query("CALL baja_bien(?, ?)", array(
+            $id_bien, $comentarios
+            ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se ha dado de eliminado el bien";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "Ha ocurrido un error";
+        }
+
+        return $obj;
+    }
+
+    public function agregarResguardo($categoria, $etiqueta, $descripcion, $comentarios, 
+                                     $serie, $fabricante, $modelo, $fecha_factura, $factura, 
+                                     $proveedor, $orden_compra, $id_empleado, $ubicacion, $observaciones
+                                     ){
+        $query = $this->db->query("CALL agregar_bien(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
+            $categoria,
+            $etiqueta,
+            $descripcion,
+            $comentarios,
+            $serie,
+            $fabricante,
+            $modelo,
+            $fecha_factura,
+            $factura,
+            $proveedor,
+            $orden_compra,
+            $id_empleado,
+            $ubicacion,
+            $observaciones
+        ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se ha guardado los bienes";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "No se han guardado los bienes";
         }
 
         return $obj;

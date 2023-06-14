@@ -41,6 +41,7 @@ class Bienes_sistema extends CI_Controller
             $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $row->id_bien . ')"><i class="fa fa-eye"></i></button>';
             $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $row->id_bien . ')"><i class="fa fa-edit"></i></button>';
             $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . $row->idEmpleado . ", " . '\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
+            $sub_array[] = '<button class="btn btn-danger" data-toggle="modal" data-target="#eliminar_modal" onclick="eliminar(' . $row->id_bien . ", " . $row->etiqueta . ')"><i class="fa fa-x"></i></button>';
 
             $data[] = $sub_array;
         }
@@ -104,11 +105,11 @@ class Bienes_sistema extends CI_Controller
         if ($this->form_validation->run()) {
             $carrito_bienes = $this->session->userdata('carrito_bienes');
 
-            if(empty($_SESSION["empleado_select"])){
+            if (empty($_SESSION["empleado_select"])) {
                 $this->session->set_userdata("empleado_select", $idEmpleado);
             }
 
-            if($_SESSION["empleado_select"] === $idEmpleado){
+            if ($_SESSION["empleado_select"] === $idEmpleado) {
 
                 $carrito_bienes[$id_bien] = array(
                     'id_bien'     => $id_bien,
@@ -116,21 +117,17 @@ class Bienes_sistema extends CI_Controller
                     'idEmpleado'  => $idEmpleado,
                     'descripcion' => $descripcion
                 );
-    
+
                 $this->session->set_userdata('carrito_bienes', $carrito_bienes);
-    
+
                 $obj["datos"] = $carrito_bienes;
                 $obj["resultado"] = true;
                 $obj["mensaje"] = "Se ha agregado el bien";
-
-            }
-            else{
+            } else {
                 $obj["resultado"] = false;
                 $obj["mensaje"] = "Los bienes deben corresponder al mismo resguardante";
             }
-
-        }
-        else {
+        } else {
             $obj["resultado"] = false;
             $obj["mensaje"] = "Error al agregar el bien";
         }
@@ -154,11 +151,11 @@ class Bienes_sistema extends CI_Controller
         $id_bien = $this->input->post("id_bien", true);
 
         unset($_SESSION['carrito_bienes'][$id_bien]);
-        
-        if(empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["nuevo_resguardo"]))
+
+        if (empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["nuevo_resguardo"]))
             unset($_SESSION['nuevo_resguardo']);
 
-        if(empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["empleado_select"])){
+        if (empty($_SESSION["carrito_bienes"]) && !empty($_SESSION["empleado_select"])) {
             unset($_SESSION["empleado_select"]);
         }
     }
@@ -168,7 +165,7 @@ class Bienes_sistema extends CI_Controller
         unset($_SESSION['carrito_bienes']);
         unset($_SESSION['empleado_select']);
 
-        if(!empty($_SESSION["nuevo_resguardo"])){
+        if (!empty($_SESSION["nuevo_resguardo"])) {
             unset($_SESSION['nuevo_resguardo']);
         }
     }
@@ -232,15 +229,13 @@ class Bienes_sistema extends CI_Controller
 
             $obj = $this->Bienes_model->transferirBienes($obs, $_SESSION["nuevo_resguardo"], $_SESSION["carrito_bienes"]);
 
-            if ($obj["result"]){
+            if ($obj["result"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
                 unset($_SESSION["carrito_bienes"]);
                 unset($_SESSION["nuevo_resguardo"]);
                 unset($_SESSION["empleado_select"]);
-            }
-            else
+            } else
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
-
         } else {
             $this->session->set_flashdata("mensaje_error", "Error en el formulario, se debe seleccionar un resguardo nuevo");
         }
@@ -282,10 +277,10 @@ class Bienes_sistema extends CI_Controller
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
     }
-    
+
     public function cargar_empleado_completo()
     {
-        if ($this->session->nuevo_resguardo_completo){
+        if ($this->session->nuevo_resguardo_completo) {
             $obj = $this->session->nuevo_resguardo_completo;
 
             $this->output->set_content_type('application/json');
@@ -300,7 +295,8 @@ class Bienes_sistema extends CI_Controller
         }
     }
 
-    public function detalle_historial(){
+    public function detalle_historial()
+    {
         $id_historial = $this->input->post("id_historial");
         $obj = $this->Bienes_model->detalleHistorial($id_historial);
 
@@ -308,46 +304,44 @@ class Bienes_sistema extends CI_Controller
         $this->output->set_output(json_encode($obj));
     }
 
-    public function detalle_pdf($id_historial = null){
-        if($id_historial || is_numeric($id_historial)){
+    public function detalle_pdf($id_historial = null)
+    {
+        if ($id_historial || is_numeric($id_historial)) {
             $obj = $this->Bienes_model->detallePdf($id_historial);
 
-            if($obj["resultado"]){
+            if ($obj["resultado"]) {
                 $data["obj"] = $obj["datos"];
                 $this->load->view("plantillas/pdf_historial_view", $data);
-            }
-            else{
+            } else {
                 redirect("Errors");
             }
-        }
-        else{
+        } else {
             redirect("Errors");
         }
     }
 
-    public function transferir_bienes_completo(){
+    public function transferir_bienes_completo()
+    {
         $obs = $this->input->post("observaciones", true);
         $empleado_anterior = $this->input->post("empleado_anterior", true);
-        
+
         $this->form_validation->set_rules("empleado_anterior", "empleado_anterior", "required|numeric");
 
-        if($this->form_validation->run() && isset($_SESSION["nuevo_resguardo_completo"])){
+        if ($this->form_validation->run() && isset($_SESSION["nuevo_resguardo_completo"])) {
 
-            if(!isset($obs) || trim($obs) == '')
+            if (!isset($obs) || trim($obs) == '')
                 $obs = "Sin observaciones";
 
             $obj = $this->Bienes_model->transferirBienesCompletos($_SESSION["nuevo_resguardo_completo"], $empleado_anterior, $obs);
-            
-            if($obj["result"]){
+
+            if ($obj["result"]) {
                 $this->session->set_flashdata("mensaje_success", "Se ha cambiado el resguardo");
                 unset($_SESSION["nuevo_resguardo_completo"]);
-            }
-            else{
+            } else {
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
                 unset($_SESSION["nuevo_resguardo_completo"]);
             }
-        }
-        else{
+        } else {
             $this->session->set_flashdata("mensaje_error", "Error, no se ha seleccionado un nuevo resguardo");
             unset($_SESSION["nuevo_resguardo_completo"]);
         }
@@ -355,22 +349,81 @@ class Bienes_sistema extends CI_Controller
         redirect('sistema/bienes_sistema/historial_resguardo');
     }
 
-    public function pdf_bienes($idEmpleado = null){
-        if($idEmpleado || is_numeric($idEmpleado)){
+    public function pdf_bienes($idEmpleado = null)
+    {
+        if ($idEmpleado || is_numeric($idEmpleado)) {
             $obj = $this->Bienes_model->bienesPdf($idEmpleado);
 
-            if($obj["result"]){
+            if ($obj["result"]) {
                 $data["obj"] = $obj["data"];
-                
+
                 $this->load->view("plantillas/pdf_bienes", $data);
-            }
-            else{
+            } else {
                 redirect('Errors');
             }
-        }
-        else{
+        } else {
             redirect('Errors');
         }
     }
-    
+
+    public function baja_bien()
+    {
+        $id_bien = $this->input->post("id_bien", true);
+        $comentarios = $this->input->post("comentarios", true);
+
+        if (!isset($comentarios) || trim($comentarios) == '')
+            $comentarios = "Sin observaciones";
+
+        $obj = $this->Bienes_model->bajaBien($id_bien, $comentarios);
+
+        if ($obj["result"])
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        else
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+
+        redirect('sistema/bienes_sistema');
+    }
+
+    public function agregar_resguardo()
+    {
+        $this->load->view('sistema/agregar_resguardo_view');
+    }
+
+    public function guardar_resguardo()
+    {
+            $file = $_FILES['archivo']['tmp_name'];
+			$handle = fopen($file, "r");
+			$c = 0;//
+			while(($filesop = fgetcsv($handle, 1000, ";")) !== false)
+			{
+				$categoria     = $filesop[0];
+				$etiqueta      = $filesop[1];
+                $descripcion   = $filesop[2];
+                $comentarios   = $filesop[3];
+                $serie         = $filesop[4];
+                $fabricante    = $filesop[5];
+                $modelo        = $filesop[6];
+                $fecha_factura = $filesop[7];
+                $factura       = $filesop[8];
+                $proveedor     = $filesop[9];
+                $orden_compra  = $filesop[10];
+                $idEmpleado    = $filesop[11];
+                $ubicacion     = $filesop[12];
+                $observaciones = $filesop[13];
+
+				if($c<>0){ /* salta la primera linea */
+					$obj = $this->Bienes_model->agregarResguardo($categoria,$etiqueta, $descripcion, $comentarios, $serie, $fabricante, $modelo, $fecha_factura, $factura, 
+                    $proveedor, $orden_compra, $idEmpleado, $ubicacion, $observaciones);
+				}
+				$c = $c + 1;
+			}
+
+        if ($obj["result"]) {
+            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+        } else {
+            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+        }
+
+        redirect('sistema/bienes_sistema/agregar_resguardo');
+    }
 }

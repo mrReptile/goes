@@ -56,7 +56,7 @@
         </ul>
       </li>
 
-      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'||basename($_SERVER['PHP_SELF'])=='cambio_resguardo'||basename($_SERVER['PHP_SELF'])=='historial_resguardo'||basename($_SERVER['PHP_SELF'])=='carrito_bienes'){echo 'active';}else{echo "";}?>">
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_sistema'||basename($_SERVER['PHP_SELF'])=='cambio_resguardo'||basename($_SERVER['PHP_SELF'])=='historial_resguardo'||basename($_SERVER['PHP_SELF'])=='carrito_bienes'||basename($_SERVER['PHP_SELF'])=='agregar_resguardo'){echo 'active';}else{echo "";}?>">
         <a href="">
           <i class="fa fa-clipboard-list"></i>
           <span class="nav-label">Bienes</span>
