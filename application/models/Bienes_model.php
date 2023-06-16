@@ -281,18 +281,18 @@ class Bienes_model extends CI_Model
         $query = $this->db->query("CALL agregar_bien(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", array(
             $categoria,
             $etiqueta,
-            $descripcion,
-            $comentarios,
-            $serie,
-            $fabricante,
-            $modelo,
+            strtoupper($descripcion),
+            strtoupper($comentarios),
+            strtoupper($serie),
+            strtoupper($fabricante),
+            strtoupper($modelo),
             $fecha_factura,
             $factura,
-            $proveedor,
+            strtoupper($proveedor),
             $orden_compra,
             $id_empleado,
-            $ubicacion,
-            $observaciones
+            strtoupper($ubicacion),
+            strtoupper($observaciones)
         ));
 
         if($this->db->affected_rows() > 0){
@@ -303,6 +303,7 @@ class Bienes_model extends CI_Model
             $obj["result"] = false;
             $obj["mensaje"] = "No se han guardado los bienes";
         }
+        
 
         return $obj;
     }
