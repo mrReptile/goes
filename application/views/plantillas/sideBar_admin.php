@@ -45,22 +45,37 @@
       </li>
       
       <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='externo_admin' || basename($_SERVER['PHP_SELF'])=='fiprotur' || basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'|| basename($_SERVER['PHP_SELF'])=='externo_area' || basename($_SERVER['PHP_SELF'])=='consulta_rechazado' || basename($_SERVER['PHP_SELF'])=='historial_area'){echo 'active';}else{echo "";}?>">
-           <a href="#">
-             <i class="fa fa-box"></i>
-              <span class="nav-label">Requerimiento administrativo</span>
-            </a>
-            <ul class="list-unstyled">
-              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/externo_admin"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
-              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='fiprotur'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/externo_admin/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
-              <?php
+        <a href="#">
+          <i class="fa fa-box"></i>
+          <span class="nav-label">Requerimiento administrativo</span>
+        </a>
+        <ul class="list-unstyled">
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/externo_admin"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>GEQ</strong></span></a></li>
+          <li class="<?php if(basename($_SERVER['PHP_SELF'])=='fiprotur'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/externo_admin/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>FIPROTUR</strong></span></a></li>
+            <?php
               if($_SESSION["idArea"] != 8){ ?>
                 <li class="<?php if(basename($_SERVER['PHP_SELF'])=='externo_area'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/externo_area"><i class="fa-solid fa-hourglass"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
                 <li class="<?php if(basename($_SERVER['PHP_SELF'])=='historial_area'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/historial_area"><i class="fa-solid fa-clock"></i><span class="submenu"><strong>Historial asignados</strong></span></a></li>
               <?php } ?>
-              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_rechazado'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>admin/consulta_externo_admin/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>        
-              <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Mi historial</strong></span></a></li>
-            </ul>
-        </li>
+                <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_rechazado'){echo 'active';}else{echo "";}?>"><a href = "<?= base_url() ?>admin/consulta_externo_admin/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>        
+                <li class="<?php if(basename($_SERVER['PHP_SELF'])=='consulta_externo_admin'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/consulta_externo_admin"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Mi historial</strong></span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu <?php if(basename($_SERVER['PHP_SELF'])=='bienes_admin'||basename($_SERVER['PHP_SELF'])=='cambio_resguardo'||basename($_SERVER['PHP_SELF'])=='historial_resguardo'||basename($_SERVER['PHP_SELF'])=='carrito_bienes'||basename($_SERVER['PHP_SELF'])=='agregar_resguardo'){echo 'active';}else{echo "";}?>">
+        <a href="">
+          <i class="fa fa-clipboard-list"></i>
+          <span class="nav-label">Bienes</span>
+        </a>
+        <ul class="list-unstyled">
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='bienes_admin'){echo 'active'; }else{echo "";} ?>"><a href="<?= base_url(); ?>admin/bienes_admin"><i class="fa-solid fa-list"></i><span class="submenu"><strong>Todos</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='carrito_bienes' ){echo 'active'; }else{echo "";} ?>"><a href="<?= base_url(); ?>admin/bienes_admin/carrito_bienes"><i class="fa-solid fa-right-left"></i><span class="submenu"><strong>Transferir</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='cambio_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>admin/bienes_admin/cambio_resguardo"><i class="fa-solid fa-couch"></i><span class="submenu"><strong>Resguardos</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='historial_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>admin/bienes_admin/historial_resguardo"><i class="fa fa-receipt"></i><span class="submenu"><strong>Historial</strong></span></a></li>
+         <li class="<?php if(basename($_SERVER['PHP_SELF'])=='agregar_resguardo'){echo 'active';}else{echo "";} ?>"><a href="<?= base_url(); ?>admin/bienes_admin/agregar_resguardo"><i class="fa fa-floppy-disk"></i><span class="submenu"><strong>Agregar</strong></span></a></li>
+        </ul>
+      </li>
+
 		<li class="<?php if(basename($_SERVER['PHP_SELF'])=='ayuda'){echo 'active';}else{echo "";}?>"><a href="<?= base_url() ?>admin/inicio_admin/ayuda"><i class="fa-solid fa-question-circle"></i><span class="nav-label">Asistencia</span></a></li>
 
     </ul>

@@ -391,13 +391,16 @@ class Bienes_sistema extends CI_Controller
 
     public function guardar_resguardo()
     {
+        try {
             $file = $_FILES['archivo']['tmp_name'];
-			$handle = fopen($file, "r");
-			$c = 0;//
-			while(($filesop = fgetcsv($handle, 1000, ";")) !== false)
-			{
-				$categoria     = $filesop[0];
-				$etiqueta      = $filesop[1];
+            $handle = fopen($file, "r");
+            $c = 0; //
+            while (($filesop = fgetcsv($handle, 1000, ";")) !== false) {
+                if (!isset($filesop[1]))
+                    throw new Error;
+
+                $categoria     = $filesop[0];
+                $etiqueta      = $filesop[1];
                 $descripcion   = $filesop[2];
                 $comentarios   = $filesop[3];
                 $serie         = $filesop[4];
@@ -411,17 +414,34 @@ class Bienes_sistema extends CI_Controller
                 $ubicacion     = $filesop[12];
                 $observaciones = $filesop[13];
 
-				if($c<>0){ /* salta la primera linea */
-					$obj = $this->Bienes_model->agregarResguardo($categoria,$etiqueta, $descripcion, $comentarios, $serie, $fabricante, $modelo, $fecha_factura, $factura, 
-                    $proveedor, $orden_compra, $idEmpleado, $ubicacion, $observaciones);
-				}
-				$c = $c + 1;
-			}
+                if ($c <> 0) { /* salta la primera linea */
+                    $obj = $this->Bienes_model->agregarResguardo(
+                        $categoria,
+                        $etiqueta,
+                        $descripcion,
+                        $comentarios,
+                        $serie,
+                        $fabricante,
+                        $modelo,
+                        $fecha_factura,
+                        $factura,
+                        $proveedor,
+                        $orden_compra,
+                        $idEmpleado,
+                        $ubicacion,
+                        $observaciones
+                    );
+                }
+                $c = $c + 1;
+            }
 
-        if ($obj["result"]) {
-            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-        } else {
-            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            if ($obj["result"]) {
+                $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
+            } else {
+                $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
+            }
+        } catch (Error $e) {
+            $this->session->set_flashdata("mensaje_error", "Error en los datos");
         }
 
         redirect('sistema/bienes_sistema/agregar_resguardo');

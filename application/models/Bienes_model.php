@@ -264,7 +264,7 @@ class Bienes_model extends CI_Model
 
         if($this->db->affected_rows() > 0){
             $obj["result"] = true;
-            $obj["mensaje"] = "Se ha dado de eliminado el bien";
+            $obj["mensaje"] = "Se ha eliminado el bien";
         }
         else{
             $obj["result"] = false;
