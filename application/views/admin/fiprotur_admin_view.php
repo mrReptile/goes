@@ -99,6 +99,7 @@
                                             <table id="tabla">
                                                 <thead>
                                                         <th>Descripción</th>
+                                                        <th>Editar</th>
                                                         <th>Borrar</th>
                                                 </thead>
                                                 <tbody>
@@ -190,6 +191,32 @@
                 <div class="modal-footer">
                     <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
                     <button class="btn btn-success" type="submit" onclick="agregar_descripcion()"> Guardar </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- modal para editar descripcion -->
+    <div id="editar" class="modal fade" role="dialog" data-backdrop="static">
+        <div class="modal-dialog modal-size">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Editar descripción</h4>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row inputs">
+                        <div class="col col-md-8">
+                            <label for="obs">Descripción: </label>
+                            <textarea id="editar_desc" name="editar_desc" class="form-control modal-text" maxlength="500"></textarea>
+                            <input id="id_fiprotur" type="text" value="" hidden>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-danger" data-dismiss="modal"> Cancelar </button>
+                    <button class="btn btn-success" type="submit" onclick="editar_descripcion()"> Guardar </button>
                 </div>
             </div>
         </div>

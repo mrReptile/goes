@@ -307,4 +307,40 @@ class Bienes_model extends CI_Model
 
         return $obj;
     }
+
+    public function categoriaBienes(){
+        $query = $this->db->query("CALL categoria_bienes() ");
+
+        return $query->result();
+    }
+
+    public function modificarBien($data){
+        $this->db->query('CALL modificar_bien(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array(
+            $data["id_bien"],
+            strtoupper($data['etiqueta']),
+            $data['categoria'],
+            strtoupper($data['descripcion']),
+            strtoupper($data['comentarios']),
+            strtoupper($data['fabricante']), 
+            strtoupper($data['modelo']), 
+            strtoupper($data['serie']),
+            strtoupper($data['factura']),
+            $data['fecha_factura'],
+            strtoupper($data['proveedor']), 
+            strtoupper($data['orden_compra']),
+            strtoupper($data['ubicacion']),
+            strtoupper($data['observaciones'])
+        ));
+
+        if($this->db->affected_rows() > 0){
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se ha modificado el bien";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "No se ha modificado el bien";
+        }
+
+        return $obj;
+    }
 }

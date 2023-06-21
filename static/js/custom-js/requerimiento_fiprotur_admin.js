@@ -27,6 +27,7 @@ function cargar_datos(){
         tabla.row
           .add([
             elemento.contenido,
+            '<button class="btn btn-warning" type="button" data-toggle="modal" data-target="#editar" onclick="editar('+ elemento.id +')"><i class="fa fa-edit"></i></button>',
             '<button class="btn btn-danger" type="button" onclick="quitar('+ elemento.id +')"><i class="fa fa-trash"></i></button>'
           ])
           .draw()
@@ -111,6 +112,52 @@ function llenar_areas(item, index){
         cargar_datos();
       },
       error: function(){
+        alertify.error("Ha ocurrido un error");
+      }
+    });
+  }
+
+  function borrar_archivo(){
+
+    if(document.getElementById("archivo").value != ""){
+      document.getElementById("archivo").value = "";
+      alertify.success("Se ha eliminado el archivo");
+    }
+    else
+      alertify.error("No hay archivo para borrar");
+  }
+
+  function editar(id_desc){
+    $.ajax({
+      url      : base_url + 'admin/externo_admin/cargar_descripcion_fiprotur',
+      data     : { id_desc : id_desc },
+      dataType : 'json',
+      method   : 'post',
+      success  : function(obj){
+        document.getElementById("editar_desc").value = obj.contenido;
+        document.getElementById("id_fiprotur").value = id_desc;
+      },
+      error    : function(){
+        alertify.error("Ha ocurrido un error");
+      }
+    });
+  }
+
+  function editar_descripcion(){
+    $.ajax({
+      url      : base_url + 'admin/externo_admin/editar_descripcion_fiprotur',
+      data     : { 
+        id_desc     : document.getElementById("id_fiprotur").value,
+        descripcion : document.getElementById("editar_desc").value
+      },
+      dataType : 'json',
+      method   : 'post',
+      success  : function(obj){
+        alertify.success("Se ha actualizado la descripción");
+        $("#editar").modal('hide');
+        cargar_datos();
+      },
+      error    : function(){
         alertify.error("Ha ocurrido un error");
       }
     });

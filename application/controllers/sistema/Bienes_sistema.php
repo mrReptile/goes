@@ -446,4 +446,75 @@ class Bienes_sistema extends CI_Controller
 
         redirect('sistema/bienes_sistema/agregar_resguardo');
     }
+
+    public function categorias_bienes(){
+        $obj = $this->Bienes_model->categoriaBienes();
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function modificar_bien(){
+        $this->form_validation->set_rules('id_modal', 'id_modal', 'required');
+        $this->form_validation->set_rules('etiqueta_modal', 'etiqueta_modal', 'required');
+        $this->form_validation->set_rules('categoria_modal', 'categoria_modal', 'required');
+        $this->form_validation->set_rules('descripcion_modal', 'descripcion_modal', 'required');
+        $this->form_validation->set_rules('comentarios_modal', 'comentarios_modal', 'required');
+        $this->form_validation->set_rules('fabricante_modal', 'fabricante_modal', 'required');
+        $this->form_validation->set_rules('modelo_modal', 'modelo_modal', 'required');
+        $this->form_validation->set_rules('serie_modal', 'serie_modal', 'required');
+        $this->form_validation->set_rules('factura_modal', 'factura_modal', 'required');
+        $this->form_validation->set_rules('fecha_modal', 'fecha_modal', 'required');
+        $this->form_validation->set_rules('proveedor_modal', 'proveedor_modal', 'required');
+        $this->form_validation->set_rules('orden_compra_modal', 'orden_compra_modal', 'required');
+        $this->form_validation->set_rules('ubicacion_modal', 'ubicacion_modal', 'required');
+        $this->form_validation->set_rules('observaciones_modal', 'observaciones_modal', 'required');
+
+        $id_bien = $this->input->post("id_modal", true);
+        
+        $etiqueta = $this->input->post("etiqueta_modal", true);
+        $categoria = $this->input->post("categoria_modal", true);
+        $descripcion = $this->input->post("descripcion_modal", true);
+        $comentarios = $this->input->post("comentarios_modal", true);
+        $fabricante = $this->input->post("fabricante_modal", true);
+        $modelo = $this->input->post("modelo_modal", true);
+        $serie = $this->input->post("serie_modal", true);
+        $factura = $this->input->post("factura_modal", true);
+        $fecha_factura = $this->input->post("fecha_modal", true);
+        $proveedor = $this->input->post("proveedor_modal", true);
+        $orden_compra = $this->input->post("orden_compra_modal", true);
+        $ubicacion = $this->input->post("ubicacion_modal", true);
+        $observaciones = $this->input->post("observaciones_modal", true);
+
+        if($this->form_validation->run()){
+
+            $data = array(
+                'id_bien'       => $id_bien,
+                'etiqueta'      => $etiqueta, 
+                'categoria'     => $categoria, 
+                'descripcion'   => $descripcion, 
+                'comentarios'   => $comentarios, 
+                'fabricante'    => $fabricante, 
+                'modelo'        => $modelo, 
+                'serie'         => $serie, 
+                'factura'       => $factura, 
+                'fecha_factura' => $fecha_factura, 
+                'proveedor'     => $proveedor, 
+                'orden_compra'  => $orden_compra, 
+                'ubicacion'     => $ubicacion, 
+                'observaciones' => $observaciones
+            );
+
+            $obj = $this->Bienes_model->modificarBien($data);
+
+            if($obj["result"])
+                $this->session->set_flashdata('mensaje_success', $obj["mensaje"]);
+            else
+                $this->session->set_flashdata('mensaje_error', $obj["mensaje"]);
+        }else{
+            $this->session->set_flashdata('mensaje_error', 'Error en el formulario, favor de revisar los datos ingresados.');
+        }
+
+        redirect('sistema/bienes_sistema');
+    } 
 }

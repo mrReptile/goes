@@ -18,7 +18,9 @@
 
     <div class="bloque-ayuda">
         <h4>Servicios Generales / Adela González - 4422385000 ext. 5856 </h4>
-        <li><a href="https://drive.google.com/file/d/1ISCOXqo_g5rpW5BPIxhBjgq8-5OoCRCr/view?usp=share_link" target="_blank">Acordeón</a></li>
+        <ul>
+            <li><a href="https://drive.google.com/file/d/1ISCOXqo_g5rpW5BPIxhBjgq8-5OoCRCr/view?usp=share_link" target="_blank">Acordeón</a></li>
+        </ul>
     </div>
 
     <div class="bloque-ayuda">

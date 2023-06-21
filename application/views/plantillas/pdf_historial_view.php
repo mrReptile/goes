@@ -79,7 +79,7 @@ $pdf->SetX(25);
 $pdf->Cell(70, 15, "Entrega", 0, 0, 'C');
 $pdf->SetX($pdf->GetX() - 70);
 $pdf->setFont('Arial', 'B', 7);
-$pdf->Cell(70, 5, $obj[0]->empleado_anterior, 'B', 0, 'C', 0);
+$pdf->Cell(70, 5, mb_convert_encoding($obj[0]->empleado_anterior, 'ISO-8859-1', 'UTF-8'), 'B', 0, 'C', 0);
 
 $pdf->setFont('Arial', '', 7);
 $pdf->SetX(115);

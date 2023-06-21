@@ -419,4 +419,52 @@ class Consulta_externo extends CI_Controller
         $this->output->set_output(json_encode($obj));
     }
 
+    public function cargar_descripcion_geq(){
+        $id_desc = $this->input->post("id_desc", true);
+
+        $obj = $_SESSION['geq_desc'][$id_desc];
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function editar_descripcion_geq(){
+        $id_desc = $this->input->post("id_desc", true);
+        $descripcion = $this->input->post("descripcion", true);
+
+        $_SESSION['geq_desc'][$id_desc] = array(
+            "id" => $id_desc,
+            "contenido" =>$descripcion
+        );
+
+        $obj["mensaje"] = "Se ha cambiado la descripción";
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function cargar_descripcion_fiprotur(){
+        $id_desc = $this->input->post("id_desc", true);
+
+        $obj = $_SESSION['fiprotur_desc'][$id_desc];
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function editar_descripcion_fiprotur(){
+        $id_desc = $this->input->post("id_desc", true);
+        $descripcion = $this->input->post("descripcion", true);
+
+        $_SESSION['fiprotur_desc'][$id_desc] = array(
+            "id" => $id_desc,
+            "contenido" =>$descripcion
+        );
+
+        $obj["mensaje"] = "Se ha cambiado la descripción";
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
+    }
+
 }

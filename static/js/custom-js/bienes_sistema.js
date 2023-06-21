@@ -46,6 +46,8 @@ $(document).ready(function(){
             }
         }
     });
+
+    cargar_categorias();
     
 });
 
@@ -136,4 +138,52 @@ function agregar_carrito(id_bien, etiqueta, idEmpleado, descripcion){
 function eliminar(id_bien, etiqueta){
     document.getElementById("id_bien").value = id_bien;
     document.getElementById("etiqueta_baja").innerHTML = etiqueta;
+}
+
+function editar(id_bien){
+    $.ajax({
+        url      : base_url + 'sistema/bienes_sistema/ver_detalles',
+        method   : 'post',
+        datatype : 'json',
+        data     : { id_bien : id_bien },
+        success  : function(obj){
+            $("#id_modal").val(obj.id_bien);
+
+            $("#etiqueta_modal").val(obj.etiqueta);
+            document.getElementById("categoria_modal").value = obj.id_categoria;
+            $("#descripcion_modal").val(obj.descripcion);
+            $("#comentarios_modal").val(obj.comentarios);
+            $("#fabricante_modal").val(obj.fabricante);
+            $("#modelo_modal").val(obj.modelo);
+            $("#serie_modal").val(obj.serie);
+            $("#factura_modal").val(obj.factura);
+            $("#fecha_modal").val(obj.fecha_factura);
+            $("#proveedor_modal").val(obj.proveedor);
+            $("#orden_compra_modal").val(obj.orden_compra);
+            $("#ubicacion_modal").val(obj.ubicacion);
+            $("#observaciones_modal").val(obj.observaciones);
+        },
+        error    : function(){
+            alertify.error('Error en la conexión');
+        } 
+    });
+}
+
+function cargar_categorias(){
+    $.ajax({
+        url      : base_url + 'sistema/bienes_sistema/categorias_bienes',
+        method   : 'get',
+        success  : function(obj){
+            obj.forEach(llenar_cat);
+        },
+        error    : function(){
+            alertify.error("Error en la conexión");
+        }
+    });
+}
+
+function llenar_cat(item, index){
+    $("#categoria_modal").append(
+        "<option value='" + item.id_cat +"'>"+ item.nombre +"</option>"
+    );
 }
