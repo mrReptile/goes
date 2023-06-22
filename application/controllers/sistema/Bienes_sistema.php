@@ -516,5 +516,5 @@ class Bienes_sistema extends CI_Controller
         }
 
         redirect('sistema/bienes_sistema');
-    } 
+    }
 }

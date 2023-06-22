@@ -221,6 +221,7 @@
             </div>
         </div>
     </div>
+    <!-- fin modal editar descripcion -->
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo_fiprotur.js"></script>
