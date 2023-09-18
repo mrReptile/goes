@@ -94,10 +94,14 @@ function llenar_areas(item, index){
       data     : { 
         desc : $("#desc").val()
       },
-      success : function(){
-       alertify.success("Se ha agregado una descripción");
-       $("#desc").val('');
-       $("#agregar").modal("hide");
+      success : function(obj){
+        if(obj.resultado)
+          alertify.success("Se ha agregado una descripción");
+        else
+          alertify.error("Se debe agregar texto en la descripción");
+
+        $("#desc").val('');
+        $("#agregar").modal("hide");
        cargar_datos();
       }
     });
@@ -107,9 +111,12 @@ function llenar_areas(item, index){
     $.ajax({
       url      : base_url + 'admin/externo_admin/eliminar_fiprotur',
       method   : 'get',
-      success  : function(){
-        alertify.success("Se han eliminado las descripciones");
-        cargar_datos();
+      success  : function(obj){
+        if(obj.result)
+          alertify.success(obj.mensaje);
+        else
+          alertify.error(obj.mensaje);
+          cargar_datos();
       },
       error: function(){
         alertify.error("Ha ocurrido un error");

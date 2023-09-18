@@ -81,11 +81,20 @@ $(document).ready(function(){
       data     : { 
         desc : $("#desc").val()
       },
-      success : function(){
-       alertify.success("Se ha agregado una descripción");
+      success : function(obj){
+        if(obj.resultado){
+          alertify.success("Se ha agregado una descripción");
+        }
+        else{
+          alertify.error("Se debe agregar texto en la descripción");
+        }
+       
        $("#desc").val('');
        $("#agregar").modal("hide");
        cargar_datos();
+      },
+      error   : function(){
+        alertify.error("Error en la conexión");
       }
     });
   }
@@ -94,8 +103,14 @@ $(document).ready(function(){
     $.ajax({
       url      : base_url + 'requerimiento_externo/eliminar_geq',
       method   : 'get',
-      success  : function(){
-        alertify.success("Se han eliminado las descripciones");
+      success  : function(obj){
+        if(obj.result){
+          alertify.success(obj.mensaje);
+        }
+        else{
+          alertify.error(obj.mensaje);
+        }
+        
         cargar_datos();
       },
       error: function(){
@@ -140,7 +155,13 @@ $(document).ready(function(){
       dataType : 'json',
       method   : 'post',
       success  : function(obj){
-        alertify.success("Se ha actualizado la descripción");
+        if(obj.result){
+          alertify.success(obj.mensaje);
+        }
+        else{
+          alertify.error(obj.mensaje);
+        }
+
         $("#editar").modal('hide');
         cargar_datos();
       },

@@ -36,9 +36,9 @@ class Requerimiento_Externo extends CI_Controller
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
         $this->form_validation->set_rules("numeroC", "numeroC", "required");
         $this->form_validation->set_rules("area", "area", "required|numeric");
-		$this->form_validation->set_rules("token", "token", "required");
+        $this->form_validation->set_rules("token", "token", "required");
 
-		$token = $this->input->post("token", true);
+        $token = $this->input->post("token", true);
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres", true);
         $justificacion = $this->input->post("jus", true);
@@ -72,7 +72,7 @@ class Requerimiento_Externo extends CI_Controller
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo && $token === $_SESSION["token"] ) {
+        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo && $token === $_SESSION["token"]) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
@@ -109,9 +109,9 @@ class Requerimiento_Externo extends CI_Controller
         $this->form_validation->set_rules("reunion", "reunion", "required");
         $this->form_validation->set_rules("proyecto", "proyecto", "required");
         $this->form_validation->set_rules("area", "area", "required|numeric");
-		$this->form_validation->set_rules("token", "token", "required");
+        $this->form_validation->set_rules("token", "token", "required");
 
-		$token = $this->input->post("token", true);
+        $token = $this->input->post("token", true);
         $id_empleado = $this->session->id_empleado;
         $presupuesto = $this->input->post("pres", true);
         $justificacion = $this->input->post("jus", true);
@@ -195,24 +195,26 @@ class Requerimiento_Externo extends CI_Controller
     {
         $descripcion = $this->input->post("desc", true);
 
-        // Con la siguiente linea se guarda todo los que ya se hayan 
-        // - guardado en el mismo, y la variable a la cual se le va a guardar
-        $geq_desc = $this->session->userdata('geq_desc');
+        if (!isset($descripcion) || trim($descripcion) == '') {
+            $obj["resultado"] = false;
+        } else {
+            // Con la siguiente linea se guarda todo los que ya se hayan 
+            // - guardado en el mismo, y la variable a la cual se le va a guardar
+            $geq_desc = $this->session->userdata('geq_desc');
 
-        // Se agrega el nuevo item de acuerdo al item
-        //$geq_desc[] = $descripcion;
-        $id = time();
-        $geq_desc[$id] = array(
-            'id' => $id,
-            'contenido' => $descripcion
-        );
+            // Se agrega el nuevo item de acuerdo al item
+            $id = time();
+            $geq_desc[$id] = array(
+                'id' => $id,
+                'contenido' => $descripcion
+            );
 
-        // se regresan los valores a la sesion
-        $this->session->set_userdata('geq_desc', $geq_desc);
+            // se regresan los valores a la sesion
+            $this->session->set_userdata('geq_desc', $geq_desc);
 
-        $obj["datos"] = $geq_desc;
-        $obj["resultado"] = true;
-
+            $obj["datos"] = $geq_desc;
+            $obj["resultado"] = true;
+        }
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -230,7 +232,8 @@ class Requerimiento_Externo extends CI_Controller
         }
     }
 
-    public function quitar_geq(){
+    public function quitar_geq()
+    {
         $id = $this->input->post("id", true);
 
         unset($_SESSION['geq_desc'][$id]);
@@ -243,33 +246,46 @@ class Requerimiento_Externo extends CI_Controller
 
     public function eliminar_geq()
     {
-        unset($_SESSION["geq_desc"]);
+        if (isset($_SESSION["geq_desc"])) {
+            unset($_SESSION["geq_desc"]);
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se han eliminado las descripciones";
+        } else {
+            $obj["result"] = false;
+            $obj["mensaje"] = "No hay descripciones a eliminar";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function agregar_descripcion_fiprotur()
     {
         $descripcion = $this->input->post("desc", true);
 
+        if (!isset($descripcion) || trim($descripcion) == '') {
+            $obj["resultado"] = false;
+        } 
+        else {
+            // Con la siguiente linea se guarda todo los que ya se hayan 
+            // - guardado en el mismo, y la variable a la cual se le va a guardar
+            $fiprotur_desc = $this->session->userdata('fiprotur_desc');
 
-        // Con la siguiente linea se guarda todo los que ya se hayan 
-        // - guardado en el mismo, y la variable a la cual se le va a guardar
-        $fiprotur_desc = $this->session->userdata('fiprotur_desc');
+            // Se agrega el nuevo item de acuerdo al item
+            // $fiprotur_desc[] = $descripcion;
 
-        // Se agrega el nuevo item de acuerdo al item
-        // $fiprotur_desc[] = $descripcion;
+            $id = time();
+            $fiprotur_desc[$id] = array(
+                "id" => $id,
+                "contenido" => $descripcion
+            );
 
-        $id = time();
-        $fiprotur_desc[$id] = array(
-            "id" => $id,
-            "contenido" => $descripcion
-        );
+            // se regresan los valores a la sesion
+            $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
 
-        // se regresan los valores a la sesion
-        $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
-
-        $obj["datos"] = $fiprotur_desc;
-        $obj["resultado"] = true;
-
+            $obj["datos"] = $fiprotur_desc;
+            $obj["resultado"] = true;
+        }
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -301,6 +317,17 @@ class Requerimiento_Externo extends CI_Controller
 
     public function eliminar_fiprotur()
     {
-        unset($_SESSION["fiprotur_desc"]);
+        if(isset($_SESSION["fiprotur_desc"])){
+            unset($_SESSION["fiprotur_desc"]);
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se han eliminado las descripciones";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "No hay descripciones a eliminar";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 }

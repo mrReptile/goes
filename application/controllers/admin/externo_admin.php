@@ -191,25 +191,29 @@ class externo_admin extends CI_Controller{
     public function agregar_descripcion_geq(){
         $descripcion = $this->input->post("desc", true);
 
-        // Con la siguiente linea se guarda todo los que ya se hayan 
-        // - guardado en el mismo, y la variable a la cual se le va a guardar
-        $geq_desc = $this->session->userdata('geq_desc');
+        if(!isset($descripcion) || trim($descripcion) == ''){
+            $obj["resultado"] = false;
+        }
+        else{
+            // Con la siguiente linea se guarda todo los que ya se hayan 
+            // - guardado en el mismo, y la variable a la cual se le va a guardar
+            $geq_desc = $this->session->userdata('geq_desc');
 
-        // Se agrega el nuevo item de acuerdo al item
-        // $geq_desc[] = $descripcion;
+            // Se agrega el nuevo item de acuerdo al item
+            // $geq_desc[] = $descripcion;
 
-        $id = time();
-        $geq_desc[$id] = array(
-            'id' => $id,
-            'contenido' => $descripcion
-        );
+            $id = time();
+            $geq_desc[$id] = array(
+                'id' => $id,
+                'contenido' => $descripcion
+            );
 
-        // se regresan los valores a la sesion
-        $this->session->set_userdata('geq_desc', $geq_desc);
+            // se regresan los valores a la sesion
+            $this->session->set_userdata('geq_desc', $geq_desc);
 
-        $obj["datos"] = $geq_desc;
-        $obj["resultado"] = true;
-
+            $obj["datos"] = $geq_desc;
+            $obj["resultado"] = true;
+        }
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -238,32 +242,47 @@ class externo_admin extends CI_Controller{
     }
 
     public function eliminar_geq(){
-        unset($_SESSION["geq_desc"]);
+        if(isset($_SESSION["geq_desc"])){
+            unset($_SESSION["geq_desc"]);
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se han eliminado las descripciones";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "No hay descripciones a eliminar";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function agregar_descripcion_fiprotur(){
 
         $descripcion = $this->input->post("desc", true);
 
-        // Con la siguiente linea se guarda todo los que ya se hayan 
-        // - guardado en el mismo, y la variable a la cual se le va a guardar
-        $fiprotur_desc = $this->session->userdata('fiprotur_desc');
+        if(!isset($descripcion) || trim($descripcion) == ''){
+            $obj["resultado"] = false;
+        }
+        else{
+            // Con la siguiente linea se guarda todo los que ya se hayan 
+            // - guardado en el mismo, y la variable a la cual se le va a guardar
+            $fiprotur_desc = $this->session->userdata('fiprotur_desc');
 
-        // Se agrega el nuevo item de acuerdo al item
-        // $fiprotur_desc[] = $descripcion;
+            // Se agrega el nuevo item de acuerdo al item
+            // $fiprotur_desc[] = $descripcion;
 
-        $id = time();
-        $fiprotur_desc[$id] = array(
-            'id' => $id,
-            'contenido' => $descripcion
-        );
+            $id = time();
+            $fiprotur_desc[$id] = array(
+                'id' => $id,
+                'contenido' => $descripcion
+            );
         
-        // se regresan los valores a la sesion
-        $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
+            // se regresan los valores a la sesion
+            $this->session->set_userdata('fiprotur_desc', $fiprotur_desc);
 
-        $obj["datos"] = $fiprotur_desc;
-        $obj["resultado"] = true;
-
+            $obj["datos"] = $fiprotur_desc;
+            $obj["resultado"] = true;
+        }
 
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -292,7 +311,18 @@ class externo_admin extends CI_Controller{
     }
 
     public function eliminar_fiprotur(){
-        unset($_SESSION["fiprotur_desc"]);
+        if(isset($_SESSION["fiprotur_desc"])){
+            unset($_SESSION["fiprotur_desc"]);
+            $obj["result"] = true;
+            $obj["mensaje"] = "Se han eliminado las descripciones";
+        }
+        else{
+            $obj["result"] = false;
+            $obj["mensaje"] = "No hay descripciones a eliminar";
+        }
+
+        $this->output->set_content_type("application/json");
+        $this->output->set_output(json_encode($obj));
     }
 
     public function cargar_descripcion_geq(){
