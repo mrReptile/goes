@@ -14,16 +14,17 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Requerimientos a aprobar</h1>
+                <p>Requerimientos asignados a tu área. Revisa el detalle antes de aprobar o rechazar.</p>
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
@@ -110,6 +111,7 @@
             <form id="form_aprobar" name="form_aprobar" action="<?= base_url(); ?>consulta_externo/aprobar" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                         <h4>Guardar requerimiento</h4>
                     </div>
 
@@ -131,7 +133,7 @@
                             </div>
                         </div>
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Cuenta y monto: </label>
                                 <textarea id="cuenta" name="cuenta" class="form-control modal-text" maxlength="400" required></textarea>
                             </div>
@@ -152,9 +154,10 @@
     <div id="rechazar_modal" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
             <form id="form_rechazar" name="form_rechazar" action="<?= base_url(); ?>admin/consulta_externo_admin/rechazar_externo" method="post" role="form">
-			<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+			<input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                         <h4>Rechazar requerimiento</h4>
                     </div>
 
@@ -176,7 +179,7 @@
                             </div>
                         </div>
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <h4>Observaciones: (Obligatorio)</h4>
                                 <textarea id="obs" name="obs" class="form-control modal-text" maxlength="255" required></textarea>
                             </div>

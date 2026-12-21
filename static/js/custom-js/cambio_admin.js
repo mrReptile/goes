@@ -18,23 +18,20 @@ $(document).ready(function(){
                 $.each(obj, function (i, elemento){
                     tabla.row
                     .add([
-                        elemento.NumEmp,
-                        elemento.Nombre,
-                        elemento.Apaterno + ' ' + elemento.Amaterno,
+                        esc(elemento.NumEmp),
+                        esc(elemento.Nombre),
+                        esc(elemento.Apaterno) + ' ' + esc(elemento.Amaterno),
                         '<button class="btn btn-info" data-toggle="modal" data-target="#detalles" onclick="bienes_empleado(' 
-                            + elemento.idEmpleado + 
+                            + escNum(elemento.idEmpleado) + 
                         ')"><i class="fa fa-eye"></i></button>',
                         '<button class="btn btn-warning" data-toggle="modal" data-target="#cambio" onclick="empleado_anterior('
-                            + elemento.idEmpleado + ', '
+                            + escNum(elemento.idEmpleado) + ', '
                             + '\''
-                            + elemento.Nombre + ' ' 
-                            + elemento.Apaterno + ' ' 
-                            + elemento.Amaterno +
+                            + escJs(elemento.Nombre + ' ' + elemento.Apaterno + ' ' + elemento.Amaterno) +
                         '\')"><i class="fa fa-right-left"></i></button>'
-                    ])
-                    .draw()
-                    .node();
+                    ]);
                 })
+                tabla.draw(); // una sola vez, despues de agregar todas las filas
             },
             error    : function(){
                 alertify.error('Error en la conexión');
@@ -58,13 +55,12 @@ $(document).ready(function(){
                 $.each(obj, function(i, elemento){
                     empleados.row
                     .add([
-                        elemento.NumEmp,
-                        elemento.Nombre + ' ' + elemento.Apaterno + ' ' + elemento.Amaterno,
-                        '<button class="btn btn-warning" onclick="agregar_empleado('+ elemento.idEmpleado + ', ' + elemento.NumEmp + ', ' + '\'' + elemento.Nombre + ' ' + elemento.Apaterno + ' ' + elemento.Amaterno + '\')"><i class="fa fa-plus"></i></button>'
-                    ])
-                    .draw()
-                    .node();
+                        esc(elemento.NumEmp),
+                        esc(elemento.Nombre) + ' ' + esc(elemento.Apaterno) + ' ' + esc(elemento.Amaterno),
+                        '<button class="btn btn-warning" onclick="agregar_empleado('+ escNum(elemento.idEmpleado) + ', \'' + escJs(elemento.NumEmp) + '\', \'' + escJs(elemento.Nombre + ' ' + elemento.Apaterno + ' ' + elemento.Amaterno) + '\')"><i class="fa fa-plus"></i></button>'
+                    ]);
                 });
+                empleados.draw(); // una sola vez, despues de agregar todas las filas
             },
             error   : function(){
                 alertify.error("Error en la conexión");
@@ -103,12 +99,11 @@ function bienes_empleado(idEmpleado){
             $.each(obj, function(i, elemento){
                 bienes.row
                 .add([
-                    elemento.etiqueta,
-                    elemento.descripcion
-                ])
-                .draw()
-                .node();
+                    esc(elemento.etiqueta),
+                    esc(elemento.descripcion)
+                ]);
             });
+            bienes.draw(); // una sola vez, despues de agregar todas las filas
 
             document.getElementById("btn_pdf").href = base_url + 'admin/bienes_admin/pdf_bienes/' + idEmpleado;
         },
@@ -152,13 +147,12 @@ function cargar_empleado(){
             $.each(obj, function(i, elemento){
                 nuevo_empleado.row
                 .add([
-                    elemento.numEmp,
-                    elemento.nombre,
+                    esc(elemento.numEmp),
+                    esc(elemento.nombre),
                     '<button class="btn btn-danger" onclick="eliminar_empleado()"><i class="fa fa-trash"></i></button>'
-                ])
-                .draw()
-                .node();
+                ]);
             });
+            nuevo_empleado.draw(); // una sola vez, despues de agregar todas las filas
         },
         error   : function(){
             alertify.error("Error en la conexión");
@@ -182,5 +176,5 @@ function eliminar_empleado(){
 
 function empleado_anterior(idEmpleado, nombre){
     $("#empleado_anterior").val(idEmpleado);
-    document.getElementById("empleado_actual").innerHTML = (nombre);
+    document.getElementById("empleado_actual").textContent = (nombre);
 }

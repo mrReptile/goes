@@ -31,20 +31,19 @@ function cargar_datos() {
 			$.each(obj, function (i, elemento) {
 					tabla.row
 						.add([
-							elemento.clave,
-							elemento.descripcion,
-							elemento.saldo_actual,
-							elemento.tipo_unidad,
+							esc(elemento.clave),
+							esc(elemento.descripcion),
+							esc(elemento.saldo_actual),
+							esc(elemento.tipo_unidad),
 							'<button class="btn btn-danger" data-toggle="modal" data-target="#activar" onclick=confirmar_activar('+
-							elemento.id_prod +
+							escNum(elemento.id_prod) +
 							')><i class="fa-solid fa-x"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
-								elemento.id_prod +
+								escNum(elemento.id_prod) +
 								'))"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
             cargar_categorias();
 		},
 	});
@@ -80,7 +79,7 @@ function cargar_categorias() {
 
 function llenar_cat(item, index){
     $("#categoria_modal").append(
-        "<option value='" + item.id_cat +"'>"+ item.nombre +"</option>"
+        "<option value='" + esc(item.id_cat) +"'>"+ esc(item.nombre) +"</option>"
     );
 }
 

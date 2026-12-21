@@ -1,0 +1,8 @@
+# Archivos generados en el servidor (intentos de login, logs)
+application/cache/*
+!application/cache/index.html
+application/logs/*
+!application/logs/index.html
+
+# Configuracion local de desarrollo (no subir ni desplegar)
+application/config/development/

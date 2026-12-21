@@ -23,7 +23,8 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Todos los requerimientos</h1> <a href="<?= base_url(); ?>static/favicon.gif" class="btn btn-warning" style="display:none;">No</a>
+        <h1>Todos los requerimientos</h1>
+                <p>Todos los pedidos de almacén.</p> <a href="<?= base_url(); ?>static/favicon.gif" class="btn btn-warning" style="display:none;">No</a>
       </div>
 
       <table id="tabla" class="display dt-responsive">
@@ -73,7 +74,7 @@
           </div>
 
           <div class="row inputs">
-            <div class="col col-md-8">
+            <div class="col col-md-12">
               <label for="obs">Observaciones: </label>
               <h4 id="obs"></h4>
             </div>

@@ -15,15 +15,16 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1> Lista de usuarios </h1>
+                <p>Empleados con acceso al sistema. Edita sus datos, rol o estado.</p>
             </div>
             <?php if ($this->session->flashdata('mensaje_usuario_1')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_usuario_1'); ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_usuario_1')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_usuario_2')) { ?>
-                <div class="alert alert-danger" role="alert"> <?= $this->session->flashdata('mensaje'); ?>
+                <div class="alert alert-danger" role="alert"> <?= html_escape($this->session->flashdata('mensaje_usuario_2')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
@@ -49,13 +50,13 @@
     <div id="editar" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
             <form id="form_alta" name="form_alta" role="form" action="<?= base_url(); ?>sistema/Usuarios_sistema/modificar_usuario" method="post" enctype="multipart/form-data">
-			<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+			<input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h2>Editar empleado</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
+                        <h4>Editar empleado</h4><input type="hidden" id="id_producto" name="id_producto" hidden>
                         <?php if ($this->session->flashdata('mensaje_error_modal')) { ?>
-                            <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+                            <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?></div>
                         <?php } ?>
                     </div>
 
@@ -133,21 +134,21 @@
                         </div>
 
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Puesto:</label>
                                 <input id="puesto_modal" name="puesto_modal" class="form-control" type="text" required oninput="this.value = this.value.toUpperCase()">
                             </div>
                         </div>
 
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Plaza:</label>
                                 <input id="plaza_modal" name="plaza_modal" class="form-control" type="text" required oninput="this.value = this.value.toUpperCase()">
                             </div>
                         </div>
 
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Correo eléctronico:</label>
                                 <input id="correo_modal" name="correo_modal" class="form-control" type="mail" required>
                             </div>
@@ -169,6 +170,7 @@
             <form id="form_baja" name="form_baja" action="<?= base_url(); ?>/sistema/usuarios_sistema/baja_usuario" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                         <h4>¡Atención!</h4>
                     </div>
 
@@ -190,6 +192,7 @@
             <form id="form_activar" name="form_activar" action="<?= base_url(); ?>/sistema/usuarios_sistema/activar_usuario" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                         <h4>¡Atención!</h4>
                     </div>
 
@@ -208,7 +211,7 @@
 
 
     <?php $this->load->view('plantillas/footer'); ?>
-    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/usuarios.js"></script>
+    <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/usuarios.js?v=2"></script>
 </body>
 
 </html>

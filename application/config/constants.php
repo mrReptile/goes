@@ -83,3 +83,10 @@ defined('EXIT_USER_INPUT')     OR define('EXIT_USER_INPUT', 7); // invalid user 
 defined('EXIT_DATABASE')       OR define('EXIT_DATABASE', 8); // database error
 defined('EXIT__AUTO_MIN')      OR define('EXIT__AUTO_MIN', 9); // lowest automatically-assigned error code
 defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest automatically-assigned error code
+
+/*
+| Módulo Patrimonio (Bienes / resguardos): todavía no está terminado.
+| FALSE oculta su menú y accesos directos; el código y las rutas siguen ahí.
+| Cambiar a TRUE cuando el módulo esté listo.
+*/
+defined('MOSTRAR_PATRIMONIO') OR define('MOSTRAR_PATRIMONIO', FALSE);

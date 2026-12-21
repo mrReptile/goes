@@ -18,152 +18,137 @@
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
-            <!-- panel de registro de inventario -->
-            <div class="container form-agregar">
-                <div class="row">
-
-                    <div class="col-md-12">
-                        <div class="panel panel-default">
-                            <div class="panel-heading">
-                                Registro
-                            </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>sistema/externo_sistema/enviar_geq" method="post" enctype="multipart/form-data">
-							<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
-                                <div class="panel-body">
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Dirección: </label>
-                                        <div class="col-sm-2">
-                                            <input type="text" class="form-control" value="<?= $this->session->dir_clave; ?>" disabled>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <input type="text" class="form-control" value="<?= $this->session->dir_nombre; ?>" disabled>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Empleado: </label>
-                                        <div class="col-sm-2">
-                                            <input type="text" class="form-control" value="<?= $this->session->NumEmp; ?>" disabled>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <input type="text" class="form-control" value="<?= $this->session->Nombre; ?> <?= $this->session->Apaterno; ?> <?= $this->session->Amaterno; ?>" disabled>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Área responsable:</label>
-                                        <div class="col-sm-4">
-                                            <select name="area" id="area" class="form-control" required>
-                                                <option value="" disabled selected>--Selecciona una opción--</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Descripción</label>
-                                        <label for=""><small>(Para agregar una descripción, presione el botón de más)</small></label>
-                                        <div class="col-sm-8">
-                                            <table id="tabla">
-                                                <thead>
-                                                        <th>Descripción</th>
-                                                        <th>Editar</th>
-                                                        <th>Borrar</th>
-                                                </thead>
-                                                <tbody>
-
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#agregar">
-                                                <i class="fa fa-plus"></i>
-                                            </button>
-                                            <button type="button" class="btn btn-danger" onclick="eliminar()"><i class="fa fa-trash"></i></button>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Presupuesto: </label>
-                                        <div class="col-sm-4">
-                                            <div class="input-group">
-                                                <div class="input-group-addon">
-                                                    $
-                                                </div>
-                                                <input id="pres" name="pres" class="form-control" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Justificación: </label>
-                                        <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="jus" id="jus" required></textarea>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Nombre del contacto: </label>
-                                        <div class="col-sm-4">
-                                            <input id="nombreC" name="nombreC" type="text" class="form-control" required />
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Número o correo del contacto: </label>
-                                        <div class="col-sm-4">
-                                            <input id="numeroC" name="numeroC" type="text" class="form-control" required />
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Archivo (opcional): </label>
-                                        <div class="col-sm-6">
-                                            <input name="archivo" id="archivo" type="file" class="form-control"/>
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <button type="button" class="btn btn-danger" onclick="borrar_archivo()"><i class="fa fa-trash"></i></button>                                            
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="panel-footer">
-                                    <div class="form-group">
-                                        <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Enviar </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+            <!-- Formulario en una sola tarjeta, agrupado por secciones. Mismos ids, names y acción. -->
+            <div class="form-agregar form-agregar--wide">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        Registro
                     </div>
+                    <form role="form" action="<?= base_url(); ?>sistema/externo_sistema/enviar_geq" method="post" enctype="multipart/form-data">
+                        <input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
+                        <div class="panel-body">
+                            <div class="form-grid">
+
+                                <div class="form-section-title">Solicitante</div>
+                                <div class="field w-3 xl-2">
+                                    <label>Dirección: </label>
+                                    <input type="text" class="form-control" value="<?= html_escape($this->session->dir_clave) ?>" disabled>
+                                </div>
+                                <div class="field w-9 xl-4">
+                                    <label class="hidden-xs">&nbsp;</label>
+                                    <input type="text" class="form-control" value="<?= html_escape($this->session->dir_nombre) ?>" disabled>
+                                </div>
+                                <div class="field w-3 xl-2">
+                                    <label>Empleado: </label>
+                                    <input type="text" class="form-control" value="<?= html_escape($this->session->NumEmp) ?>" disabled>
+                                </div>
+                                <div class="field w-9 xl-4">
+                                    <label class="hidden-xs">&nbsp;</label>
+                                    <input type="text" class="form-control" value="<?= html_escape($this->session->Nombre) ?> <?= html_escape($this->session->Apaterno) ?> <?= html_escape($this->session->Amaterno) ?>" disabled>
+                                </div>
+
+                                <div class="form-section-title">Requerimiento</div>
+                                <div class="field w-6">
+                                    <label for="area">Área responsable:<span class="required-mark">*</span></label>
+                                    <select name="area" id="area" class="form-control" required>
+                                        <option value="" disabled selected>--Selecciona una opción--</option>
+                                    </select>
+                                </div>
+                                <div class="field w-6">
+                                    <label for="pres">Presupuesto:<span class="required-mark">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-addon">$</div>
+                                        <input id="pres" name="pres" class="form-control" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required />
+                                    </div>
+                                </div>
+
+                                <div class="field xl-7 field-desc">
+                                    <label>Descripción</label>
+                                    <div class="inline-list">
+                                        <div class="inline-list__toolbar">
+                                            <span>Para agregar una descripción, presione el botón de más</span>
+                                            <span class="gap-actions">
+                                                <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#agregar">
+                                                    <i class="fa fa-plus"></i> Agregar
+                                                </button>
+                                                <button type="button" class="btn btn-danger" onclick="eliminar()"><i class="fa fa-trash"></i> Borrar todo</button>
+                                            </span>
+                                        </div>
+                                        <table id="tabla">
+                                            <thead>
+                                                <th>Descripción</th>
+                                                <th>Editar</th>
+                                                <th>Borrar</th>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="field xl-5 field-jus">
+                                    <label for="jus">Justificación:<span class="required-mark">*</span></label>
+                                    <textarea class="form-control modal-text" name="jus" id="jus" required></textarea>
+                                </div>
+
+                                <div class="form-section-title">Contacto</div>
+                                <div class="field w-6">
+                                    <label for="nombreC">Nombre del contacto:<span class="required-mark">*</span></label>
+                                    <input id="nombreC" name="nombreC" type="text" class="form-control" required />
+                                </div>
+                                <div class="field w-6">
+                                    <label for="numeroC">Número o correo del contacto:<span class="required-mark">*</span></label>
+                                    <input id="numeroC" name="numeroC" type="text" class="form-control" required />
+                                </div>
+
+                                <div class="form-section-title">Adjunto</div>
+                                <div class="field">
+                                    <label for="archivo">Archivo (opcional): </label>
+                                    <div style="display:flex;gap:8px">
+                                        <input name="archivo" id="archivo" type="file" class="form-control" style="flex:1 1 auto"/>
+                                        <button type="button" class="btn btn-danger" onclick="borrar_archivo()" title="Quitar archivo" aria-label="Quitar archivo"><i class="fa fa-trash"></i></button>
+                                    </div>
+                                    <span class="form-hint">PDF, Word o Excel.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-footer">
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-check"></i> Enviar </button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
-            <!-- fin de panel -->
         </div>
         <!-- fin de area de trabajo -->
         </div>
     </section>
 
     <!-- modal para añadir descripcion -->
-    <div id="agregar" class="modal fade" role="dialog" data-backdrop="static">
+    <div id="agregar" class="modal fade" role="dialog">
         <div class="modal-dialog modal-size">
             <div class="modal-content">
                 <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                     <h4>Agregar descripción</h4>
                 </div>
 
                 <div class="modal-body">
                     <div class="row inputs">
-                        <div class="col col-md-8">
-                            <label for="obs">Descripción: </label>
+                        <div class="col col-md-12">
+                            <label for="desc">Descripción: </label>
                             <textarea id="desc" name="desc" class="form-control modal-text" maxlength="500"></textarea>
                         </div>
                     </div>
@@ -178,7 +163,7 @@
         </div>
     </div>
 
-    <!-- modal para añadir descripcion -->
+    <!-- modal para editar descripcion -->
     <div id="editar" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-size">
             <div class="modal-content">
@@ -188,7 +173,7 @@
 
                 <div class="modal-body">
                     <div class="row inputs">
-                        <div class="col col-md-8">
+                        <div class="col col-md-12">
                             <label for="obs">Descripción: </label>
                             <textarea id="editar_desc" name="editar_desc" class="form-control modal-text" maxlength="500"></textarea>
                             <input id="id_geq" type="text" value="" hidden>
@@ -203,6 +188,7 @@
             </div>
         </div>
     </div>
+    <!-- fin modal de editar descripcion -->
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo_sistema.js"></script>

@@ -2,7 +2,7 @@
 
 defined('BASEPATH') or exit('NO direct script access allowed');
 
-class externo_sistema extends CI_Controller{
+class externo_sistema extends MY_Controller{
 
     function __construct(){
         parent::__construct();

@@ -23,23 +23,24 @@
 
       <div class="page-header">
         <h1>Orden de compra</h1>
+                <p>1) Escribe el número de orden. 2) Busca y agrega productos con su cantidad. 3) Guarda.</p>
       </div>
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+        <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
           <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+        <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
           <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
 
       <div class="col col-md-12" >
         <form action="<?= base_url(); ?>admin/Orden_compra/guardar_orden" method="post" role="form">
-		<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+		<input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
           <div class="col col-md-2" style="width: 100%; width: auto;">
             <input id="num_orden" name="num_orden" type="text" class="form-control" placeholder="NO. de orden" required>
           </div>
@@ -103,6 +104,7 @@
 
       <div class="modal-content">
         <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
           <h4>Agregar cantidad</h4>
         </div>
 

@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Inventario extends CI_Controller {
+class Inventario extends MY_Controller {
 
     public function __construct()
     {

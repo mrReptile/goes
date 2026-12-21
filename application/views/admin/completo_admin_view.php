@@ -14,6 +14,7 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Historial de asignados al área</h1>
+                <p>Requerimientos que pasaron por tu área.</p>
             </div>
 
             <table id="tabla">

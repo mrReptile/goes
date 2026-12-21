@@ -50,7 +50,7 @@ function cargar_direcciones() {
 
 function llenar_direcciones(item, index) {
 	$("#direccion").append(
-		"<option value=" + item.idDireccion + ">" + item.Nombre + "</option>"
+		"<option value=" + esc(item.idDireccion) + ">" + esc(item.Nombre) + "</option>"
 	);
 	
 	$id = document.getElementById('direccion').value;
@@ -72,7 +72,7 @@ function cargar_dptos(idDireccion) {
 
 function llenar_dptos(item) {
 	$("#depto").append(
-		'<option value="' + item.idDepto + '">' + item.Nombre + "</option>"
+		'<option value="' + esc(item.idDepto) + '">' + esc(item.Nombre) + "</option>"
 	);
 }
 
@@ -97,6 +97,6 @@ function cargar_areas() {
 
 function llenar_areas(item, index) {
 	$("#area_usuario").append(
-		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+		"<option value='" + esc(item.idArea) + "'>" + esc(item.area) + "</option>"
 	);
 }

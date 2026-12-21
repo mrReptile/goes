@@ -16,16 +16,17 @@
 
             <div class="page-header">
                 <h3>Registro de producto</h3>
+                <p>Alta de un producto nuevo en el almacén.</p>
             </div>
 
             <!-- mensaje para cuando se ha realizado una operacion de forma correcta -->
             <?php if ($this->session->flashdata('mensaje_alta_correcto')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_alta_correcto') ?></div>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_alta_correcto')) ?></div>
             <?php } ?>
 
             <!-- mensaje de error para cualquier fallo en formulario -->
             <?php if ($this->session->flashdata('mensaje_alta_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_alta_error') ?></div>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_alta_error')) ?></div>
             <?php } ?>
 
             <!-- panel de registro de inventario -->
@@ -37,44 +38,36 @@
                             <div class="panel-heading">
                                 Registro
                             </div>
-                            <form class="form-horizontal" role="form" action="<?= base_url(); ?>sistema/Agregar_inventario/alta_producto" method="post" enctype="multipart/form-data">
-							<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+                            <form role="form" action="<?= base_url(); ?>sistema/Agregar_inventario/alta_producto" method="post" enctype="multipart/form-data">
+							<input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
                                 <div class="panel-body">
+                                    <div class="form-grid">
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">No. orden de compra: </label>
-                                        <div class="col-sm-2">
-                                            <input id="num_orden" name="num_orden" type="text" class="form-control" required>
-                                        </div>
+                                    <div class="field w-4">
+                                        <label for="num_orden">No. orden de compra:<span class="required-mark">*</span></label>
+                                        <input id="num_orden" name="num_orden" type="text" class="form-control" required>
                                     </div>
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Clave: </label>
-                                        <div class="col-sm-2">
-                                            <input id="clave" name="clave" type="text" class="form-control" required>
-                                        </div>
+                                    <div class="field w-4">
+                                        <label for="clave">Clave:<span class="required-mark">*</span></label>
+                                        <input id="clave" name="clave" type="text" class="form-control" required>
                                     </div>
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Descripción: </label>
-                                        <div class="col-sm-8">
-                                            <textarea class="form-control modal-text" name="desc" id="desc" required></textarea>
-                                        </div>
+                                    <div class="field">
+                                        <label for="desc">Descripción:<span class="required-mark">*</span></label>
+                                        <textarea class="form-control modal-text" name="desc" id="desc" required></textarea>
                                     </div>
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Categoría: </label>
-                                        <div class="col-sm-4">
-                                            <select name="categoria" id="categoria" class="form-control" required>
+                                    <div class="field w-6">
+                                        <label for="categoria">Categoría:<span class="required-mark">*</span></label>
+                                        <select name="categoria" id="categoria" class="form-control" required>
                                                 <option disabled selected value>--seleccione una opción----</option>
                                             </select>
-                                        </div>
                                     </div>
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Tipo de unidad: </label>
-                                        <div class="col-sm-4">
-                                            <select name="tipo_unidad" id="tipo_unidad" class="form-control" required>
+                                    <div class="field w-6">
+                                        <label for="tipo_unidad">Tipo de unidad:<span class="required-mark">*</span></label>
+                                        <select name="tipo_unidad" id="tipo_unidad" class="form-control" required>
                                                 <option disabled selected value>--seleccione una opción----</option>
                                                 <option value="PAQUETE">PAQUETE</option>
                                                 <option value="CAJA">CAJA</option>
@@ -84,22 +77,19 @@
                                                 <option value="BOLSA">BOLSA</option>
                                                 <option value="BOTE">BOTE</option>
                                             </select>
-                                        </div>
                                     </div>
 
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">Cantidad: </label>
-                                        <div class="col-sm-2">
-                                            <input id="cantidad" name="cantidad" class="form-control" type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
-                                        </div>
+                                    <div class="field w-4">
+                                        <label for="cantidad">Cantidad:<span class="required-mark">*</span></label>
+                                        <input id="cantidad" name="cantidad" class="form-control" type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" required>
                                     </div>
-
+                                    </div>
                                 </div>
 
                                 <div class="panel-footer">
-                                    <div class="form-group">
-                                        <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Guardar</button>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-check"></i> Guardar</button>
                                     </div>
                                 </div>
                             </form>

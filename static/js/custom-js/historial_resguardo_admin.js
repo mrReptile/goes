@@ -15,16 +15,15 @@ $(document).ready(function () {
 				$.each(obj, function (i, elemento) {
 					tabla.row
 						.add([
-							elemento.id_historial,
-							elemento.fecha_formato,
-							elemento.observaciones,
+							esc(elemento.id_historial),
+							esc(elemento.fecha_formato),
+							esc(elemento.observaciones),
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="detalle_historial(' +
-								elemento.id_historial +
+								escNum(elemento.id_historial) +
 								')"><i class="fa fa-eye"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				});
+				tabla.draw(); // una sola vez, despues de agregar todas las filas
 			},
 			error: function (obj) {
 				alertify.error("Error en la conexión");
@@ -54,22 +53,21 @@ function detalle_historial(id_historial) {
 			tabla_detalle.clear().draw();
 
 			if (obj.result) {
-                document.getElementById("numero").innerHTML = obj.id_historial;
-                document.getElementById("fecha").innerHTML = obj.fecha;
-                document.getElementById("observaciones").innerHTML = obj.observaciones;
+                document.getElementById("numero").textContent = obj.id_historial;
+                document.getElementById("fecha").textContent = obj.fecha;
+                document.getElementById("observaciones").textContent = obj.observaciones;
 				document.getElementById("btn-pdf").href = base_url + "admin/bienes_admin/detalle_pdf/" + id_historial;
 
 				$.each(obj.datos_bienes, function (i, elemento) {
                     tabla_detalle.row
                     .add([
-                        elemento.etiqueta,
-                        elemento.descripcion,
-                        elemento.empleado_anterior,
-                        elemento.empleado_nuevo
-                    ])
-                    .draw()
-                    .node();
+                        esc(elemento.etiqueta),
+                        esc(elemento.descripcion),
+                        esc(elemento.empleado_anterior),
+                        esc(elemento.empleado_nuevo)
+                    ]);
                 });
+				tabla_detalle.draw(); // una sola vez, despues de agregar todas las filas
 			}
             else{
                 alertify.error(obj.mensaje);

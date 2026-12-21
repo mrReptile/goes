@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct scripts access allowed');
 
-class Agregar extends CI_Controller{
+class Agregar extends MY_Controller{
 
     function __construct(){
         parent::__construct();
@@ -71,7 +71,7 @@ class Agregar extends CI_Controller{
     public function cargar_cat(){
         $obj = $this->Inventario_model->cargarCat();
 
-        $this->output->set_content_type('applicaton/json');
+        $this->output->set_content_type('application/json');
         $this->output->set_output(json_encode($obj));
     }
 

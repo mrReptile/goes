@@ -51,17 +51,16 @@ function cargar_datos() {
 			$.each(obj, function (i, elemento) {
 				tabla.row
 					.add([
-						elemento.clave,
-						elemento.descripcion,
-						elemento.saldo_actual,
-						elemento.tipo_unidad,
+						esc(elemento.clave),
+						esc(elemento.descripcion),
+						esc(elemento.saldo_actual),
+						esc(elemento.tipo_unidad),
 						'<button class="btn btn-success" data-toggle="modal" data-target="#agregar" onclick="agregar(' +
-							elemento.id_prod +
+							escNum(elemento.id_prod) +
 							')"><i class="fa-solid fa-plus"></i></button>',
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		}
 	});
 }
@@ -83,16 +82,15 @@ function cargar_orden(){
 			$.each(obj, function (i, elemento) {
 				tabla2.row
 					.add([
-						elemento.clave,
-						elemento.desc,
-						elemento.cantidad,
+						esc(elemento.clave),
+						esc(elemento.desc),
+						esc(elemento.cantidad),
 						'<button class="btn btn-danger" onclick="eliminar('+
-						elemento.id_producto +
+						escNum(elemento.id_producto) +
 						')"><i class="fa fa-trash"></i></button>'
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla2.draw(); // una sola vez, despues de agregar todas las filas
 
 		}
 	});
@@ -107,8 +105,8 @@ function agregar(id_producto) {
 		method: "post",
 		data: { id_producto: id_producto },
 		success: function (obj) {
-			document.getElementById("clave").innerHTML = obj.clave;
-			document.getElementById("desc").innerHTML = obj.descripcion;
+			document.getElementById("clave").textContent = obj.clave;
+			document.getElementById("desc").textContent = obj.descripcion;
 			document.getElementById("btn_agregar").value = obj.id_prod;
 			//para limpiar el input cada vez que se ingresa
 			$("#cantidad").val("");
@@ -126,8 +124,8 @@ function agregar_producto() {
 		data: { 
 				id_producto: $("#btn_agregar").val(),
 				cantidad: $("#cantidad").val(),
-				clave: document.getElementById("clave").innerHTML,
-				desc: document.getElementById("desc").innerHTML
+				clave: document.getElementById("clave").textContent,
+				desc: document.getElementById("desc").textContent
 			  },
 		success: function (obj) {
 			//ua vez que se hayan guardado un producto se carga la tabla

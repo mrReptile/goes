@@ -20,19 +20,20 @@
     <div class="warper container-fluid">
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+        <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
           <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+        <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
           <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <div class="page-header">
         <h1>Mis requerimientos</h1>
+                <p>Pedidos de almacén que has enviado y su estatus.</p>
       </div>
 
       <!-- Work Here -->
@@ -91,7 +92,7 @@
             </div>
 
             <div class="row inputs">
-              <div class="col col-md-8">
+              <div class="col col-md-12">
                 <label for="obs">Observaciones: </label>
                 <h4 id="obs"></h4>
               </div>

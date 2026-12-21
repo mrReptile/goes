@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit ('No direct script access allowed');
 
-class consulta_externo_admin extends CI_Controller{
+class consulta_externo_admin extends MY_Controller{
 
     function __construct()
     {

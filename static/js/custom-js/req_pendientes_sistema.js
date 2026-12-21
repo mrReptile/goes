@@ -43,20 +43,19 @@ function cargar_datos(){
             $.each(obj, function(i, elemento){
                 tabla.row
                 .add([
-                    elemento.id_req,
-                    elemento.Apaterno + " " + elemento.Amaterno + " " + elemento.Nombre,
-                    elemento.fecha,
-                    elemento.estatus,
+                    esc(elemento.id_req),
+                    esc(elemento.Apaterno) + " " + esc(elemento.Amaterno) + " " + esc(elemento.Nombre),
+                    esc(elemento.fecha),
+                    esc(elemento.estatus),
                     '<button class="btn btn-warning" data-toggle="modal" data-target="#editar_req" onclick="editar_detalle('+
-                    elemento.id_req +
+                    escNum(elemento.id_req) +
                     ')"><i class="fa fa-edit"></i></button>',
                     '<button class="btn btn-success btn-lg btn-block" onclick="aceptar('+
-                    elemento.id_req +
+                    escNum(elemento.id_req) +
                     ')"><i class="fa fa-check"></i></button>'
-                ])
-                .draw()
-                .node();
+                ]);
             });
+            tabla.draw(); // una sola vez, despues de agregar todas las filas
         } 
     });
 }
@@ -69,24 +68,23 @@ function editar_detalle(id_req){
         "method"   : "POST",
         "success"  : function(obj){
 
-            document.getElementById("editar_folio").innerHTML = obj[0].id_req;
-            document.getElementById("editar_nombre").innerHTML = obj[0].Apaterno + " " + obj[0].Amaterno + " " + obj[0].Nombre;
-            document.getElementById("editar_fecha").innerHTML = obj[0].fecha;
+            document.getElementById("editar_folio").textContent = obj[0].id_req;
+            document.getElementById("editar_nombre").textContent = obj[0].Apaterno + " " + obj[0].Amaterno + " " + obj[0].Nombre;
+            document.getElementById("editar_fecha").textContent = obj[0].fecha;
 
             tabla_editar.clear().draw();
 
             $.each(obj, function(i, elemento){
                 tabla_editar.row
                 .add([
-                    elemento.clave,
-                    elemento.descripcion,
-                    elemento.saldo_actual,
-                    '<input id="e_'+ elemento.id_prod +'" class="form-control" style="width: 50px;" value="'+ elemento.cantidad +'">',
-                    '<button class="btn btn-success btn-lg btn-block" onclick="actualizar_cantidad('+ elemento.id_req + ", " + elemento.id_prod +')"><i class="fa fa-check"></i></button>'
-                ])
-                .draw()
-                .node();
+                    esc(elemento.clave),
+                    esc(elemento.descripcion),
+                    esc(elemento.saldo_actual),
+                    '<input id="e_'+ esc(elemento.id_prod) +'" class="form-control" style="width: 50px;" value="'+ esc(elemento.cantidad) +'">',
+                    '<button class="btn btn-success btn-lg btn-block" onclick="actualizar_cantidad('+ escNum(elemento.id_req) + ", " + escNum(elemento.id_prod) +')"><i class="fa fa-check"></i></button>'
+                ]);
             });
+            tabla_editar.draw(); // una sola vez, despues de agregar todas las filas
         }
     });  
 }
@@ -106,7 +104,7 @@ function actualizar_cantidad(id_req, id_prod){
             "cantidad" : cantidad
         },
         "success"  : function(obj){
-            alert("Se ha modificado la cantidad");
+            if (obj && obj.resultado) alertify.success(obj.mensaje); else alertify.error((obj && obj.mensaje) || "Se ha producido un error");
         }
     });
 }
@@ -118,7 +116,13 @@ function aceptar(id_req){
         "method"   : "POST",
         "data"     : { "id_req" : id_req },
         "success"  : function(obj){
-            location.reload();
+            // Aviso + recarga solo de la tabla (sin recargar la pagina)
+            if (obj && obj.resultado) alertify.success(obj.mensaje);
+            else alertify.error((obj && obj.mensaje) || "Se ha producido un error");
+            cargar_datos();
+        },
+        "error"    : function(){
+            alertify.error("Error en la conexión");
         }
     });
 }

@@ -21,19 +21,20 @@
 
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+        <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
           <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+        <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
           <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
         </div>
       <?php } ?>
 
       <div class="page-header">
         <h1>Requerimiento</h1>
+                <p>Revisa los productos agregados. Puedes quitar alguno o enviar el requerimiento con observaciones.</p>
       </div>
 
       <!-- Work Here -->
@@ -74,15 +75,16 @@
   <div id="guardar" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
       <form id="form_guardar" name="form_guardar" action="<?= base_url(); ?>requerimiento/guardar" method="post" role="form">
-	  <input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+	  <input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
         <div class="modal-content">
           <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
             <h4>Guardar requerimiento</h4>
           </div>
 
           <div class="modal-body">
             <div class="row inputs">
-              <div class="col col-md-8">
+              <div class="col col-md-12">
                 <label for="obs">Obeservaciones (opcional): </label>
                 <textarea id="obs" name="obs" class="form-control modal-text" maxlength="255"></textarea>
               </div>

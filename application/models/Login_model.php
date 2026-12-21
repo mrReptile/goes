@@ -4,47 +4,57 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Login_model extends CI_Model
 {
 
+    // Hash de una contraseña aleatoria descartada: solo sirve para que un correo
+    // inexistente tarde lo mismo en responder que uno real
+    const HASH_FALSO = '$2y$10$ymiZJqUYDHmO.J5c.V5v3uOlruBKf6Osx2PgzP9sy5QwJJ6n/pwWe';
+
     public function iniciarSesion($correo, $contrasenia)
     {
-        $query = $this->db->query("CALL login(?)", array($correo));
+        // Mismo mensaje para correo inexistente o contraseña incorrecta, para no
+        // revelar qué correos existen
+        $obj = array("login" => false, "mensaje" => "Error en correo o contraseña");
 
-        if ($query->num_rows() > 0) {
-            $result = $query->row();
-			
-			$encrypted = $result->contrasenia;
-			$verify = password_verify($contrasenia, $encrypted); 
-			
-            if ($result->activo === "s") {
-				if($verify){
-					$obj["mensaje"] = "Login correcto, usuario activo";
-					$obj["login"] = true;
-					$obj["idEmpleado"] = $result->idEmpleado;
-					$obj["NumEmp"] = $result->NumEmp;
-					$obj["Nombre"] = $result->Nombre;
-					$obj["Apaterno"] = $result->Apaterno;
-					$obj["Amaterno"] = $result->Amaterno;
-					$obj["foto"] = $result->foto;
-					$obj["tipo"] = $result->id_usuario;
-					$obj["dir_nombre"] = $result->dir_nombre;
-					$obj["dir_clave"] = $result->dir_clave;
-					$obj["de_nombre"] = $result->de_nombre;
-					$obj["de_clave"] = $result->de_clave;
-					$obj["idArea"] = $result->idArea;
-					$obj["Nuevo"] = $result->Nuevo;
-				}
-				else{
-					$obj["mensaje"] = "Error en correo o contraseña";
-				}
-            } 
-            else {
-                $obj["mensaje"] = "Usuario inactivo";
-                $obj["login"] = false;
+        $query = $this->db->query("CALL login(?)", array($correo));
+        $result = (is_object($query) && $query->num_rows() > 0) ? $query->row() : null;
+
+        if (is_object($query)) {
+            $query->free_result();
+            $conn = $this->db->conn_id;
+            while ($conn instanceof mysqli && mysqli_more_results($conn) && mysqli_next_result($conn)) {
+                if ($r = mysqli_store_result($conn)) mysqli_free_result($r);
             }
-        } 
-        else {
-            $obj["mensaje"] = "Error en correo o contraseña";
-            $obj["login"] = false;
         }
+
+        if (!$result) {
+            password_verify($contrasenia, self::HASH_FALSO);
+            return $obj;
+        }
+
+        if (!password_verify($contrasenia, $result->contrasenia)) {
+            return $obj;
+        }
+
+        // Solo se informa que esta inactivo si la contraseña es correcta
+        if ($result->activo !== "s") {
+            $obj["mensaje"] = "Usuario inactivo";
+            return $obj;
+        }
+
+        $obj["mensaje"] = "Login correcto, usuario activo";
+        $obj["login"] = true;
+        $obj["idEmpleado"] = $result->idEmpleado;
+        $obj["NumEmp"] = $result->NumEmp;
+        $obj["Nombre"] = $result->Nombre;
+        $obj["Apaterno"] = $result->Apaterno;
+        $obj["Amaterno"] = $result->Amaterno;
+        $obj["foto"] = $result->foto;
+        $obj["tipo"] = $result->id_usuario;
+        $obj["dir_nombre"] = $result->dir_nombre;
+        $obj["dir_clave"] = $result->dir_clave;
+        $obj["de_nombre"] = $result->de_nombre;
+        $obj["de_clave"] = $result->de_clave;
+        $obj["idArea"] = $result->idArea;
+        $obj["Nuevo"] = $result->Nuevo;
 
         return $obj;
     }

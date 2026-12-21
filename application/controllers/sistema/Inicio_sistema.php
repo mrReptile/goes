@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit ('No direct script access allowed');
 
-class Inicio_sistema extends CI_Controller{
+class Inicio_sistema extends MY_Controller{
 
     function __construct()
     {

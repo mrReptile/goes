@@ -29,13 +29,12 @@ $(document).ready(function(){
         $.each(obj, function(i, elemento){
           tabla.row
             .add([
-              elemento.contenido,
-              '<button class="btn btn-warning" type="button" data-toggle="modal" data-target="#editar" onclick="editar('+ elemento.id +')"><i class="fa fa-edit"></i></button>',
-              '<button class="btn btn-danger" type="button" onclick="quitar('+ elemento.id +')"><i class="fa fa-trash"></i></button>'
-            ])
-            .draw()
-            .node();
+              esc(elemento.contenido),
+              '<button class="btn btn-warning" type="button" data-toggle="modal" data-target="#editar" onclick="editar('+ escNum(elemento.id) +')"><i class="fa fa-edit"></i></button>',
+              '<button class="btn btn-danger" type="button" onclick="quitar('+ escNum(elemento.id) +')"><i class="fa fa-trash"></i></button>'
+            ]);
         });
+        tabla.draw(); // una sola vez, despues de agregar todas las filas
       }
     });
   }
@@ -69,7 +68,7 @@ $(document).ready(function(){
 
   function llenar_areas(item, index){
     $("#area").append(
-      "<option value='"+ item.idArea +"'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
+      "<option value='"+ esc(item.idArea) +"'>" + esc(item.area) + ' (' + esc(item.responsable) + ') ' + "</option>"
     );
   }
 

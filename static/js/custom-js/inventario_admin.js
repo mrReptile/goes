@@ -27,23 +27,22 @@ function cargar_datos() {
 				if (elemento.activo === "si") {
 					tabla.row
 						.add([
-							elemento.clave,
-							elemento.descripcion,
-							elemento.saldo_actual,
-							elemento.nombre_cat,
-							elemento.tipo_unidad,
+							esc(elemento.clave),
+							esc(elemento.descripcion),
+							esc(elemento.saldo_actual),
+							esc(elemento.nombre_cat),
+							esc(elemento.tipo_unidad),
 							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja('+ 
-							elemento.id_prod +
+							escNum(elemento.id_prod) +
 							')"><i class="fa-solid fa-check"></i></button>',
 
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
-								elemento.id_prod +
+								escNum(elemento.id_prod) +
 								'))"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 			
 		},
 	});
@@ -64,23 +63,22 @@ function cargar_datos_filtro(id_cat) {
 				if (elemento.activo === "si" && elemento.id_cat == id_cat) {
 					tabla.row
 						.add([
-							elemento.clave,
-							elemento.descripcion,
-							elemento.saldo_actual,
-							elemento.nombre_cat,
-							elemento.tipo_unidad,
+							esc(elemento.clave),
+							esc(elemento.descripcion),
+							esc(elemento.saldo_actual),
+							esc(elemento.nombre_cat),
+							esc(elemento.tipo_unidad),
 							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja('+ 
-							elemento.id_prod +
+							escNum(elemento.id_prod) +
 							')"><i class="fa-solid fa-check"></i></button>',
 
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(datos_modal(' +
-								elemento.id_prod +
+								escNum(elemento.id_prod) +
 								'))"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 			
 		}
 	});
@@ -116,7 +114,7 @@ function cargar_categorias() {
 
 function llenar_cat(item, index) {
 	$("#categoria_modal").append(
-		"<option value='" + item.id_cat + "'> " + item.nombre + "</option>"
+		"<option value='" + esc(item.id_cat) + "'> " + esc(item.nombre) + "</option>"
 	);
 }
 

@@ -45,36 +45,33 @@ function cargar_datos() {
 				if (elemento.tipo == "FIPROTUR") {
 					tabla.row
 						.add([
-							elemento.idExterno,
-							elemento.fecha_formato,
-							elemento.estatus,
+							esc(elemento.idExterno),
+							esc(elemento.fecha_formato),
+							esc(elemento.estatus),
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-eye"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar_modal_fiprotur" onclick="editar_modal_fiprotur(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 				if (elemento.tipo == "GEQ") {
 					tabla.row
 						.add([
-							elemento.idExterno,
-							elemento.fecha_formato,
-							elemento.estatus,
+							esc(elemento.idExterno),
+							esc(elemento.fecha_formato),
+							esc(elemento.estatus),
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-eye"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar_modal_geq" onclick="editar_modal(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 		error: function () {
 			alertify.error("Ha ocurrido un error");
@@ -89,11 +86,11 @@ function cargar_detalle(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio").innerHTML = obj.idExterno;
-			document.getElementById("pres").innerHTML = obj.presupuesto;
-			document.getElementById("jus").innerHTML = obj.justificacion;
-			document.getElementById("fecha_enviado").innerHTML = obj.fecha_recibido;
-			document.getElementById("obs").innerHTML = obj.obs;
+			document.getElementById("folio").textContent = obj.idExterno;
+			document.getElementById("pres").textContent = obj.presupuesto;
+			document.getElementById("jus").textContent = obj.justificacion;
+			document.getElementById("fecha_enviado").textContent = obj.fecha_recibido;
+			document.getElementById("obs").textContent = obj.obs;
 
 			//esto ayuda a redirigir a un pdf si es de geq o fiprotur
 			if (obj.tipo == "FIPROTUR")
@@ -127,10 +124,10 @@ function cargar_areas() {
 
 function llenar_areas(item, index) {
 	$("#area").append(
-		"<option value='" + item.idArea + "'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
+		"<option value='" + esc(item.idArea) + "'>" + esc(item.area) + ' (' + esc(item.responsable) + ') ' + "</option>"
 	);
 	$("#area_fiprotur").append(
-		"<option value='" + item.idArea + "'>" + item.area + ' (' + item.responsable + ') ' + "</option>"
+		"<option value='" + esc(item.idArea) + "'>" + esc(item.area) + ' (' + esc(item.responsable) + ') ' + "</option>"
 	);
 }
 
@@ -146,7 +143,7 @@ function cargar_proyectos() {
 
 function llenar_proyectos(item, index) {
 	$("#proyectos").append(
-		"<option value='" + item.idServicio + "'>" + item.proyecto + "</option>"
+		"<option value='" + esc(item.idServicio) + "'>" + esc(item.proyecto) + "</option>"
 	);
 }
 
@@ -158,7 +155,7 @@ function editar_modal(folio) {
 		data: { folio: folio },
 		success: function (obj) {
 			tabla_editar.clear().draw();
-			document.getElementById("folio_editar").innerHTML = obj.idExterno;
+			document.getElementById("folio_editar").textContent = obj.idExterno;
 			document.form_editar_geq.folio.value = obj.idExterno;
 			document.getElementById("area").value = obj.idArea;
 			$("#pres_editar").val(obj.presupuesto);
@@ -170,16 +167,15 @@ function editar_modal(folio) {
 				tabla_editar.row
 					.add([
 						'<textarea id="' +
-							elemento.idDescripcion +
+							esc(elemento.idDescripcion) +
 							'" name="' +
-							elemento.idDescripcion +
+							esc(elemento.idDescripcion) +
 							'" class="form-control modal-text" required>' +
-							elemento.descripcion +
+							esc(elemento.descripcion) +
 							"</textarea>",
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla_editar.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }
@@ -193,7 +189,7 @@ function editar_modal_fiprotur(folio) {
 		success: function (obj) {
 			tabla_editar_fiprotur.clear().draw();
 
-			document.getElementById("folio_editar_fiprotur").innerHTML =
+			document.getElementById("folio_editar_fiprotur").textContent =
 				obj.idExterno;
 			document.form_editar_fiprotur.folio_fiprotur.value = obj.idExterno;
 			document.getElementById("area_fiprotur").value = obj.idArea;
@@ -207,16 +203,15 @@ function editar_modal_fiprotur(folio) {
 				tabla_editar_fiprotur.row
 					.add([
 						'<textarea id="' +
-							elemento.idDescripcion +
+							esc(elemento.idDescripcion) +
 							'" name="' +
-							elemento.idDescripcion +
+							esc(elemento.idDescripcion) +
 							'" class="form-control modal-text" required>' +
-							elemento.descripcion +
+							esc(elemento.descripcion) +
 							"</textarea>",
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla_editar_fiprotur.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }

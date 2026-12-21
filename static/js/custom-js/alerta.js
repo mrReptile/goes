@@ -18,8 +18,8 @@ $(document).ready(function(){
         success : function(obj){
             var is_modal_show = localStorage.getItem('alreadyShow');
 
-            if(is_modal_show != 'alredy shown'){
-                document.getElementById("cantidad").innerHTML = 'Tienes ' + obj.length + ' requerimientos pendientes';
+            if(is_modal_show != 'alredy shown' && obj.length > 0){ // solo si hay pendientes
+                document.getElementById("cantidad").textContent = 'Tienes ' + obj.length + ' requerimientos pendientes';
                 $("#pendientes").modal('show');
                 localStorage.setItem('alreadyShow','alredy shown');
             }
@@ -29,23 +29,20 @@ $(document).ready(function(){
 				if (elemento.estatus == "RECIBIDO") {
 					tabla_pendientes.row
 						.add([
-							elemento.idExterno,
-							elemento.solicitante,
-							elemento.fecha_formato
-						])
-						.draw()
-						.node();
+							esc(elemento.idExterno),
+							esc(elemento.solicitante),
+							esc(elemento.fecha_formato)
+						]);
 				} else if (elemento.estatus == "REVISADO") {
 					tabla_pendientes.row
 						.add([
-							elemento.idExterno,
-							elemento.solicitante,
-							elemento.fecha_formato
-						])
-						.draw()
-						.node();
+							esc(elemento.idExterno),
+							esc(elemento.solicitante),
+							esc(elemento.fecha_formato)
+						]);
 				}
 			});
+			tabla_pendientes.draw(); // una sola vez, despues de agregar todas las filas
         }
     });
 

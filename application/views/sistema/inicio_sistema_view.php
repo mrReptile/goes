@@ -27,26 +27,20 @@
 
       <div class="page-header">
         <h1>Inicio</h1>
+        <p>Estado general de los requerimientos administrativos.</p>
       </div>
 
-      <div class="cell-1">
-        <div class="col col-md-12">
-          <h4>Total de administrativos</h4>
-          <hr class="gradient">
-
-          <div id="chart">
-
+      <div class="goes-grid">
+        <div class="card span-5">
+          <div class="card-header">Total de administrativos</div>
+          <div class="card-body chart-box">
+            <div id="chart"></div>
           </div>
         </div>
-      </div>
-
-      <div class="cell-1">
-        <div class="col col-md-12">
-          <h4>Total de administrativos por área</h4>
-          <hr class="gradient">
-
-          <div id="chart2">
-
+        <div class="card span-7">
+          <div class="card-header">Total de administrativos por área</div>
+          <div class="card-body chart-box">
+            <div id="chart2"></div>
           </div>
         </div>
       </div>

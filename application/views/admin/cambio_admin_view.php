@@ -11,6 +11,7 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Cambio de resguardo completo</h1>
+                <p>Cambia todos los bienes de un empleado a otro resguardante.</p>
             </div>
             
             <table id="tabla">

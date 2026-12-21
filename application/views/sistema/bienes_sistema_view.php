@@ -14,16 +14,17 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Lista de bienes</h1>
+                <p>Busca por etiqueta, serie, marca o modelo. Usa los botones de cada fila para ver, editar o dar de baja.</p>
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
@@ -142,7 +143,7 @@
                             </div>
                         </div>
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <h4>Comentarios: (Opcional)</h4>
                                 <textarea id="comentarios" name="comentarios" class="form-control modal-text" maxlength="500"></textarea>
                             </div>
@@ -163,11 +164,11 @@
     <div id="editar" class="modal fade" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-lg">
             <form id="form" name="form" role="form" action="<?= base_url(); ?>sistema/bienes_sistema/modificar_bien" method="post">
-                <input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+                <input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h2>Editar bien</h2>
+                        <h4>Editar bien</h4>
                         <input id="id_modal" name="id_modal" hidden>
                     </div>
 
@@ -227,7 +228,7 @@
                         </div>
 
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Proveedor:</label>
                                 <input id="proveedor_modal" name="proveedor_modal" type="text" class="form-control">
                             </div>
@@ -238,7 +239,7 @@
                         </div>
 
                         <div class="row inputs">
-                            <div class="col col-md-8">
+                            <div class="col col-md-12">
                                 <label>Ubicación:</label>
                                 <input id="ubicacion_modal" name="ubicacion_modal" type="text" class="form-control">
                             </div>

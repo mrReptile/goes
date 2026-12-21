@@ -2,7 +2,7 @@
 
 defined('BASEPATH') or exit('No direct access script allowed');
 
-class Usuarios_admin extends CI_Controller
+class Usuarios_admin extends MY_Controller
 {
 
     function __construct()

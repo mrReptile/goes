@@ -2,7 +2,7 @@
 
 defined('BASEPATH') or exit('NO direct script access allowed');
 
-class Pdf extends CI_Controller
+class Pdf extends MY_Controller
 {
 
     function __construct()

@@ -24,23 +24,22 @@ function cargar_datos() {
                 if(elemento.estatus === 'APROBADO'){
                     tabla.row
 					.add([
-						elemento.idExterno,
-						elemento.nombre_completo,
-						elemento.fecha_recibido,
-						elemento.estatus,
-						elemento.tipo,
+						esc(elemento.idExterno),
+						esc(elemento.nombre_completo),
+						esc(elemento.fecha_recibido),
+						esc(elemento.estatus),
+						esc(elemento.tipo),
 						'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-							elemento.idExterno +
+							escNum(elemento.idExterno) +
 							')"><i class="fa fa-eye"></i></button>',
                         '<button class="btn btn-success" onclick="aprobacion_final('+ 
-                            elemento.idExterno +
+                            escNum(elemento.idExterno) +
                             ')"><i class="fa fa-check"></i></button>'
-					])
-					.draw()
-					.node();
+					]);
                 }
 				
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }
@@ -52,11 +51,11 @@ function cargar_detalle(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio").innerHTML = obj.idExterno;
-			document.getElementById("pres").innerHTML = obj.presupuesto;
-			document.getElementById("jus").innerHTML = obj.justificacion;
-			document.getElementById("fecha_enviado").innerHTML = obj.fecha_recibido;
-			document.getElementById("obs").innerHTML = obj.obs;
+			document.getElementById("folio").textContent = obj.idExterno;
+			document.getElementById("pres").textContent = obj.presupuesto;
+			document.getElementById("jus").textContent = obj.justificacion;
+			document.getElementById("fecha_enviado").textContent = obj.fecha_recibido;
+			document.getElementById("obs").textContent = obj.obs;
 
 			//esto ayuda a redirigir a un pdf si es de geq o fiprotur
 			if (obj.tipo == "FIPROTUR")

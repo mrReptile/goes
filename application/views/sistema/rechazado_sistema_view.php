@@ -14,16 +14,17 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Requerimientos rechazados</h1>
+                <p>Corrige la información y vuelve a enviar el requerimiento.</p>
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
                 </div>
             <?php } ?>

@@ -18,6 +18,7 @@
 
       <div class="page-header">
         <h1>Aprobar requerimiento</h1>
+                <p>Aprobación final de requerimientos ya aprobados por las áreas.</p>
       </div>
 
       <table id="tabla">

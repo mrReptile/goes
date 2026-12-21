@@ -2,7 +2,7 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Bienes_sistema extends CI_Controller
+class Bienes_sistema extends MY_Controller
 {
 
     function __construct()
@@ -32,16 +32,22 @@ class Bienes_sistema extends CI_Controller
         $data = array();
         foreach ($fetch as $row) {
             $sub_array = array();
-            $sub_array[] = $row->etiqueta;
-            $sub_array[] = $row->descripcion;
-            $sub_array[] = $row->serie;
-            $sub_array[] = $row->fabricante;
-            $sub_array[] = $row->modelo;
-            $sub_array[] = $row->comentarios;
-            $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $row->id_bien . ')"><i class="fa fa-eye"></i></button>';
-            $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $row->id_bien . ')"><i class="fa fa-edit"></i></button>';
-            $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $row->id_bien . "," . $row->etiqueta . ", " . $row->idEmpleado . ", " . '\'' . $row->descripcion . '\')"><i class="fa fa-plus"></i></button>';
-            $sub_array[] = '<button class="btn btn-danger" data-toggle="modal" data-target="#eliminar_modal" onclick="eliminar(' . $row->id_bien . ", " . $row->etiqueta . ')"><i class="fa fa-x"></i></button>';
+            // Todo dato se escapa: html_escape() para texto en celdas y js_num()/js_str()
+            // para argumentos de onclick (ver funciones al final de la clase)
+            $id_bien     = $this->js_num($row->id_bien);
+            $etiqueta    = $this->js_num($row->etiqueta);
+            $id_empleado = $this->js_num($row->idEmpleado);
+
+            $sub_array[] = html_escape($row->etiqueta);
+            $sub_array[] = html_escape($row->descripcion);
+            $sub_array[] = html_escape($row->serie);
+            $sub_array[] = html_escape($row->fabricante);
+            $sub_array[] = html_escape($row->modelo);
+            $sub_array[] = html_escape($row->comentarios);
+            $sub_array[] = '<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="ver_detalles(' . $id_bien . ')"><i class="fa fa-eye"></i></button>';
+            $sub_array[] = '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="editar(' . $id_bien . ')"><i class="fa fa-edit"></i></button>';
+            $sub_array[] = '<button class="btn btn-success" onclick="agregar_carrito(' . $id_bien . "," . $etiqueta . ", " . $id_empleado . ", " . $this->js_str($row->descripcion) . ')"><i class="fa fa-plus"></i></button>';
+            $sub_array[] = '<button class="btn btn-danger" data-toggle="modal" data-target="#eliminar_modal" onclick="eliminar(' . $id_bien . ", " . $etiqueta . ')"><i class="fa fa-x"></i></button>';
 
             $data[] = $sub_array;
         }
@@ -53,7 +59,8 @@ class Bienes_sistema extends CI_Controller
             "data" => $data
         );
 
-        echo json_encode($output);
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($output));
     }
 
     public function ver_detalles()
@@ -516,5 +523,18 @@ class Bienes_sistema extends CI_Controller
         }
 
         redirect('sistema/bienes_sistema');
+    }
+
+    // Numero para argumento JS sin comillas; cualquier otra cosa -> null
+    private function js_num($v)
+    {
+        $v = trim((string) $v);
+        return preg_match('/^-?\d+(\.\d+)?$/', $v) ? $v : 'null';
+    }
+
+    // String JS seguro dentro de un atributo HTML con comillas dobles
+    private function js_str($v)
+    {
+        return html_escape(json_encode((string) $v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE));
     }
 }

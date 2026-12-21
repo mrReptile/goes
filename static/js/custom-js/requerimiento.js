@@ -24,16 +24,15 @@ function cargar_datos() {
 			$.each(obj, function (i, elemento) {
 				tabla.row
 					.add([
-						elemento.clave,
-						elemento.desc,
-						elemento.cantidad,
+						esc(elemento.clave),
+						esc(elemento.desc),
+						esc(elemento.cantidad),
 						'<button class="btn btn-danger" data-toggle="modal" data-target="#agregar" onclick="eliminar(' +
-							elemento.id_producto +
+							escNum(elemento.id_producto) +
 							')"><i class="fa fa-trash"></i></button>',
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
             // cada que se terminan de cargar los datos se debe de habilitar o deshabilitar
             // en caso de que no se encuentren records 
 			habilitar();

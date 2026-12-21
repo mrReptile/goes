@@ -16,6 +16,6 @@ $.ajax({
 
 function llenar_cat(item){
     $("#categoria").append(
-        "<option value = " + item.id_cat + "> " + item.nombre + "</option>"
+        "<option value = " + esc(item.id_cat) + "> " + esc(item.nombre) + "</option>"
     );
 }

@@ -203,7 +203,8 @@ class Externo_model extends CI_Model
             $query = $this->db->query("CALL revisar_externo(?)", $folio);
 
         if ($this->db->affected_rows() > 0) {
-            $obj["mensaje"] = "Se ha revisado el requerimiento";
+            // El área 5 aprueba directamente al revisar
+            $obj["mensaje"] = $_SESSION["idArea"] == 5 ? "Se ha aprobado el requerimiento" : "Se ha revisado el requerimiento";
             $obj["resultado"] = true;
         } else {
             $obj["mensaje"] = "Error al revisar el requerimiento";
@@ -354,6 +355,85 @@ class Externo_model extends CI_Model
         $query = $this->db->query("CALL cargar_historial_area(?)", $id_area);
 
         return $query->result();
+    }
+
+    /* ------------------------------------------------------------------
+     * Validaciones de acceso por folio (solo lectura, usan los mismos
+     * procedimientos que las pantallas). Despues de cada CALL se liberan
+     * los resultados para evitar "Commands out of sync" en el siguiente CALL.
+     * ------------------------------------------------------------------ */
+
+    private function liberarResultados($query)
+    {
+        if (is_object($query)) {
+            $query->free_result();
+        }
+        $conn = $this->db->conn_id;
+        while ($conn instanceof mysqli && mysqli_more_results($conn) && mysqli_next_result($conn)) {
+            if ($r = mysqli_store_result($conn)) {
+                mysqli_free_result($r);
+            }
+        }
+    }
+
+    // Devuelve idExterno, idEmpleado (solicitante), idArea y estatus del folio, o null si no existe
+    public function datosAcceso($folio)
+    {
+        $query = $this->db->query("CALL cargar_detalle_externo(?)", array($folio));
+        $row = (is_object($query) && $query->num_rows() > 0) ? $query->row() : null;
+        $this->liberarResultados($query);
+
+        if (!$row) {
+            return null;
+        }
+
+        return (object) array(
+            'idExterno'  => $row->idExterno,
+            'idEmpleado' => $row->idEmpleado,
+            'idArea'     => $row->idArea,
+            'estatus'    => $row->estatus,
+        );
+    }
+
+    private function folioEnLista($sql, $params, $folio, $estatus = null)
+    {
+        $query = $this->db->query($sql, $params);
+        $encontrado = false;
+
+        if (is_object($query)) {
+            foreach ($query->result() as $r) {
+                $id = isset($r->idExterno) ? $r->idExterno : (isset($r->folio) ? $r->folio : null);
+                if ((string) $id !== (string) $folio) {
+                    continue;
+                }
+                if ($estatus === null || (isset($r->estatus) && in_array($r->estatus, (array) $estatus, true))) {
+                    $encontrado = true;
+                    break;
+                }
+            }
+        }
+
+        $this->liberarResultados($query);
+        return $encontrado;
+    }
+
+    // El folio esta en la bandeja "Pendientes" del area (misma logica que consultaArea)
+    public function enPendientesArea($idArea, $folio, $estatus = null)
+    {
+        if ($idArea == 4) {
+            return $this->folioEnLista("CALL consulta_area_revisado()", array(), $folio, $estatus);
+        }
+        return $this->folioEnLista("CALL consulta_area(?)", array($idArea), $folio, $estatus);
+    }
+
+    public function enHistorialArea($idArea, $folio)
+    {
+        return $this->folioEnLista("CALL cargar_historial_area(?)", array($idArea), $folio);
+    }
+
+    public function enRechazadosEmpleado($idEmpleado, $folio)
+    {
+        return $this->folioEnLista("CALL externo_persona_rechazado(?)", array($idEmpleado), $folio);
     }
 
     public function eliminarExterno($folio){

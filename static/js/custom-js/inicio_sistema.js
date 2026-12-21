@@ -28,7 +28,7 @@ function drawChart() {
 
 			var options = {
 				title: "Requerimientos Administrativos",
-				width: 800,
+				width: null,
 				height: 600,
 				is3D: true,
 				colors: ["#808080", "#89CFF0", "#FFD700", "#00FF00", "#e74c3c"]
@@ -61,7 +61,7 @@ function drawChart2() {
 			var data = google.visualization.arrayToDataTable(row);
 		
 			  var options = {
-				width: 800,
+				width: null,
 				height: 600,
 				legend: { position: 'top', maxLines: 6},
 				bar: { groupWidth: '75%' },

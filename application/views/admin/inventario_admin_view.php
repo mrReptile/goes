@@ -21,16 +21,17 @@
 
       <div class="page-header">
         <h1>Inventario</h1>
+                <p>Productos activos del almacén. Edita datos y existencias o da de baja.</p>
       </div>
 
       <?php if ($this->session->flashdata('mensaje_success')) { ?>
-        <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+        <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
           <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
 
       <?php if ($this->session->flashdata('mensaje_error')) { ?>
-        <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+        <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
           <a href="" class="close" data-dismiss="alert" class="close">&times;</a>
         </div>
       <?php } ?>
@@ -60,13 +61,13 @@
   <div id="editar" class="modal fade" role="dialog">
     <div class="modal-dialog modal-size">
       <form id="form" name="form" role="form" action="<?= base_url(); ?>admin/inventario_admin/modificar_producto" method="post">
-		<input id="token" name="token" class="form-control" value="<?= $_SESSION['token']; ?>" type="hidden">
+		<input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
-            <h2>Editar producto</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
+            <h4>Editar producto</h4><input type="hidden" id="id_producto" name="id_producto" hidden>
             <?php if ($this->session->flashdata('mensaje_error_modal')) { ?>
-              <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+              <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?></div>
             <?php } ?>
           </div>
 
@@ -129,6 +130,7 @@
             <form id="form_baja" name="form_baja" action="<?= base_url(); ?>/admin/inventario_admin/baja_producto" method="post" role="form">
                 <div class="modal-content">
                     <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
                         <h4>¡Atención!</h4>
                     </div>
 

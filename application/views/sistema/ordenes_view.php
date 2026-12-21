@@ -19,7 +19,8 @@
     <div class="warper container-fluid">
 
       <div class="page-header">
-        <h1>Historial de ordenes</h1> <a href="<?= base_url(); ?>static/assets/favicon.gif" class="btn btn-warning" style="display: none;">No</a>
+        <h1>Historial de ordenes</h1>
+                <p>Órdenes de compra registradas.</p> <a href="<?= base_url(); ?>static/assets/favicon.gif" class="btn btn-warning" style="display: none;">No</a>
       </div>
 
       <!-- Work Here -->
@@ -50,9 +51,9 @@
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
-            <h2>Orden</h2><input type="hidden" id="id_producto" name="id_producto" hidden>
+            <h4>Orden</h4><input type="hidden" id="id_producto" name="id_producto" hidden>
             <?php if ($this->session->flashdata('mensaje_error_modal')) { ?>
-              <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?></div>
+              <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?></div>
             <?php } ?>
           </div>
 
@@ -93,7 +94,7 @@
   </div>
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/ordenes_compra_sistema.js"></script>
+  <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/ordenes_compra_sistema.js?v=2"></script>
 
 </body>
 

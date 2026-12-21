@@ -27,11 +27,10 @@ function cargar_datos() {
 			$.each(obj, function (i, elemento) {
 				if (elemento.activo === "si" && elemento.saldo_actual <= 5) {
 					tabla.row
-						.add([elemento.clave, elemento.descripcion, elemento.saldo_actual])
-						.draw()
-						.node();
+						.add([esc(elemento.clave), esc(elemento.descripcion), esc(elemento.saldo_actual)]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }
@@ -56,7 +55,8 @@ function drawChart() {
 
 			var options = {
 				title: "Requerimientos de Almacen",
-				width: 930,
+				width: null,
+				chartArea: { width: "90%", height: "80%" },
 				height: 500,
 				is3D: true,
 				colors: ["#00FF00", "#e74c3c"]

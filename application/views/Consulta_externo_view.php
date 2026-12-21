@@ -14,16 +14,17 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Historial de requerimientos</h1>
+                <p>Todos tus requerimientos administrativos (GEQ y FIPROTUR) y su estatus.</p>
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
@@ -150,7 +151,7 @@
 
     <?php
     if ($_SESSION["idArea"] != 8) { ?>
-        <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/alerta.js"></script>
+        <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/alerta.js?v=2"></script>
     <?php } ?>
 </body>
 

@@ -21,39 +21,36 @@ function cargar_datos() {
 				if (elemento.estatus == "RECIBIDO") {
 					tabla.row
 						.add([
-							elemento.idExterno,
-							elemento.solicitante,
-							elemento.fecha_formato,
+							esc(elemento.idExterno),
+							esc(elemento.solicitante),
+							esc(elemento.fecha_formato),
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-eye"></i></button>',
 							'<button class="btn btn-success" onclick="revisar(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-check"></i></button>',
                             '<button class="btn btn-danger" data-toggle="modal" data-target="#rechazar_modal" onclick="detalle_rechazar(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-x"></i></button>'
-						])
-						.draw()
-						.node();
+						]);
 				} else if (elemento.estatus == "REVISADO") {
 					tabla.row
 						.add([
-							elemento.idExterno,
-							elemento.solicitante,
-							elemento.fecha_formato,
+							esc(elemento.idExterno),
+							esc(elemento.solicitante),
+							esc(elemento.fecha_formato),
 							'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-eye"></i></button>',
 							'<button class="btn btn-success" data-toggle="modal" data-target="#aprobar-modal" onclick="agregar_cuenta(' +
-								elemento.idExterno +
+								escNum(elemento.idExterno) +
 								')"><i class="fa fa-check"></i></button>',
 							'<button class="btn btn-danger"><i class="fa fa-x"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 		error: function () {
 			alertify.error("Ha ocurrido un error");
@@ -68,11 +65,11 @@ function cargar_detalle(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio").innerHTML = obj.idExterno;
-			document.getElementById("pres").innerHTML = obj.presupuesto;
-			document.getElementById("jus").innerHTML = obj.justificacion;
-			document.getElementById("fecha_enviado").innerHTML = obj.fecha_recibido;
-			document.getElementById("obs").innerHTML = obj.obs;
+			document.getElementById("folio").textContent = obj.idExterno;
+			document.getElementById("pres").textContent = obj.presupuesto;
+			document.getElementById("jus").textContent = obj.justificacion;
+			document.getElementById("fecha_enviado").textContent = obj.fecha_recibido;
+			document.getElementById("obs").textContent = obj.obs;
 
 			//esto ayuda a redirigir a un pdf si es de geq o fiprotur
 			if (obj.tipo == "FIPROTUR")
@@ -104,8 +101,8 @@ function detalle_rechazar(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio_rechazar").innerHTML = obj.idExterno;
-			document.getElementById("solicita_rechazo").innerHTML =
+			document.getElementById("folio_rechazar").textContent = obj.idExterno;
+			document.getElementById("solicita_rechazo").textContent =
 				obj.nombre_empleado;
 			document.form_rechazar.folio.value = obj.idExterno;
 		},
@@ -137,8 +134,8 @@ function agregar_cuenta(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio_aprobar").innerHTML = obj.idExterno;
-			document.getElementById("solicitante").innerHTML = obj.nombre_empleado;
+			document.getElementById("folio_aprobar").textContent = obj.idExterno;
+			document.getElementById("solicitante").textContent = obj.nombre_empleado;
 			document.form_aprobar.folio.value = folio;
 		},
 		error: function (obj) {

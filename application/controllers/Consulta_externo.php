@@ -2,7 +2,7 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Consulta_externo extends CI_Controller
+class Consulta_externo extends MY_Controller
 {
 
     function __construct()
@@ -18,6 +18,56 @@ class Consulta_externo extends CI_Controller
         if ($this->session->userdata('tipo') != 2) {
             redirect($this->session->url);
         }
+    }
+
+    /* ---------------- Control de acceso por folio ---------------- */
+
+    private function folio_valido($folio)
+    {
+        return is_scalar($folio) && ctype_digit((string) $folio);
+    }
+
+    // Puede consultar el folio: lo solicito, es de su area, lo tiene en sus
+    // bandejas (pendientes / historial) o es el area 9 (finaliza todos)
+    private function puede_ver($folio)
+    {
+        if (!$this->folio_valido($folio)) {
+            return false;
+        }
+
+        $datos = $this->Externo_model->datosAcceso($folio);
+        if (!$datos) {
+            return false;
+        }
+
+        if ((string) $datos->idEmpleado === (string) $_SESSION["id_empleado"]) return true;
+        if ((string) $datos->idArea === (string) $_SESSION["idArea"]) return true;
+        if ($_SESSION["idArea"] == 9) return true;
+
+        return $this->Externo_model->enPendientesArea($_SESSION["idArea"], $folio)
+            || $this->Externo_model->enHistorialArea($_SESSION["idArea"], $folio);
+    }
+
+    // El folio esta en la bandeja "Pendientes" del area con el estatus indicado
+    private function en_pendientes($folio, $estatus)
+    {
+        return $this->folio_valido($folio)
+            && $_SESSION["idArea"] != 8
+            && $this->Externo_model->enPendientesArea($_SESSION["idArea"], $folio, $estatus);
+    }
+
+    private function es_area_final()
+    {
+        return $_SESSION["idArea"] == 9;
+    }
+
+    private function json_sin_permiso()
+    {
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode(array(
+            "resultado" => false,
+            "mensaje"   => "No tiene permiso para este requerimiento"
+        )));
     }
 
     public function index()
@@ -37,6 +87,11 @@ class Consulta_externo extends CI_Controller
     public function cargar_detalle()
     {
         $folio = $this->input->post("folio", true);
+
+        if (!$this->puede_ver($folio)) {
+            return $this->json_sin_permiso();
+        }
+
         $obj = $this->Externo_model->CargarDetalle($folio);
 
         $this->output->set_content_type('application/json');
@@ -45,7 +100,7 @@ class Consulta_externo extends CI_Controller
 
     public function pdf_fiprotur($id_externo = null)
     {
-        if ($id_externo || is_numeric($id_externo)) {
+        if ($this->puede_ver($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
             if ($obj["resultado"]) {
@@ -62,7 +117,7 @@ class Consulta_externo extends CI_Controller
 
     public function pdf_geq($id_externo = null)
     {
-        if ($id_externo || is_numeric($id_externo)) {
+        if ($this->puede_ver($id_externo)) {
             $obj = $this->Externo_model->verDetallePdf($id_externo);
 
             if ($obj["resultado"]) {
@@ -129,6 +184,12 @@ class Consulta_externo extends CI_Controller
         $justificacion = $this->input->post("jus_editar", true);
         $nombreC = $this->input->post("nombreC_editar", true);
         $numeroC = $this->input->post("numeroC_editar", true);
+
+        // Solo se puede reenviar un requerimiento propio que fue rechazado
+        if (!$this->folio_valido($folio) || !$this->Externo_model->enRechazadosEmpleado($_SESSION["id_empleado"], $folio)) {
+            $this->session->set_flashdata("mensaje_error", "No tiene permiso para reenviar este requerimiento");
+            redirect('consulta_externo');
+        }
         $estatus = 'RECIBIDO';
         $file_name = 'NA';
         $validacion_archivo = true;
@@ -216,6 +277,12 @@ class Consulta_externo extends CI_Controller
         $justificacion = $this->input->post("jus_editar_fiprotur", true);
         $nombreC = $this->input->post("nombreC_editar_fiprotur", true);
         $numeroC = $this->input->post("numeroC_editar_fiprotur", true);
+
+        // Solo se puede reenviar un requerimiento propio que fue rechazado
+        if (!$this->folio_valido($folio) || !$this->Externo_model->enRechazadosEmpleado($_SESSION["id_empleado"], $folio)) {
+            $this->session->set_flashdata("mensaje_error", "No tiene permiso para reenviar este requerimiento");
+            redirect('consulta_externo');
+        }
         $estatus = 'RECIBIDO';
         $file_name = 'NA';
         $validacion_archivo = true;
@@ -288,7 +355,10 @@ class Consulta_externo extends CI_Controller
             $this->session->set_flashdata("mensaje_error", "Error al rechazar, se debe agregar una observación");
         } else {
 			
-			if($token === $_SESSION["token"]){
+			if(!$this->en_pendientes($folio, array('RECIBIDO', 'REVISADO'))){
+				$this->session->set_flashdata("mensaje_error", "No tiene permiso para rechazar este requerimiento");
+			}
+			else if($token === $_SESSION["token"]){
 				$obj = $this->Externo_model->rechazarExterno($folio, $obs);
 				
 				if ($obj["resultado"])
@@ -308,6 +378,10 @@ class Consulta_externo extends CI_Controller
     {
         $folio = $this->input->post("folio", true);
 
+        if (!$this->en_pendientes($folio, 'RECIBIDO')) {
+            return $this->json_sin_permiso();
+        }
+
         $obj = $this->Externo_model->revisarExterno($folio);
 
         $this->output->set_content_type("application/json");
@@ -321,12 +395,18 @@ class Consulta_externo extends CI_Controller
 
         $folio = $this->input->post("folio", true);
 
-        if ($this->form_validation->run() && $_SESSION["cuenta_monto"]) {
+        if (!$this->en_pendientes($folio, 'REVISADO')) {
+            $this->session->set_flashdata("mensaje_error", "No tiene permiso para aprobar este requerimiento");
+            redirect('consulta_externo/externo_area');
+        }
+
+        if ($this->form_validation->run() && !empty($_SESSION["cuenta_monto"])) {
             $obj = $this->Externo_model->aprobarExterno($folio, $_SESSION["cuenta_monto"]);
 
-            if ($obj["resultado"])
+            if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-
+                unset($_SESSION["cuenta_monto"]); // las cuentas ya se guardaron con este folio
+            }
             else
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
         } else {
@@ -389,10 +469,16 @@ class Consulta_externo extends CI_Controller
     }
 
     public function finalizar(){
+        if (!$this->es_area_final()) {
+            redirect('consulta_externo');
+        }
         $this->load->view('finalizar_view');
     }
 
     public function cargar_todos(){
+        if (!$this->es_area_final()) {
+            return $this->json_sin_permiso();
+        }
         $obj = $this->Externo_model->cargarTodos();
 
         $this->output->set_content_type("application/json");
@@ -401,6 +487,11 @@ class Consulta_externo extends CI_Controller
 
     public function aprobacion_final(){
         $folio = $this->input->post("folio", true);
+
+        $datos = $this->folio_valido($folio) ? $this->Externo_model->datosAcceso($folio) : null;
+        if (!$this->es_area_final() || !$datos || $datos->estatus !== 'APROBADO') {
+            return $this->json_sin_permiso();
+        }
 
         $obj = $this->Externo_model->aprobacionFinal($folio);
 

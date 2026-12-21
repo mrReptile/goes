@@ -14,16 +14,17 @@
         <div class="warper container-fluid">
             <div class="page-header">
                 <h1>Reporte general</h1>
+                <p>Todos los requerimientos administrativos de todas las áreas.</p>
             </div>
 
             <?php if ($this->session->flashdata('mensaje_success')) { ?>
-                <div class="alert alert-success" role="alert"><?= $this->session->flashdata('mensaje_success') ?>
+                <div class="alert alert-success" role="alert"><?= html_escape($this->session->flashdata('mensaje_success')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
 
             <?php if ($this->session->flashdata('mensaje_error')) { ?>
-                <div class="alert alert-danger" role="alert"><?= $this->session->flashdata('mensaje_error') ?>
+                <div class="alert alert-danger" role="alert"><?= html_escape($this->session->flashdata('mensaje_error')) ?>
                     <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                 </div>
             <?php } ?>
@@ -33,7 +34,8 @@
                     <tr>
                         <th>Folio</th>
                         <th>Solicitante</th>
-                        <Th>Fecha de solicitud</Th>
+                        <th>Fecha de solicitud</th>
+                        <th>Resumen</th>
                         <th>Estatus</th>
                         <th>Área</th>
                         <th>Tipo</th>

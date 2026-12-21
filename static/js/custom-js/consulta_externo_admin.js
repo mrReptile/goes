@@ -23,18 +23,17 @@ function cargar_datos() {
 			$.each(obj, function (i, elemento) {
 				tabla.row
 					.add([
-						elemento.idExterno,
-						elemento.fecha_formato,
-						elemento.justificacion,
-						elemento.estatus,
-						elemento.tipo,
+						esc(elemento.idExterno),
+						esc(elemento.fecha_formato),
+						esc(elemento.justificacion),
+						esc(elemento.estatus),
+						esc(elemento.tipo),
 						'<button class="btn btn-info" data-toggle="modal" data-target="#detalle" onclick="cargar_detalle(' +
-							elemento.idExterno +
+							escNum(elemento.idExterno) +
 							')"><i class="fa fa-eye"></i></button>',
-					])
-					.draw()
-					.node();
+					]);
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }
@@ -46,11 +45,11 @@ function cargar_detalle(folio) {
 		datatype: "json",
 		data: { folio: folio },
 		success: function (obj) {
-			document.getElementById("folio").innerHTML = obj.idExterno;
-			document.getElementById("pres").innerHTML = obj.presupuesto;
-			document.getElementById("jus").innerHTML = obj.justificacion;
-			document.getElementById("fecha_enviado").innerHTML = obj.fecha_recibido;
-			document.getElementById("obs").innerHTML = obj.obs;
+			document.getElementById("folio").textContent = obj.idExterno;
+			document.getElementById("pres").textContent = obj.presupuesto;
+			document.getElementById("jus").textContent = obj.justificacion;
+			document.getElementById("fecha_enviado").textContent = obj.fecha_recibido;
+			document.getElementById("obs").textContent = obj.obs;
 
 			//esto ayuda a redirigir a un pdf si es de geq o fiprotur
 			if (obj.tipo == "FIPROTUR")

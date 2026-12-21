@@ -26,15 +26,15 @@ function ver_detalles(id_bien){
         datatype : 'json',
         data     : { id_bien : id_bien },
         success  : function(obj){
-            document.getElementById("factura").innerHTML = obj.factura;
-            document.getElementById("fecha_factura").innerHTML = obj.fecha_factura;
-            document.getElementById("proveedor").innerHTML = obj.proveedor;
-            document.getElementById("etiqueta").innerHTML = obj.etiqueta;
-            document.getElementById("resguardante").innerHTML = obj.resguardante;
-            document.getElementById("modelo").innerHTML = obj.modelo;
-            document.getElementById("desc").innerHTML = obj.descripcion;
-            document.getElementById("obs").innerHTML = obj.observaciones;
-            document.getElementById("comentarios").innerHTML = obj.comentarios;
+            document.getElementById("factura").textContent = obj.factura;
+            document.getElementById("fecha_factura").textContent = obj.fecha_factura;
+            document.getElementById("proveedor").textContent = obj.proveedor;
+            document.getElementById("etiqueta").textContent = obj.etiqueta;
+            document.getElementById("resguardante").textContent = obj.resguardante;
+            document.getElementById("modelo").textContent = obj.modelo;
+            document.getElementById("desc").textContent = obj.descripcion;
+            document.getElementById("obs").textContent = obj.observaciones;
+            document.getElementById("comentarios").textContent = obj.comentarios;
         },
         error    : function(){
             alertify.error('Error en la conexión');
@@ -51,8 +51,8 @@ function resguardo(id_bien){
         data     : { id_bien : id_bien },
         success  : function(obj){
             bien_enviar = id_bien;
-            document.getElementById("etiqueta_2").innerHTML = obj.etiqueta;
-            document.getElementById("resguardante_2").innerHTML = obj.resguardante;
+            document.getElementById("etiqueta_2").textContent = obj.etiqueta;
+            document.getElementById("resguardante_2").textContent = obj.resguardante;
             document.getElementById("resguardante_actual").value = obj.idEmpleado;
         }
     });
@@ -105,7 +105,7 @@ function agregar_carrito(id_bien, etiqueta, idEmpleado, descripcion){
 
 function eliminar(id_bien, etiqueta){
     document.getElementById("id_bien").value = id_bien;
-    document.getElementById("etiqueta_baja").innerHTML = etiqueta;
+    document.getElementById("etiqueta_baja").textContent = etiqueta;
 }
 
 function editar(id_bien){
@@ -152,6 +152,6 @@ function cargar_categorias(){
 
 function llenar_cat(item, index){
     $("#categoria_modal").append(
-        "<option value='" + item.id_cat +"'>"+ item.nombre +"</option>"
+        "<option value='" + esc(item.id_cat) +"'>"+ esc(item.nombre) +"</option>"
     );
 }

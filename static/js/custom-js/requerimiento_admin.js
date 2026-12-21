@@ -34,17 +34,16 @@ function cargar_datos(){
             $.each(obj, function(i, elemento){
                 tabla.row
                 .add([
-                    elemento.id_req,
-                    elemento.Apaterno + " " + elemento.Amaterno + " " +elemento.Nombre,
-                    elemento.fecha,
-                    elemento.estatus,
+                    esc(elemento.id_req),
+                    esc(elemento.Apaterno) + " " + esc(elemento.Amaterno) + " " +esc(elemento.Nombre),
+                    esc(elemento.fecha),
+                    esc(elemento.estatus),
                     '<button class="btn btn-info" data-toggle="modal" data-target="#detalle_req" onclick = ver_detalle('+
-                    elemento.id_req +
+                    escNum(elemento.id_req) +
                     ')><i class="fa fa-eye"></i></button>'
-                ])
-                .draw()
-                .node();
+                ]);
             });
+            tabla.draw(); // una sola vez, despues de agregar todas las filas
 
         } 
     });
@@ -61,23 +60,22 @@ function ver_detalle(id_req){
         "success"  : function(obj){
 
             $("#id_req").val(obj[0].id_req);
-            document.getElementById("folio").innerHTML = obj[0].id_req;
-            document.getElementById("fecha").innerHTML = obj[0].fecha;
-            document.getElementById("obs").innerHTML = obj[0].observacion;
-            document.getElementById("estatus").innerHTML = obj[0].estatus;
+            document.getElementById("folio").textContent = obj[0].id_req;
+            document.getElementById("fecha").textContent = obj[0].fecha;
+            document.getElementById("obs").textContent = obj[0].observacion;
+            document.getElementById("estatus").textContent = obj[0].estatus;
 
             document.getElementById("btn-pdf").href = base_url + "admin/Pdf/pdf_requerimiento/" + obj[0].id_req;
 
             tabla_detalle.clear().draw();
             $.each(obj, function(i, elemento){
                 tabla_detalle.row.add([
-                    elemento.clave,
-                    elemento.descripcion,
-                    elemento.cantidad
-                ])
-                .draw()
-                .node();
+                    esc(elemento.clave),
+                    esc(elemento.descripcion),
+                    esc(elemento.cantidad)
+                ]);
             });
+            tabla_detalle.draw(); // una sola vez, despues de agregar todas las filas
         }
     });
 

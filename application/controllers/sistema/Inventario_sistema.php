@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit ('No direct script access allowed');
 
-class Inventario_sistema extends CI_Controller{
+class Inventario_sistema extends MY_Controller{
 
     function __construct()
     {

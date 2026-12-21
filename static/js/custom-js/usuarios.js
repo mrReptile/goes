@@ -25,37 +25,34 @@ function cargar_usuarios() {
 				if (elemento.activo == "n") {
 					tabla.row
 						.add([
-							elemento.NumEmp,
-							elemento.Nombre,
-							elemento.Apaterno,
-							elemento.Amaterno,
-							'<button class="btn btn-danger" data-toggle="modal" data-target="#activar" onclick="confirmar_alta(' +
-								elemento.NumEmp +
-								')"><i class="fa-solid fa-x"></i></button>',
+							esc(elemento.NumEmp),
+							esc(elemento.Nombre),
+							esc(elemento.Apaterno) + " " + esc(elemento.Amaterno), // mismas columnas que los activos
+							esc(elemento.puesto),
+							'<button class="btn btn-danger" data-toggle="modal" data-target="#activar" onclick="confirmar_alta(\'' +
+								escJs(elemento.NumEmp) +
+								'\')"><i class="fa-solid fa-x"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles(' +
-								elemento.idEmpleado +
+								escNum(elemento.idEmpleado) +
 								')"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				} else if (elemento.activo == "s") {
 					tabla.row
 						.add([
-							elemento.NumEmp,
-							elemento.Nombre,
-							elemento.Apaterno + " " + elemento.Amaterno,
-							elemento.puesto,
-							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja(' +
-								elemento.NumEmp +
-								')"><i class="fa-solid fa-check"></i></button>',
+							esc(elemento.NumEmp),
+							esc(elemento.Nombre),
+							esc(elemento.Apaterno) + " " + esc(elemento.Amaterno),
+							esc(elemento.puesto),
+							'<button class="btn btn-success" data-toggle="modal" data-target="#baja" onclick="confirmar_baja(\'' +
+								escJs(elemento.NumEmp) +
+								'\')"><i class="fa-solid fa-check"></i></button>',
 							'<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="cargar_detalles(' +
-								elemento.idEmpleado +
+								escNum(elemento.idEmpleado) +
 								')"><i class="fa-solid fa-edit"></i></button>',
-						])
-						.draw()
-						.node();
+						]);
 				}
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 			// una vez cargados los datos, se manda a llenar los selects que tenga el modal
 			cargar_direcciones();
 		},
@@ -111,7 +108,7 @@ function cargar_dptos(idDireccion, idDepto) {
 
 function llenar_dptos(item) {
 	$("#dpto_modal").append(
-		'<option value="' + item.idDepto + '">' + item.Nombre + "</option>"
+		'<option value="' + esc(item.idDepto) + '">' + esc(item.Nombre) + "</option>"
 	);
 }
 
@@ -128,7 +125,7 @@ function cargar_direcciones() {
 
 function llenar_direcciones(item, index) {
 	$("#direccion_modal").append(
-		"<option value=" + item.idDireccion + ">" + item.Nombre + "</option>"
+		"<option value=" + esc(item.idDireccion) + ">" + esc(item.Nombre) + "</option>"
 	);
 }
 
@@ -197,6 +194,6 @@ function cargar_areas() {
 
 function llenar_areas(item, index) {
 	$("#area_usuario").append(
-		"<option value='" + item.idArea + "'>" + item.area + "</option>"
+		"<option value='" + esc(item.idArea) + "'>" + esc(item.area) + "</option>"
 	);
 }

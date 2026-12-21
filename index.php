@@ -66,7 +66,10 @@
 switch (ENVIRONMENT)
 {
 	case 'development':
-		error_reporting(-1);
+		// Se ocultan solo los avisos "deprecated": CodeIgniter 3 genera muchos en PHP 8.2+
+		// y, al imprimirse antes de los headers, rompen la sesion y las redirecciones.
+		// Los errores y warnings reales se siguen mostrando.
+		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		ini_set('display_errors', 1);
 	break;
 

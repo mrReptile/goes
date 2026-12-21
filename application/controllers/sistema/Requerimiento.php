@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('NO direct script access allowed');
 
-class Requerimiento extends CI_Controller{
+class Requerimiento extends MY_Controller{
 
     function __construct()
     {
@@ -58,7 +58,12 @@ class Requerimiento extends CI_Controller{
         $id_prod  = $this->input->post("id_prod", true);
         $cantidad = $this->input->post("cantidad", true);
 
-        $obj = $this->Requerimiento_model->actualizarCantidad($id_req, $id_prod, $cantidad);
+        // Folio, producto y cantidad deben ser enteros positivos
+        if (!ctype_digit((string) $id_req) || !ctype_digit((string) $id_prod) || !ctype_digit((string) $cantidad) || (int) $cantidad < 1) {
+            $obj = array("resultado" => false, "mensaje" => "La cantidad debe ser un número entero mayor a 0");
+        } else {
+            $obj = $this->Requerimiento_model->actualizarCantidad($id_req, $id_prod, $cantidad);
+        }
         
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
@@ -68,14 +73,8 @@ class Requerimiento extends CI_Controller{
         $id_req = $this->input->post("id_req", true);
 
         $obj = $this->Requerimiento_model->aceptarRequerimiento($id_req);
+        // Respuesta solo por JSON (la pantalla muestra el aviso sin recargar)
 
-        if($obj["resultado"]){
-            $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
-        }
-        else{
-            $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
-        }
-        
         $this->output->set_content_type("application/json");
         $this->output->set_output(json_encode($obj));
     }

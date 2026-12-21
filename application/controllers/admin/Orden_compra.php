@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Orden_compra extends CI_Controller
+class Orden_compra extends MY_Controller
 {
 
     function __construct()

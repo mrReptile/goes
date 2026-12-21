@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct access script allowed');
 
-class Requerimiento extends CI_Controller{
+class Requerimiento extends MY_Controller{
     
     function __construct()
     {

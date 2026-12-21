@@ -51,23 +51,22 @@ function cargar_datos() {
 					tabla.row
 						.add([
                             (i + 1),
-							elemento.num_orden,
-							elemento.fecha,
-                            '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_orden" onclick="ver_datos('+ 
-							elemento.num_orden +
-							')"><i class="fa-solid fa-eye"></i></button>',
+							esc(elemento.num_orden),
+							esc(elemento.fecha),
+                            '<button class="btn btn-success" data-toggle="modal" data-target="#detalle_orden" onclick="ver_datos(\''+ 
+							escJs(elemento.num_orden) +
+							'\')"><i class="fa-solid fa-eye"></i></button>',
 
-                            '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(editar(' +
-                            elemento.num_orden +
-                            '))"><i class="fa-solid fa-edit"></i></button>',
+                            '<button class="btn btn-warning" data-toggle="modal" data-target="#editar" onclick="(editar(\'' +
+                            escJs(elemento.num_orden) +
+                            '\'))"><i class="fa-solid fa-edit"></i></button>',
 
-                            '<button class="btn btn-danger" data-toggle="modal" data-target="#eliminar" onclick="eliminar_orden('+ 
-							elemento.num_orden +
-							')"><i class="fa-solid fa-trash"></i></button>'
-						])
-						.draw()
-						.node();
+                            '<button class="btn btn-danger" data-toggle="modal" data-target="#eliminar" onclick="eliminar_orden(\''+ 
+							escJs(elemento.num_orden) +
+							'\')"><i class="fa-solid fa-trash"></i></button>'
+						]);
 			});
+			tabla.draw(); // una sola vez, despues de agregar todas las filas
 
 		},
 	});
@@ -82,27 +81,26 @@ function ver_datos(num_orden){
         success: function(obj){
 
             tabla_modal.clear().draw();
-            document.getElementById("num_modal").innerHTML = '<strong>'+ obj[0].num_orden +'</strong>';
-            document.getElementById("fecha_modal").innerHTML = '<strong>'+ obj[0].fecha +'</strong>';
+            document.getElementById("num_modal").innerHTML = '<strong>'+ esc(obj[0].num_orden) +'</strong>';
+            document.getElementById("fecha_modal").innerHTML = '<strong>'+ esc(obj[0].fecha) +'</strong>';
 
             $.each(obj, function (i, elemento) {
                 tabla_modal.row
                     .add([
-                        elemento.clave,
-                        elemento.descripcion,
-                        elemento.cantidad
-                    ])
-                    .draw()
-                    .node();
+                        esc(elemento.clave),
+                        esc(elemento.descripcion),
+                        esc(elemento.cantidad)
+                    ]);
 
             });
+            tabla_modal.draw(); // una sola vez, despues de agregar todas las filas
             
         }
     });
 }
 
 function editar(num_orden){
-    alert("Trabajo en progreso");
+    alertify.message("Trabajo en progreso");
 }
 
 function eliminar_orden(num_orden){
