@@ -1,0 +1,11 @@
+# Uploaded files must never be executed as code.
+<FilesMatch "\.(php\d?|phtml|phar|pht|phps|cgi|pl|py|asp|aspx|jsp|sh|shtml|htaccess)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+Options -ExecCGI -Indexes

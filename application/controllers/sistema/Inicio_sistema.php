@@ -26,8 +26,4 @@ class Inicio_sistema extends CI_Controller{
 		$this->load->view('sistema/ayuda_sistema');
 	}
 
-    public function info(){
-        $this->load->view('sistema/info');
-    }
-
 }

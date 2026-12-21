@@ -55,7 +55,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "*",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
             'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -129,7 +129,7 @@ class Requerimiento_Externo extends CI_Controller
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "*",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
             'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()

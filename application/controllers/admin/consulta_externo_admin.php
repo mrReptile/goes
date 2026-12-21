@@ -177,7 +177,7 @@ class consulta_externo_admin extends CI_Controller{
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
             'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()
@@ -264,7 +264,7 @@ class consulta_externo_admin extends CI_Controller{
 
         $config = array(
             'upload_path' => "./static/documentos",
-            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf|",
+            'allowed_types' => "doc|docx|xls|xlsx|ppt|pptx|csv|pdf",
             'overwrite' => TRUE,
             'max_size' => "0",
             'file_name' => $_SESSION["NumEmp"] . '_' . time()

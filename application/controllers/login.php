@@ -17,7 +17,6 @@ class Login extends CI_Controller
     public function index()
     {
         $this->load->view('login_view');
-        //$this->load->view('infophp');
     }
 
     public function iniciar_sesion()
