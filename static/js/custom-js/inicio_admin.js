@@ -1,6 +1,4 @@
 var tabla;
-google.charts.load("current", { packages: ["corechart", "table"] });
-google.charts.setOnLoadCallback(drawChart);
 
 $(document).ready(function () {
 	tabla = $("#tabla").DataTable({
@@ -10,8 +8,7 @@ $(document).ready(function () {
 
 		info: false,
 		ordering: false,
-
-		searching: false,
+		paging: false, // lista con desplazamiento propio (.goes-list en goes-ui.css)
 	});
 
 	cargar_datos();
@@ -24,49 +21,59 @@ function cargar_datos() {
 		success: function (obj) {
 			tabla.clear().draw();
 
-			$.each(obj, function (i, elemento) {
-				if (elemento.activo === "si" && elemento.saldo_actual <= 5) {
-					tabla.row
-						.add([esc(elemento.clave), esc(elemento.descripcion), esc(elemento.saldo_actual)]);
-				}
+			var pocos = $.grep(obj, function (elemento) {
+				return elemento.activo === "si" && elemento.saldo_actual <= 5;
+			});
+			// Primero lo mas urgente
+			pocos.sort(function (a, b) { return a.saldo_actual - b.saldo_actual; });
+
+			$.each(pocos, function (i, elemento) {
+				var agotado = elemento.saldo_actual <= 0 ? " is-zero" : "";
+				tabla.row.add([
+					esc(elemento.clave),
+					esc(elemento.descripcion),
+					'<span class="stock-badge' + agotado + '">' + esc(elemento.saldo_actual) + "</span>"
+				]);
 			});
 			tabla.draw(); // una sola vez, despues de agregar todas las filas
 		},
 	});
 }
 
-function drawChart() {
+// Estilo de las graficas: static/js/app/goes-charts.js
+GoesCharts.cargar("chart", base_url + "admin/consulta_externo_admin/grafica_admvos", function (obj) {
+	var d = obj[0] || {};
+	GoesCharts.dona("chart", "Requerimientos administrativos", [
+		{ clave: "recibido", nombre: "Recibidos", valor: d.recibido },
+		{ clave: "revisado", nombre: "Revisados", valor: d.revisado },
+		{ clave: "aprobado", nombre: "Aprobados", valor: d.aprobado },
+		{ clave: "finalizado", nombre: "Finalizados", valor: d.finalizado },
+		{ clave: "rechazado", nombre: "Rechazados", valor: d.rechazado }
+	]);
+});
 
-	$.ajax({
-		url: base_url + "admin/requerimiento/cargar_grafica",
-		datatype: "json",
-		success: function (obj) {
-			var completo = parseFloat(obj[0].completo);
-			var proceso = parseFloat(obj[0].proceso);
+GoesCharts.cargar("chart2", base_url + "admin/consulta_externo_admin/admvos_total", function (obj) {
+	GoesCharts.barras("chart2", "Requerimientos administrativos por área", [
+		{ clave: "recibido", nombre: "Recibido" },
+		{ clave: "revisado", nombre: "Revisado" },
+		{ clave: "aprobado", nombre: "Aprobado" },
+		{ clave: "finalizado", nombre: "Finalizado" },
+		{ clave: "rechazado", nombre: "Rechazado" }
+	], obj.map(function (v) {
+		return { nombre: v.area, valores: [v.recibido, v.revisado, v.aprobado, v.finalizado, v.rechazado] };
+	}));
+});
 
-			// Define the chart to be drawn.
-			var data = new google.visualization.DataTable();
-			data.addColumn("string", "Element");
-			data.addColumn("number", "Value");
-			data.addRows([
-				["Completos", completo],
-				["Pendientes", proceso]
-			]);
+// Pestana Almacen: se dibuja al abrirla (oculta no tiene ancho para medir)
+$("#link-almacen").one("shown.bs.tab", function () {
+	tabla.columns.adjust();
+	if (tabla.responsive) tabla.responsive.recalc();
 
-			var options = {
-				title: "Requerimientos de Almacen",
-				width: null,
-				chartArea: { width: "90%", height: "80%" },
-				height: 500,
-				is3D: true,
-				colors: ["#00FF00", "#e74c3c"]
-			};
-			// Instantiate and draw the chart.
-			var chart = new google.visualization.PieChart(
-				document.getElementById("myPieChart")
-			);
-			chart.draw(data, options);
-		}
+	GoesCharts.cargar("myPieChart", base_url + "admin/requerimiento/cargar_grafica", function (obj) {
+		var d = obj[0] || {};
+		GoesCharts.dona("myPieChart", "Requerimientos de almacén", [
+			{ clave: "completo", nombre: "Completos", valor: d.completo },
+			{ clave: "pendiente", nombre: "Pendientes", valor: d.proceso }
+		]);
 	});
-
-}
+});

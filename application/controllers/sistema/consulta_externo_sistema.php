@@ -309,20 +309,6 @@ class consulta_externo_sistema extends MY_Controller{
         redirect('sistema/consulta_externo_sistema');
     }
 
-    public function grafica_admvos(){
-        $obj = $this->Externo_model->graficaAdmvos();
-
-        $this->output->set_content_type('application/json');
-        $this->output->set_output(json_encode($obj));
-    }
-
-    public function admvos_total(){
-        $obj = $this->Externo_model->admvosTotal();
-
-        $this->output->set_content_type('application/json');
-        $this->output->set_output(json_encode($obj));
-    }
-
     public function historial_area(){
         $this->load->view('sistema/completo_sistema_view');
     }

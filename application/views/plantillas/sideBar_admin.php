@@ -19,6 +19,26 @@
 
       <li class="<?= $p=='inicio_admin' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/inicio_admin"><i class="fa-solid fa-house"></i><span class="nav-label">Inicio</span></a></li>
 
+      <li class="nav-section"><span class="nav-label">Solicitudes</span></li>
+
+      <li class="has-submenu <?php if($p=='externo_admin' || $p=='fiprotur' || $p=='consulta_externo_admin'|| $p=='externo_area' || $p=='consulta_rechazado' || $p=='historial_area' || $p=='todos'){echo 'active';}?>">
+        <a href="#">
+          <i class="fa fa-box"></i>
+          <span class="nav-label">Requerimiento administrativo</span>
+        </a>
+        <ul class="list-unstyled">
+          <li class="<?= $p=='externo_admin' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/externo_admin"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Nuevo GEQ</strong></span></a></li>
+          <li class="<?= $p=='fiprotur' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/externo_admin/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Nuevo FIPROTUR</strong></span></a></li>
+          <li class="<?= $p=='todos' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/todos"><i class="fa-solid fa-list"></i><span class="submenu"><strong>Todos</strong></span></a></li>
+          <?php if($_SESSION["idArea"] != 8){ ?>
+            <li class="<?= $p=='externo_area' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/externo_area"><i class="fa-solid fa-hourglass"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
+            <li class="<?= $p=='historial_area' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/historial_area"><i class="fa-solid fa-clock"></i><span class="submenu"><strong>Historial asignados</strong></span></a></li>
+          <?php } ?>
+          <li class="<?= $p=='consulta_rechazado' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>
+          <li class="<?= $p=='consulta_externo_admin' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Mi historial</strong></span></a></li>
+        </ul>
+      </li>
+
       <li class="nav-section"><span class="nav-label">Almacén</span></li>
 
       <li class="has-submenu has-sumbenu <?php if($p=='inventario_admin'||$p=='inventario_inactivo'||$p=='agregar'){echo 'active';}?>">
@@ -52,25 +72,6 @@
         <ul class="list-unstyled">
           <li class="<?= $p=='orden_compra' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/orden_compra"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Agregar orden</strong></span></a></li>
           <li class="<?= $p=='ordenes' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/orden_compra/ordenes"><i class="fa-solid fa-clipboard-list"></i><span class="submenu"><strong>Consulta</strong></span></a></li>
-        </ul>
-      </li>
-
-      <li class="nav-section"><span class="nav-label">Solicitudes</span></li>
-
-      <li class="has-submenu <?php if($p=='externo_admin' || $p=='fiprotur' || $p=='consulta_externo_admin'|| $p=='externo_area' || $p=='consulta_rechazado' || $p=='historial_area'){echo 'active';}?>">
-        <a href="#">
-          <i class="fa fa-box"></i>
-          <span class="nav-label">Requerimiento administrativo</span>
-        </a>
-        <ul class="list-unstyled">
-          <li class="<?= $p=='externo_admin' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/externo_admin"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Nuevo GEQ</strong></span></a></li>
-          <li class="<?= $p=='fiprotur' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/externo_admin/fiprotur"><i class="fa-solid fa-plus"></i><span class="submenu"><strong>Nuevo FIPROTUR</strong></span></a></li>
-          <?php if($_SESSION["idArea"] != 8){ ?>
-            <li class="<?= $p=='externo_area' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/externo_area"><i class="fa-solid fa-hourglass"></i><span class="submenu"><strong>Pendientes</strong></span></a></li>
-            <li class="<?= $p=='historial_area' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/historial_area"><i class="fa-solid fa-clock"></i><span class="submenu"><strong>Historial asignados</strong></span></a></li>
-          <?php } ?>
-          <li class="<?= $p=='consulta_rechazado' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin/consulta_rechazado"><i class="fa-solid fa-x"></i><span class="submenu"><strong>Rechazados</strong></span></a></li>
-          <li class="<?= $p=='consulta_externo_admin' ? 'active' : '' ?>"><a href="<?= base_url() ?>admin/consulta_externo_admin"><i class="fa-solid fa-book"></i><span class="submenu"><strong>Mi historial</strong></span></a></li>
         </ul>
       </li>
 

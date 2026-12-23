@@ -7,7 +7,7 @@
 	<title>404 Página no encontrada</title>
 	<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 	<link href="<?= base_url() ?>static/css/fontawesome/css/all.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/goes-ui.css?v=10">
+	<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/goes-ui.css?v=17">
 </head>
 
 <body>

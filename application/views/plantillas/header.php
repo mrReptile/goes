@@ -30,6 +30,6 @@
 <link rel="stylesheet" href="<?= base_url(); ?>static/css/alertify/default.min.css" />
 
 <!-- Rediseño: SIEMPRE al final para que sobrescriba lo anterior -->
-<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/goes-ui.css?v=10" />
+<link rel="stylesheet" href="<?= base_url(); ?>static/css/app/goes-ui.css?v=17" />
 
 <script>var base_url = "<?= base_url() ?>"</script>

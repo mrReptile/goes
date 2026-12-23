@@ -21,56 +21,54 @@
 
       <div class="page-header">
         <h3>Bienvenido <?= html_escape($_SESSION["Nombre"]) ?> <?= html_escape($_SESSION["Apaterno"]) ?></h3> <a href="<?= base_url(); ?>static/secreto.gif" class="btn btn-warning" style="display:none;">No</a>
-        <p>Resumen del almacén y accesos frecuentes.</p>
+        <p>Estado de los requerimientos administrativos y del almacén.</p>
       </div>
 
-      <!-- NUEVO: accesos rápidos a rutas existentes -->
-      <div class="goes-grid" style="margin-bottom:20px">
-        <a class="quick-card <?= MOSTRAR_PATRIMONIO ? 'span-3' : 'span-4' ?>" href="<?= base_url() ?>admin/requerimiento/pendientes">
-          <span class="quick-card__icon is-orange"><i class="fa-solid fa-hourglass-half"></i></span>
-          <span><span class="quick-card__title">Pedidos pendientes</span><span class="quick-card__text">Autorizar requerimientos de almacén.</span></span>
-        </a>
-        <a class="quick-card <?= MOSTRAR_PATRIMONIO ? 'span-3' : 'span-4' ?>" href="<?= base_url() ?>admin/inventario_admin">
-          <span class="quick-card__icon"><i class="fa-solid fa-boxes-packing"></i></span>
-          <span><span class="quick-card__title">Inventario</span><span class="quick-card__text">Existencias y edición de productos.</span></span>
-        </a>
-        <a class="quick-card <?= MOSTRAR_PATRIMONIO ? 'span-3' : 'span-4' ?>" href="<?= base_url() ?>admin/orden_compra">
-          <span class="quick-card__icon is-blue"><i class="fa-solid fa-money-check-dollar"></i></span>
-          <span><span class="quick-card__title">Nueva orden de compra</span><span class="quick-card__text">Registrar entradas al almacén.</span></span>
-        </a>
-        <?php if (MOSTRAR_PATRIMONIO): ?>
-        <a class="quick-card <?= MOSTRAR_PATRIMONIO ? 'span-3' : 'span-4' ?>" href="<?= base_url() ?>admin/bienes_admin">
-          <span class="quick-card__icon is-magenta"><i class="fa-solid fa-clipboard-list"></i></span>
-          <span><span class="quick-card__title">Bienes</span><span class="quick-card__text">Resguardos y transferencias.</span></span>
-        </a>
-        <?php endif; ?>
-      </div>
+      <ul class="nav nav-tabs goes-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#tab-admvos" id="link-admvos" aria-controls="tab-admvos" role="tab" data-toggle="tab"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> <span><span class="goes-tabs__extra">Requerimientos </span>administrativos</span></a></li>
+        <li role="presentation"><a href="#tab-almacen" id="link-almacen" aria-controls="tab-almacen" role="tab" data-toggle="tab"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+      </ul>
 
-      <div class="goes-grid">
-        <div class="card span-5">
-          <div class="card-header">Productos con pocas unidades <small>(5 o menos)</small></div>
-          <div class="card-body">
-            <table id="tabla" class="display dt-responsive">
-              <thead>
-                <tr>
-                  <th>Clave</th>
-                  <th>Producto</th>
-                  <th>Saldo actual</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+      <div class="tab-content">
+        <div class="tab-pane active" id="tab-admvos" role="tabpanel" aria-labelledby="link-admvos">
+          <div class="goes-grid">
+            <div class="card span-5">
+              <div class="card-header">Total de administrativos</div>
+              <div class="card-body chart-box">
+                <div id="chart"></div>
+              </div>
+            </div>
+            <div class="card span-7">
+              <div class="card-header">Total de administrativos por área</div>
+              <div class="card-body chart-box">
+                <div id="chart2"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card span-7">
-          <div class="card-header">Gráficas</div>
-          <div class="card-body">
-            <figure class="highcharts-figure">
-              <div id="container"></div>
-            </figure>
-            <div class="chart-box">
-              <div id="myPieChart"></div>
+        <div class="tab-pane" id="tab-almacen" role="tabpanel" aria-labelledby="link-almacen">
+          <div class="goes-grid">
+            <div class="card span-7">
+              <div class="card-header">Productos con pocas unidades <small>(5 o menos)</small></div>
+              <div class="card-body">
+                <table id="tabla" class="display goes-list" style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>Clave</th>
+                      <th>Producto</th>
+                      <th>Saldo actual</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card span-5">
+              <div class="card-header">Total de almacén</div>
+              <div class="card-body chart-box">
+                <div id="myPieChart"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -124,7 +122,8 @@
     <!-- fin modal de pendientes -->
 
   <?php $this->load->view('plantillas/footer'); ?>
-  <script src="<?= base_url(); ?>static/js/custom-js/inicio_admin.js"></script>
+  <script src="<?= base_url(); ?>static/js/app/goes-charts.js?v=2"></script>
+  <script src="<?= base_url(); ?>static/js/custom-js/inicio_admin.js?v=4"></script>
 
   <?php if($_SESSION["idArea"] != 8) { ?>	
   <script src="<?= base_url(); ?>static/js/custom-js/alerta_admin.js?v=2"></script>

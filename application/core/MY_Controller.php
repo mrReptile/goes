@@ -55,4 +55,46 @@ class MY_Controller extends CI_Controller
         $this->session->set_flashdata('mensaje', $mensaje);
         redirect(isset($_SESSION['url']) ? $_SESSION['url'] : 'login');
     }
+
+    /**
+     * Respuesta JSON para los formularios que se envian con goes-form.js.
+     * Regresa false si la peticion es un envio normal (el controlador redirige).
+     */
+    protected function responder_formulario($resultado, $mensaje, $url = '', $errores = array())
+    {
+        if (!$this->input->is_ajax_request()) {
+            return false;
+        }
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode(array(
+            'resultado' => $resultado,
+            'mensaje'   => $mensaje,
+            'url'       => $url === '' ? '' : site_url($url),
+            'errores'   => (object) $errores
+        )));
+
+        return true;
+    }
+
+    /** Errores por campo, en espanol, despues de form_validation->run() */
+    protected function errores_formulario($con_descripciones, $archivo_valido)
+    {
+        $errores = array();
+
+        foreach (array_keys($this->form_validation->error_array()) as $campo) {
+            $valor = $this->input->post($campo);
+            $errores[$campo] = is_string($valor) && trim($valor) !== ''
+                ? 'El valor no es válido.'
+                : 'Este campo es obligatorio.';
+        }
+        if (!$con_descripciones) {
+            $errores['descripcion'] = 'Agregue al menos una descripción con el botón Agregar.';
+        }
+        if (!$archivo_valido) {
+            $errores['archivo'] = 'Archivo no permitido. Use PDF, Word, Excel, PowerPoint o CSV.';
+        }
+
+        return $errores;
+    }
 }

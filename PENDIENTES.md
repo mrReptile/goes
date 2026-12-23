@@ -2,6 +2,19 @@
 
 Last updated: 2026-12-21 (change log: CAMBIOS.md)
 
+## 0. Deploying over the running server (production has used the 2023 version, `0926521`, for 3 years)
+
+Full steps and the list of files to upload: `DESPLIEGUE.md`.
+
+- [ ] Back up the production database (`mysqldump --routines --triggers`) and the whole app folder, including `static/documentos`.
+- [ ] Do NOT run any file of `database/` on the server: production keeps its own database and procedures.
+- [ ] Try `v1` in a second folder on the server with a COPY of the production database before replacing anything.
+- [ ] Keep the server's own `application/config/database.php` and `config.php`. Do not overwrite `static/documentos` contents.
+- [ ] DO copy `application/config/constants.php` (`MOSTRAR_PATRIMONIO`), `application/core/` and `static/documentos/.htaccess`.
+- [ ] Ask whether people use Bienes / Patrimonio in production: `v1` hides that menu. If so, set `MOSTRAR_PATRIMONIO` to TRUE.
+- [ ] `SetEnv CI_ENV production` on the server only (not in the repo). `application/cache/` must be writable.
+- [ ] Turn on `log_threshold = 1` on the server: with 0, blocked logins and CSRF rejections are not logged.
+
 ## 1. Tests to run before deploying to production
 
 Test on a copy of production first if possible (same PHP version and a copy of the DB).
@@ -46,7 +59,10 @@ Test on a copy of production first if possible (same PHP version and a copy of t
 - [ ] Inventory: Excel and PDF export buttons.
 - [ ] Mobile (or DevTools at 390 px): ☰ menu, tables as cards, modals fit.
 - [ ] Collapse the menu on desktop and reload: it stays collapsed.
-- [ ] Charts on the admin and sistema home pages fit their card (now `width: null`).
+- [ ] GEQ / FIPROTUR as admin and sistema: send with missing fields (errors marked, nothing lost), then a correct one.
+- [ ] Never run `database/datos_prueba_*.sql` in production.
+- [ ] Admin "Todos": the row count equals the total in the home chart; detail, PDF preview and attachment open.
+- [ ] Admin home: both tabs show the real numbers and the low-stock table. Sistema home: no charts, the 4 shortcuts open.
 - [ ] General report (sistema): the new "Resumen" column lines up with the data.
 - [ ] Fonts come from Google; without internet the default font is used.
 - [ ] "Recargar" button on every page grid: reloads the data without reloading the page, keeps the search and the page number. Not shown on grids inside modals or inside forms (GEQ/FIPROTUR description list). Warehouse inventory reloads respecting the category filter.

@@ -31,7 +31,7 @@ class Requerimiento_Externo extends MY_Controller
 
     public function enviar_geq()
     {
-        $this->form_validation->set_rules("pres", "pres", "required");
+        $this->form_validation->set_rules("pres", "pres", "required|numeric");
         $this->form_validation->set_rules("jus", "jus", "required");
         $this->form_validation->set_rules("nombreC", "nombreC", "required");
         $this->form_validation->set_rules("numeroC", "numeroC", "required");
@@ -63,7 +63,12 @@ class Requerimiento_Externo extends MY_Controller
 
         $this->load->library('upload', $config);
 
-        if ($_FILES['archivo']['error'] !== 4) {
+        $con_descripciones = !empty($_SESSION["geq_desc"]);
+        $token_valido = $token === $_SESSION["token"];
+        $formulario_valido = $this->form_validation->run() && $con_descripciones && $token_valido;
+
+        // El archivo solo se guarda si lo demas esta bien
+        if ($formulario_valido && isset($_FILES['archivo']) && $_FILES['archivo']['error'] !== 4) {
             if ($this->upload->do_upload('archivo')) {
                 $upload_data = $this->upload->data();
                 $file_name = $upload_data['file_name'];
@@ -72,7 +77,7 @@ class Requerimiento_Externo extends MY_Controller
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["geq_desc"] && $validacion_archivo && $token === $_SESSION["token"]) {
+        if ($formulario_valido && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuestoInt,
@@ -89,13 +94,24 @@ class Requerimiento_Externo extends MY_Controller
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", "Se ha enviado el requerimiento por GEQ");
                 unset($_SESSION["geq_desc"]);
+                if ($this->responder_formulario(true, "", "consulta_externo")) {
+                    return;
+                }
                 redirect('consulta_externo');
             } else {
+                if ($this->responder_formulario(false, "Ha ocurrido un error")) {
+                    return;
+                }
                 $this->session->set_flashdata("mensaje_error", "Ha ocurrido un error");
                 redirect('consulta_externo');
             }
         } else {
-            $this->session->set_flashdata("mensaje_error", "Error en el formulario, favor de llenar los campos con los formatos correctos.");
+            $mensaje = "Error en el formulario, favor de llenar los campos con los formatos correctos.";
+            $errores = $this->errores_formulario($con_descripciones, $validacion_archivo);
+            if ($this->responder_formulario(false, $mensaje, "", $errores)) {
+                return;
+            }
+            $this->session->set_flashdata("mensaje_error", $mensaje);
             redirect('requerimiento_externo');
         }
     }
@@ -137,7 +153,12 @@ class Requerimiento_Externo extends MY_Controller
 
         $this->load->library('upload', $config);
 
-        if ($_FILES['archivo']['error'] !== 4) {
+        $con_descripciones = !empty($_SESSION["fiprotur_desc"]);
+        $token_valido = $token === $_SESSION["token"];
+        $formulario_valido = $this->form_validation->run() && $con_descripciones && $token_valido;
+
+        // El archivo solo se guarda si lo demas esta bien
+        if ($formulario_valido && isset($_FILES['archivo']) && $_FILES['archivo']['error'] !== 4) {
             if ($this->upload->do_upload('archivo')) {
                 $upload_data = $this->upload->data();
                 $file_name = $upload_data['file_name'];
@@ -146,7 +167,7 @@ class Requerimiento_Externo extends MY_Controller
             }
         }
 
-        if ($this->form_validation->run() && $_SESSION["fiprotur_desc"] && $validacion_archivo && $token === $_SESSION["token"]) {
+        if ($formulario_valido && $validacion_archivo) {
             $data = array(
                 'id_empleado'   => $id_empleado,
                 'presupuesto'   => $presupuesto,
@@ -165,13 +186,25 @@ class Requerimiento_Externo extends MY_Controller
             if ($obj["resultado"]) {
                 $this->session->set_flashdata("mensaje_success", $obj["mensaje"]);
                 unset($_SESSION["fiprotur_desc"]);
+                if ($this->responder_formulario(true, "", "consulta_externo")) {
+                    return;
+                }
                 redirect('consulta_externo');
             } else {
+                if ($this->responder_formulario(false, $obj["mensaje"])) {
+                    return;
+                }
                 $this->session->set_flashdata("mensaje_error", $obj["mensaje"]);
                 redirect('consulta_externo');
             }
         } else {
-            redirect('requerimiento_externo');
+            $mensaje = "Error en el formulario, favor de llenar los campos con los formatos correctos.";
+            $errores = $this->errores_formulario($con_descripciones, $validacion_archivo);
+            if ($this->responder_formulario(false, $mensaje, "", $errores)) {
+                return;
+            }
+            $this->session->set_flashdata("mensaje_error", $mensaje);
+            redirect('requerimiento_externo/fiprotur');
         }
     }
 

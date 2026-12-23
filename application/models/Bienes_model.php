@@ -180,7 +180,9 @@ class Bienes_model extends CI_Model
             $obj["mensaje"]           = "Consulta correcta";
             $obj["id_historial"]      = $result->id_historial;
             $obj["fecha"]             = $result->fecha;
-            $obj["observaciones"]     = $result->obs_historial; // observaciones del traspaso (las de cada bien vienen en datos_bienes)
+            $obj["observaciones"]     = isset($result->obs_historial)
+                ? $result->obs_historial   // base reconstruida (database/inventario.sql)
+                : $result->observaciones;  // base original de produccion
             $obj["datos_bienes"]      = $query->result();
         } else {
             $obj["result"] = false;

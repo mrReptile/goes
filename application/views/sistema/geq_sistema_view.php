@@ -35,7 +35,7 @@
                     <div class="panel-heading">
                         Registro
                     </div>
-                    <form role="form" action="<?= base_url(); ?>sistema/externo_sistema/enviar_geq" method="post" enctype="multipart/form-data">
+                    <form role="form" data-goes-form action="<?= base_url(); ?>sistema/externo_sistema/enviar_geq" method="post" enctype="multipart/form-data">
                         <input id="token" name="token" class="form-control" value="<?= html_escape($_SESSION['token']) ?>" type="hidden">
                         <div class="panel-body">
                             <div class="form-grid">
@@ -74,7 +74,7 @@
                                 </div>
 
                                 <div class="field xl-7 field-desc">
-                                    <label>Descripción</label>
+                                    <label>Descripción:<span class="required-mark">*</span></label>
                                     <div class="inline-list">
                                         <div class="inline-list__toolbar">
                                             <span>Para agregar una descripción, presione el botón de más</span>
@@ -118,7 +118,7 @@
                                         <input name="archivo" id="archivo" type="file" class="form-control" style="flex:1 1 auto"/>
                                         <button type="button" class="btn btn-danger" onclick="borrar_archivo()" title="Quitar archivo" aria-label="Quitar archivo"><i class="fa fa-trash"></i></button>
                                     </div>
-                                    <span class="form-hint">PDF, Word o Excel.</span>
+                                    <span class="form-hint">PDF, Word, Excel, PowerPoint o CSV.</span>
                                 </div>
                             </div>
                         </div>
@@ -192,6 +192,7 @@
 
     <?php $this->load->view("plantillas/footer"); ?>
     <script type="text/javascript" src="<?= base_url(); ?>static/js/custom-js/requerimiento_externo_sistema.js"></script>
+    <script src="<?= base_url(); ?>static/js/app/goes-form.js?v=1"></script>
 </body>
 
 </html>

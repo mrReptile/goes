@@ -35,6 +35,18 @@ class consulta_externo_admin extends MY_Controller{
         $this->output->set_output(json_encode($obj));
     }
 
+    // Todos los requerimientos de todas las areas (solo consulta)
+    public function todos(){
+        $this->load->view('admin/todos_admin_view');
+    }
+
+    public function cargar_todos(){
+        $obj = $this->Externo_model->cargarTodos();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
     public function cargar_rechazado()
     {
         $id_empleado = $this->session->id_empleado;
@@ -307,6 +319,21 @@ class consulta_externo_admin extends MY_Controller{
         }
 
         redirect('admin/consulta_externo_admin');
+    }
+
+    // Graficas de inicio: solo el administrador
+    public function grafica_admvos(){
+        $obj = $this->Externo_model->graficaAdmvos();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
+    }
+
+    public function admvos_total(){
+        $obj = $this->Externo_model->admvosTotal();
+
+        $this->output->set_content_type('application/json');
+        $this->output->set_output(json_encode($obj));
     }
 
     public function historial_area(){

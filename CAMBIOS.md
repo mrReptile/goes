@@ -5,11 +5,9 @@ Checklist of tests still to run: `PENDIENTES.md`.
 
 ## State of the repository
 
-- Last commit: `1beba1b ajustes` (upload fix + phpinfo removal, committed by the developer).
-- **Everything below is NOT committed yet** (about 146 modified files + new files), on branch `v1`.
-- Suggested commits, in this order, so each can be reverted alone:
-  1. Security (CSRF, IDOR, XSS, login) + database script + DataTables performance.
-  2. Redesign (goes-ui.css / goes-ui.js / views) + later UI work.
+- Last commit: `ee16ab8 ajustes` (2026-12-21, pushed to `origin/v1`): sections 1 to 3.7.
+- **NOT committed yet**: sections 3.8 to 3.10 (admin home tabs and charts, "Todos" screen, GEQ / FIPROTUR forms,
+  menu order, extra sample data), on branch `v1`.
 - Backup of the 66 files the redesign overwrote: `Desktop\GOES-backup-antes-rediseno` (same folder structure).
 - Redesign package used: `Desktop\GOES-rediseno` (`INSTRUCCIONES.md`, previews, `cambios-vistas.diff`).
 
@@ -166,8 +164,41 @@ Checklist of tests still to run: `PENDIENTES.md`.
   (e.g. approving without accounts) (`goes-ui.js?v=13`).
 - Area 5 approval toast now says "Se ha aprobado el requerimiento" (it approves directly).
 
+### 3.8 Home page charts (2026-12-21, after commit `ee16ab8`)
+- The redesign previews drew their own sample charts, so the real ones had kept the old 3D style.
+- New `static/js/app/goes-charts.js` (`GoesCharts.cargar / dona / barras`), used by `inicio_admin.js` (`?v=4`).
+  Still Google Charts, same data.
+- Flat rings with the total in the centre, legend with values, one fixed colour per status, bars with totals,
+  redraw on width change, and messages for no data / failed request / no internet.
+- **Charts are only for the admin role (tipo 1)**: `grafica_admvos` / `admvos_total` moved from
+  `sistema/consulta_externo_sistema` to `admin/consulta_externo_admin`; `inicio_sistema.js` deleted.
+- Admin home: tabs "Requerimientos administrativos" (2 charts) and "Almacén" (low-stock table + warehouse ring);
+  the shortcut cards were removed. Admin menu: Solicitudes now goes above Almacén. Sistema home: shortcut cards to existing screens instead of charts.
+- Low-stock table: scrollable list (`table.goes-list`) with search, lowest stock first, no paging; on phones each
+  product is a compact row (name, clave, stock badge). Tabs sit side by side on phones.
+- New admin screen "Todos" (`admin/consulta_externo_admin/todos`, `todos_admin.js`): every administrative request,
+  read-only (no delete). The other admin lists only show the admin's own requests or their area's.
+- Tested with sample data only (desktop and 390 px), not with a logged-in session.
+
+### 3.9 GEQ / FIPROTUR forms keep the data on errors (2026-12-21)
+- Cause: the description list is required by the server but the form did not say so, and the empty "Proyecto" option
+  passed the browser check; the server then redirected to a blank form.
+- New `static/js/app/goes-form.js` (6 views, `form[data-goes-form]`): checks before sending, marks each field, sends in
+  the background. `MY_Controller::responder_formulario / errores_formulario` answer JSON with the errors per field;
+  without JavaScript the old redirect still works.
+- The attachment is saved only when the rest of the form is valid. GEQ budget must now be numeric, like FIPROTUR.
+- A user's invalid FIPROTUR used to be sent to the GEQ form without a message: fixed.
+- Tested logged in as DEMO-02 (both forms). Admin / sistema use the same code; not clicked through.
+- More chart data: `database/datos_prueba_graficas.sql` (70 requests, 14 products, 32 warehouse orders, all DEMO).
+  Local database only; removed by `quitar_datos_prueba.sql`.
+
+### 3.10 Last changes of 2026-12-21
+- Chart tooltips no longer blink when the mouse is over them (HTML tooltip with `pointer-events: none`).
+- `Bienes_model.php`: reads `obs_historial` or, if the database does not return it, `observaciones`.
+- New `DESPLIEGUE.md`: steps to update production and the list of files to upload. Regenerate the list if files change.
+
 ### Asset versions (cache busting)
-`goes-ui.css?v=10`, `goes-ui.js?v=13`. Raise the number after changing either file.
+`goes-ui.css?v=17`, `goes-ui.js?v=13`, `goes-charts.js?v=2`, `goes-form.js?v=1`. Raise the number after changing either file.
 
 ---
 
